@@ -82,8 +82,8 @@
     "id": "edge:kilwa-indian-ocean-commerce",
     "type": "CONNECTED_BY",
     "from": "place:kilwa-kisiwani",
-    "to": "process:western-indian-ocean-exchange",
-    "explanation": "Kilwa's documented 13th–16th-century trade belongs to the wider history of Indian Ocean commerce, but postdates the specific 300 BCE–700 CE archaeological review. This link is thematic and cross-period, not a claim of direct continuity.",
+    "to": "process:kilwa-era-indian-ocean-trade",
+    "explanation": "Kilwa's documented 13th–16th-century trade is represented by its own period-bounded process, separate from the earlier western Indian Ocean archaeological review.",
     "claim_ids": [
       "claim:kilwa-swahili-trade"
     ],
@@ -134,6 +134,23 @@
     ],
     "source_ids": [
       "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:swahili-kilwa-era-trade",
+    "type": "CONNECTED_BY",
+    "from": "group:swahili-coastal-communities",
+    "to": "process:kilwa-era-indian-ocean-trade",
+    "explanation": "Kilwa was a Swahili trading city within the wider and diverse history of Swahili coastal communities.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade",
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa",
+      "source:loc-africa-indian-ocean"
     ],
     "status": "proposed",
     "version": 1
