@@ -43,5 +43,99 @@
     ],
     "status": "reviewed",
     "version": 1
+  },
+  {
+    "id": "edge:kilwa-swahili-city",
+    "type": "PART_OF",
+    "from": "place:kilwa-kisiwani",
+    "to": "group:swahili-coastal-communities",
+    "explanation": "UNESCO identifies Kilwa Kisiwani as a Swahili trading city; the broader Swahili coast comprised diverse coastal communities.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade",
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa",
+      "source:loc-africa-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:swahili-western-indian-ocean",
+    "type": "CONNECTED_BY",
+    "from": "group:swahili-coastal-communities",
+    "to": "process:western-indian-ocean-exchange",
+    "explanation": "East African coastal communities participated in changing western Indian Ocean networks; the early archaeological review and later coastal evidence cover different periods and should not be conflated.",
+    "claim_ids": [
+      "claim:swahili-african-agency",
+      "claim:western-indian-ocean-ancient-networks"
+    ],
+    "source_ids": [
+      "source:loc-africa-indian-ocean",
+      "source:seland-western-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:kilwa-indian-ocean-commerce",
+    "type": "CONNECTED_BY",
+    "from": "place:kilwa-kisiwani",
+    "to": "process:western-indian-ocean-exchange",
+    "explanation": "Kilwa's documented 13th–16th-century trade belongs to the wider history of Indian Ocean commerce, but postdates the specific 300 BCE–700 CE archaeological review. This link is thematic and cross-period, not a claim of direct continuity.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:timbuktu-crossroads",
+    "type": "CONNECTED_BY",
+    "from": "place:timbuktu",
+    "to": "process:timbuktu-saharan-sahelian-exchange",
+    "explanation": "UNESCO describes Timbuktu as a crossroads and marketplace near the Sahara, with manuscript and commodity exchange.",
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:san-bartolo-inscription",
+    "type": "OCCURRED_AT",
+    "from": "event:san-bartolo-7-deer-inscription",
+    "to": "place:san-bartolo",
+    "explanation": "The 7 Deer notation was found among mural fragments excavated at San Bartolo, Guatemala.",
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:san-bartolo-calendar",
+    "type": "DOCUMENTED_BY",
+    "from": "event:san-bartolo-7-deer-inscription",
+    "to": "concept:maya-calendar-notation",
+    "explanation": "The inscription documents a day notation within the 260-day calendar count discussed by the authors.",
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1
   }
 ]
