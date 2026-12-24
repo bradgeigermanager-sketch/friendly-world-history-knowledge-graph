@@ -42,9 +42,12 @@ def main():
     unique_ids(data["edges"], "edge")
     claim_ids = unique_ids(data["claims"], "claim")
     source_ids = unique_ids(data["sources"], "source")
+    gaps = load(DATA / "research_gaps.json")
+    unique_ids(gaps, "research gap")
     for name, schema in (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
-                         ("claims", "claim.schema.json"), ("sources", "source.schema.json")):
-        validate_schema(data[name], schema, name)
+                         ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
+                         ("research_gaps", "research_gap.schema.json")):
+        validate_schema(data[name] if name in data else gaps, schema, name)
     for edge in data["edges"]:
         for endpoint in ("from", "to"):
             if edge.get(endpoint) not in node_ids:
