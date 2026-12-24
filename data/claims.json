@@ -1,0 +1,32 @@
+[
+  {
+    "id": "claim:silk-roads",
+    "statement": "The Silk Roads were a shifting network of land and maritime routes facilitating exchange of goods, people, knowledge, and cultural practices across Eurasia.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "note": "Do not imply one fixed route or uniform network across all centuries."
+  },
+  {
+    "id": "claim:changan-corridor",
+    "statement": "The Chang’an–Tianshan corridor took shape between the 2nd century BCE and 1st century CE and remained in use until the 16th century.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "note": "This chronology describes the inscribed corridor, not every route called part of the Silk Roads."
+  },
+  {
+    "id": "claim:cuneiform",
+    "statement": "Early cuneiform in Mesopotamia is associated with administrative record-keeping, and many early tablets are from Uruk.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "note": "The precise origins and location of invention should not be overstated."
+  }
+]

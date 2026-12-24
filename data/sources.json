@@ -1,0 +1,27 @@
+[
+  {
+    "id": "source:unesco-silk-roads",
+    "title": "About the Silk Roads",
+    "publisher": "UNESCO",
+    "url": "https://www.unesco.org/en/silk-roads/about-silk-roads",
+    "source_type": "institutional_overview",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "source:unesco-changan",
+    "title": "Silk Roads: the Routes Network of Chang’an-Tianshan Corridor",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/1442",
+    "source_type": "heritage_dossier",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "source:british-museum-cuneiform",
+    "title": "Cuneiform",
+    "publisher": "The British Museum (via Khan Academy)",
+    "url": "https://www.khanacademy.org/humanities/ap-art-history/ancient-mediterranean-ap/ancient-near-east-a/a/cuneiform",
+    "source_type": "museum_educational_resource",
+    "accessed": "2026-12-24",
+    "notes": "Introductory overview; consult specialist scholarship for detailed claims."
+  }
+]

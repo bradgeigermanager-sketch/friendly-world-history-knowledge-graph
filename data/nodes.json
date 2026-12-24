@@ -1,0 +1,97 @@
+[
+  {
+    "id": "process:silk-roads",
+    "type": "process",
+    "label": "Silk Roads exchange networks",
+    "summary": "A changing web of land and maritime routes connected communities across Eurasia, carrying goods, people, knowledge, technologies, languages, and beliefs.",
+    "temporal": {
+      "start": "-0200",
+      "end": "1800",
+      "display": "Developed over many centuries; routes and intensity varied",
+      "precision": "approximate",
+      "certainty_note": "A broad network label, not one road with a single start or end date."
+    },
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "place:chang-an",
+    "type": "place",
+    "label": "Chang’an (present-day Xi’an)",
+    "summary": "A major historical capital and eastern anchor of the UNESCO-inscribed Chang’an–Tianshan corridor.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Name and political role varied by period"
+    },
+    "claim_ids": [
+      "claim:changan-corridor"
+    ],
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "place:central-asia",
+    "type": "place",
+    "label": "Central Asia",
+    "summary": "A diverse region connected to multiple overland and transregional exchange routes.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Regional label; boundaries depend on context"
+    },
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "technology:cuneiform",
+    "type": "technology",
+    "label": "Cuneiform writing",
+    "summary": "A writing system used in ancient Mesopotamia; early tablets include administrative records.",
+    "temporal": {
+      "start": "-3200",
+      "end": null,
+      "display": "Emerges in the late fourth millennium BCE; use continued for centuries",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "place:uruk",
+    "type": "place",
+    "label": "Uruk",
+    "summary": "An ancient city in southern Mesopotamia associated with many early cuneiform tablets.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Ancient city with a long settlement history"
+    },
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "edge:central-asia-silk-roads",
+    "type": "CONNECTED_BY",
+    "from": "place:central-asia",
+    "to": "process:silk-roads",
+    "explanation": "Central Asian communities and routes formed important parts of the wider, changing network.",
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "edge:changan-central-asia",
+    "type": "CONNECTED_BY",
+    "from": "place:chang-an",
+    "to": "place:central-asia",
+    "explanation": "The inscribed corridor links Chang’an/Luoyang with the Zhetysu region of Central Asia.",
+    "claim_ids": [
+      "claim:changan-corridor"
+    ],
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "edge:uruk-cuneiform",
+    "type": "CONNECTED_BY",
+    "from": "place:uruk",
+    "to": "technology:cuneiform",
+    "explanation": "Many early tablets come from Uruk; the exact circumstances of invention should not be overstated.",
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1
+  }
+]
