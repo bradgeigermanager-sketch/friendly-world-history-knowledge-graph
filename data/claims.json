@@ -226,5 +226,58 @@
       "source:ohchr-nepal"
     ],
     "note": "Do not label Nepal a one-party communist state established by revolutionary seizure."
+  },
+  {
+    "id": "claim:mozambique-frelimo",
+    "statement": "FRELIMO led an armed struggle against Portuguese colonial rule and, after the 1974 Portuguese revolution and negotiated transition, Mozambique became independent on 25 June 1975 under a one-party socialist government; FRELIMO's formal adoption of Marxism-Leninism followed in 1977.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:mozambique-transition",
+      "source:angola-mozambique-revolution"
+    ],
+    "note": "Separate anti-colonial struggle, negotiated transfer, independence, and later ideological formalization."
+  },
+  {
+    "id": "claim:angola-mpla",
+    "statement": "The MPLA was one of several competing Angolan liberation movements; it established the government in Luanda at independence in November 1975 amid international intervention and an ensuing civil war, and later developed a Marxist-Leninist state orientation.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "note": "Do not represent independence as an uncontested single-movement revolution."
+  },
+  {
+    "id": "claim:ethiopian-derg",
+    "statement": "The Ethiopian Revolution began with strikes, mutinies, and broad popular unrest in 1974; a military committee known as the Derg displaced the emperor and took power, then adopted increasingly radical socialist and Marxist-Leninist positions amid factional conflict and repression.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "note": "Distinguish the diverse popular revolution from the military regime that consolidated power."
+  },
+  {
+    "id": "claim:sandinista",
+    "statement": "The Sandinista National Liberation Front emerged from anti-Somoza revolutionary organizing and helped lead the 1979 overthrow of the Somoza dictatorship; the revolutionary process included broad coalitions and subsequent contested political transformation.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "note": "Do not reduce the coalition to a single communist party or assume all participants shared one ideological programme."
+  },
+  {
+    "id": "claim:chile-allende",
+    "statement": "Salvador Allende became president in 1970 through constitutional elections as leader of the Popular Unity coalition, which included socialist and communist parties; his government pursued a parliamentary path toward socialism before being overthrown by a military coup in 1973.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:chile-allende"
+    ],
+    "note": "This is a crucial comparison but not a communist revolution by armed seizure of power."
   }
 ]
