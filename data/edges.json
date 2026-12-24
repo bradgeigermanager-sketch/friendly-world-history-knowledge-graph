@@ -359,10 +359,10 @@
   },
   {
     "id": "edge:greece-defeat",
-    "type": "OPPOSED",
+    "type": "CONNECTED_BY",
     "from": "event:greek-civil-war-communist-defeat",
     "to": "process:eastern-europe-sovietization",
-    "explanation": "The Greek communist insurgency was defeated, unlike communist state formations elsewhere in postwar Europe.",
+    "explanation": "The Greek communist insurgency was defeated, in contrast to the establishment of communist regimes elsewhere in postwar Europe; this comparison does not imply a direct causal relationship.",
     "claim_ids": [
       "claim:greece",
       "claim:east-europe"
