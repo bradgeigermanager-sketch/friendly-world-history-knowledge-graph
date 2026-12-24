@@ -221,5 +221,59 @@
     "source_type": "scholarly_comparative_chapter",
     "accessed": "2026-12-24",
     "notes": "Jack A. Goldstone; comparative framing."
+  },
+  {
+    "id": "source:lusophone-africa",
+    "title": "Socialist Politics in Lusophone Africa",
+    "publisher": "Oxford Research Encyclopedia of African History",
+    "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553379009",
+    "source_type": "scholarly_reference_article",
+    "accessed": "2026-12-24",
+    "notes": "Michael G. Panzer; compares socialist and Afro-socialist liberation movements in Portuguese African colonies."
+  },
+  {
+    "id": "source:mozambique-transition",
+    "title": "Mozambique at a Fork in the Road: The Institutional Diagnostic Project",
+    "publisher": "Institute for Social and Economic Studies / Cambridge University Press",
+    "url": "https://www.cambridge.org/core/books/mozambique-at-a-fork-in-the-road/general-approach-to-the-diagnostic/7A74EB829BECE5C7F4192348D3883397",
+    "source_type": "scholarly_country_study",
+    "accessed": "2026-12-24",
+    "notes": "Discusses FRELIMO's armed struggle, negotiated transition after Portugal's 1974 revolution, and 1975 independence."
+  },
+  {
+    "id": "source:angola-mozambique-revolution",
+    "title": "Angola and Mozambique: Institutionalizing Social Revolution in Africa",
+    "publisher": "The Review of Politics, Cambridge University Press",
+    "url": "https://www.cambridge.org/core/journals/review-of-politics/article/abs/angola-and-mozambique-institutionalizing-social-revolution-in-africa/EE55B67AF614C19A89EB09C2386E4127",
+    "source_type": "peer_reviewed_journal_article",
+    "accessed": "2026-12-24",
+    "notes": "Timothy W. Luke; compares MPLA and FRELIMO liberation organizations and post-independence state formation."
+  },
+  {
+    "id": "source:ethiopia-revolution",
+    "title": "Ethiopian State Formation and the Revolutionary Origins of EPRDF Dominance",
+    "publisher": "Cambridge University Press",
+    "url": "https://www.cambridge.org/core/books/ethiopias-developmental-state/ethiopian-state-formation-and-the-revolutionary-origins-of-eprdf-dominance/B289BE6923C0C6CBC67A288E31CCB1F3",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Describes the 1974 popular unrest, military Derg takeover, and subsequent turn to socialism."
+  },
+  {
+    "id": "source:sandinista-revolution",
+    "title": "The Sandinista Revolution and the FSLN",
+    "publisher": "Oxford Bibliographies in Latin American Studies",
+    "url": "https://academic.oup.com/reference/62379/reference-article-abstract/571444579",
+    "source_type": "scholarly_bibliography",
+    "accessed": "2026-12-24",
+    "notes": "Salvador Martí i Puig; FSLN origins and Sandinista revolutionary history."
+  },
+  {
+    "id": "source:chile-allende",
+    "title": "September 11, 1973: Breakdown of Democracy in Chile",
+    "publisher": "Oxford University Press",
+    "url": "https://academic.oup.com/book/56192/chapter/443482519",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Marian Schlotterbeck; Allende's elected Marxist government, constitutional path, and 1973 coup."
   }
 ]
