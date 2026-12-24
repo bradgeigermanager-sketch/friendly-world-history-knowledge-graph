@@ -1,1 +1,27 @@
-# friendly-world-history-knowledge-graph
+# Friendly World History Knowledge Graph
+
+An approachable, evidence-aware way to explore world history as an interconnected story of people, places, societies, ideas, technologies, environments, and events.
+
+Explore history through timelines, places, biographies, themes, and connections. Distinguish established evidence from interpretations, contested accounts, and open questions.
+
+## Principles
+- Global and comparative: no single region is the default timeline.
+- Connected: represent relationships among people, places, institutions, ideas, events, and environments.
+- Friendly without oversimplifying: clear language with historical nuance.
+- Evidence-aware: attach sources to claims and make disagreement visible.
+- Time- and place-aware: handle uncertain dates, changing borders, and historical names carefully.
+- Traceable: preserve provenance and reviewable change history.
+
+## Project documents
+- [Vision](docs/PROJECT_VISION.md)
+- [Knowledge model](docs/KNOWLEDGE_MODEL.md)
+- [Editorial standards](docs/EDITORIAL_STANDARDS.md)
+- [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Starter data](data/README.md)
+
+## Web preview
+A static landing page lives in site/. The first pass is a project preview, not yet an interactive historical graph.
+
+## Status
+Early foundation. This is not a comprehensive history database. Dataset expansion will be source-led and reviewed incrementally.

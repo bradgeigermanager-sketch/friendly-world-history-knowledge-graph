@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World History Graph Node",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "label",
+    "summary",
+    "status",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._-]*$"
+    },
+    "type": {
+      "enum": [
+        "person",
+        "group",
+        "polity",
+        "institution",
+        "place",
+        "event",
+        "process",
+        "period",
+        "concept",
+        "technology",
+        "work",
+        "source"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display": {
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "day",
+            "month",
+            "year",
+            "decade",
+            "century",
+            "approximate",
+            "range",
+            "unknown"
+          ]
+        },
+        "calendar": {
+          "type": "string"
+        },
+        "certainty_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision"
+      ],
+      "additionalProperties": false
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "reviewed",
+        "published",
+        "contested",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
