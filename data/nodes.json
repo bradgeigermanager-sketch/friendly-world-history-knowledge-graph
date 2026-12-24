@@ -114,5 +114,198 @@
       "precision": "approximate",
       "note": "Approximate archaeological-site location."
     }
+  },
+  {
+    "id": "place:kilwa-kisiwani",
+    "type": "place",
+    "label": "Kilwa Kisiwani",
+    "summary": "An East African island port and Swahili trading city whose archaeological remains document long-lived coastal urban life and Indian Ocean connections.",
+    "temporal": {
+      "start": "0900",
+      "end": "1900",
+      "display": "Occupied from approximately the 9th to the 19th century; prosperity peaked in the 13th and 14th centuries.",
+      "precision": "approximate",
+      "certainty_note": "The UNESCO chronology describes the site's occupation; the intensity and character of activity changed over time."
+    },
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Africa",
+    "location": {
+      "lat": -8.96,
+      "lon": 39.52,
+      "precision": "approximate",
+      "note": "Approximate location of Kilwa Kisiwani island, Tanzania; marker does not represent the full archaeological landscape."
+    }
+  },
+  {
+    "id": "group:swahili-coastal-communities",
+    "type": "group",
+    "label": "Swahili coastal communities",
+    "summary": "Historically diverse East African coastal communities whose languages, urban cultures, religious lives, and commercial practices developed through local histories and wider maritime relationships.",
+    "temporal": {
+      "start": "0600",
+      "end": null,
+      "display": "First-millennium CE roots and later, changing histories; no single start or end date applies to all communities.",
+      "precision": "approximate",
+      "certainty_note": "A broad analytical label for diverse communities, not a single polity or uniform population."
+    },
+    "claim_ids": [
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:loc-africa-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Africa"
+  },
+  {
+    "id": "process:western-indian-ocean-exchange",
+    "type": "process",
+    "label": "Western Indian Ocean exchange networks",
+    "summary": "Overlapping maritime and coastal networks linking communities around the Arabian Sea, Persian Gulf, Gulf of Oman, Gulf of Aden, Red Sea, East Africa, and South Asia through changing patterns of trade and mobility.",
+    "temporal": {
+      "start": "-0300",
+      "end": "0700",
+      "display": "A scholarly review focuses on archaeological evidence from approximately 300 BCE to 700 CE.",
+      "precision": "approximate",
+      "certainty_note": "This bounded period reflects the scope of the cited review, not the beginning or end of Indian Ocean exchange."
+    },
+    "claim_ids": [
+      "claim:western-indian-ocean-ancient-networks"
+    ],
+    "source_ids": [
+      "source:seland-western-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Cross-regional"
+  },
+  {
+    "id": "place:timbuktu",
+    "type": "place",
+    "label": "Timbuktu",
+    "summary": "A city near the Niger River and Sahara whose histories include commerce, scholarship, manuscript culture, and changing relationships with regional powers and networks.",
+    "temporal": {
+      "start": "1100",
+      "end": null,
+      "display": "A major commercial and intellectual centre by the medieval and early modern periods; its history extends beyond this period.",
+      "precision": "approximate",
+      "certainty_note": "The record focuses on documented medieval and early modern roles; it does not imply the city's history began then."
+    },
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "West Africa",
+    "location": {
+      "lat": 16.77,
+      "lon": -3.01,
+      "precision": "approximate",
+      "note": "Approximate modern city location in Mali; historical settlement extent and regional boundaries changed."
+    }
+  },
+  {
+    "id": "process:timbuktu-saharan-sahelian-exchange",
+    "type": "process",
+    "label": "Saharan and Sahelian exchange around Timbuktu",
+    "summary": "Commercial connections that made Timbuktu a crossroads for exchange among Saharan, Sahelian, and wider North and West African regions, including manuscript and commodity markets.",
+    "temporal": {
+      "start": "1200",
+      "end": "1600",
+      "display": "Especially visible in the medieval and early modern histories of Timbuktu; exact continuity varied.",
+      "precision": "approximate",
+      "certainty_note": "A regional process centred on Timbuktu for this case study, not a claim that all trans-Saharan routes shared one organization."
+    },
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "West Africa"
+  },
+  {
+    "id": "place:san-bartolo",
+    "type": "place",
+    "label": "San Bartolo",
+    "summary": "An archaeological site in Guatemala where excavated mural fragments preserve early Maya writing and calendar evidence.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Archaeological site with multiple construction phases; the case-study inscription is separately dated."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar",
+      "claim:maya-san-bartolo-writing-tradition"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica",
+    "location": {
+      "lat": 17.22,
+      "lon": -89.63,
+      "precision": "approximate",
+      "note": "Approximate archaeological site location in Guatemala."
+    }
+  },
+  {
+    "id": "event:san-bartolo-7-deer-inscription",
+    "type": "event",
+    "label": "San Bartolo 7 Deer calendar attestation",
+    "summary": "A painted mural fragment preserving the day notation 7 Deer, reported in a peer-reviewed study as the earliest securely dated Maya-region calendar notation known to its authors.",
+    "temporal": {
+      "start": "-0300",
+      "end": "-0200",
+      "display": "Dated by the study to approximately 300–200 BCE.",
+      "precision": "range",
+      "certainty_note": "The range is the authors' archaeological-context dating; it should not be narrowed to a single year."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar",
+      "claim:maya-san-bartolo-writing-tradition"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica"
+  },
+  {
+    "id": "concept:maya-calendar-notation",
+    "type": "concept",
+    "label": "Maya-region 260-day calendar notation",
+    "summary": "A calendrical notation tradition documented in the San Bartolo mural fragments; the 7 Deer sign corresponds to a day in the 260-day count discussed by the study.",
+    "temporal": {
+      "start": "-0300",
+      "end": null,
+      "display": "Attested at San Bartolo by approximately 300–200 BCE; the wider tradition has a longer and continuing history.",
+      "precision": "approximate",
+      "certainty_note": "The earliest attestation currently represented here is not the origin date of the system."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica"
   }
 ]
