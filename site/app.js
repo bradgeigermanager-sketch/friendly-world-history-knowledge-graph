@@ -1,4 +1,4 @@
-const DATA = { nodes: [], edges: [], claims: [], sources: [] };
+const DATA = { nodes: [], edges: [], claims: [], sources: [], researchGaps: [] };
 const $ = (s) => document.querySelector(s);
 const state = { query: "", type: "all", selected: null, zoom: 1, panX: 0, panY: 0 };
 const typeNames = { person:"People", group:"Groups", polity:"Polities", institution:"Institutions", place:"Places", event:"Events", process:"Processes", period:"Periods", concept:"Concepts", technology:"Technologies", work:"Works", source:"Sources" };
@@ -35,10 +35,10 @@ function renderCoverage(){
  const dated=DATA.nodes.filter(n=>n.temporal&&(n.temporal.start!==undefined||n.temporal.end!==undefined)).length;
  const linked=DATA.nodes.filter(n=>(n.source_ids||[]).length>0).length;
  const sourcedClaims=DATA.claims.filter(c=>(c.source_ids||[]).length>0).length;
- const totalClaims=DATA.claims.length;
+ const totalClaims=DATA.claims.length;\n const gapCounts=DATA.researchGaps.reduce((a,g)=>{a[g.status]=(a[g.status]||0)+1;return a;},{});\n const gapCards=DATA.researchGaps.map(g=>`<article class="gap-card"><div><strong>${esc(g.scope)}</strong><span class="meta">${esc(g.priority)} priority · ${esc(g.status)}</span></div><p>${esc(g.rationale)}</p><p class="meta">Regions: ${esc(g.regions.join(", "))}</p><p class="meta">Research questions: ${g.questions.length}</p></article>`).join("");
  const bar=(title,obj)=>'<section class="coverage-group"><h4>'+title+'</h4>'+Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="coverage-row"><span>'+esc(k)+'</span><span class="coverage-bar"><i style="width:'+Math.max(3,v/DATA.nodes.length*100)+'%"></i></span><strong>'+v+'</strong></div>').join("")+'</section>';
  const missing=DATA.nodes.filter(n=>!n.region||!n.temporal?.precision||!(n.source_ids||[]).length).map(n=>n.label);
- $("#coverage-dashboard").innerHTML='<div class="coverage-stats"><article><strong>'+DATA.nodes.length+'</strong><span>entities</span></article><article><strong>'+DATA.edges.length+'</strong><span>relationships</span></article><article><strong>'+dated+'/'+DATA.nodes.length+'</strong><span>with date bounds</span></article><article><strong>'+linked+'/'+DATA.nodes.length+'</strong><span>with source links</span></article><article><strong>'+sourcedClaims+'/'+totalClaims+'</strong><span>claims with sources</span></article></div><div class="coverage-columns">'+bar("Entity types",byType)+bar("Recorded regions",byRegion)+'</div><section class="coverage-group"><h4>Metadata review queue</h4><p class="meta">Records missing region, temporal precision, or direct source links should be reviewed. Missing metadata is a research prompt, not proof of historical absence.</p>'+(missing.length?'<ul>'+missing.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>No missing items detected by these basic checks.</p>')+'</section><p class="meta">This dashboard measures the current dataset only. It does not measure historical importance, population, cultural value, or the completeness of a region’s history.</p>';
+ $("#coverage-dashboard").innerHTML='<div class="coverage-stats"><article><strong>'+DATA.nodes.length+'</strong><span>entities</span></article><article><strong>'+DATA.edges.length+'</strong><span>relationships</span></article><article><strong>'+dated+'/'+DATA.nodes.length+'</strong><span>with date bounds</span></article><article><strong>'+linked+'/'+DATA.nodes.length+'</strong><span>with source links</span></article><article><strong>'+sourcedClaims+'/'+totalClaims+'</strong><span>claims with sources</span></article></div><div class="coverage-columns">'+bar("Entity types",byType)+bar("Recorded regions",byRegion)+'</div><section class="coverage-group"><h4>Metadata review queue</h4><p class="meta">Records missing region, temporal precision, or direct source links should be reviewed. Missing metadata is a research prompt, not proof of historical absence.</p>'+(missing.length?'<ul>'+missing.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>No missing items detected by these basic checks.</p>')+'</section><section class="coverage-group"><h4>Open research agenda (${DATA.researchGaps.length} registered gaps)</h4><div class="gap-grid">${gapCards}</div><p class="meta">Status counts: ${Object.entries(gapCounts).map(([k,v])=>esc(k)+" "+v).join(" · ")}</p><p><a href="docs/GLOBAL_COVERAGE_AND_RESEARCH.md">Read the global research process</a> · <a href="data/research_gaps.json">Open the research register</a></p></section><p class="meta">This dashboard measures the current dataset only. It does not measure historical importance, population, cultural value, or the completeness of a region’s history.</p>';
 }
 
 function renderFilters(){
@@ -76,8 +76,8 @@ function selectNode(id){
 async function load(){
  try{
   const base="data/";
-  const [nodes,edges,claims,sources]=await Promise.all(["nodes","edges","claims","sources"].map(async name=>{const r=await fetch(base+name+".json");if(!r.ok)throw new Error("Could not load "+name+".json ("+r.status+")");return r.json();}));
-  Object.assign(DATA,{nodes,edges,claims,sources});
+  const [nodes,edges,claims,sources]=await Promise.all(["nodes","edges","claims","sources","research_gaps"].map(async name=>{const r=await fetch(base+name+".json");if(!r.ok)throw new Error("Could not load "+name+".json ("+r.status+")");return r.json();}));
+  Object.assign(DATA,{nodes,edges,claims,sources,researchGaps:research_gaps});
   renderFilters(); renderGraph(); renderTimeline(); renderMap(); renderCoverage();
   $("#loading").hidden=true; $("#explorer").hidden=false;
   $("#details").innerHTML='<p class="muted">Choose an entity in the graph or search above to inspect its context, connections, claims, and sources.</p>';
