@@ -56,3 +56,4 @@ input{flex:1;min-width:180px}
 footer{border-top:1px solid var(--line);padding:1.5rem;text-align:center;color:var(--muted);font-size:.9rem}
 [hidden]{display:none!important}
 @media(max-width:760px){.explorer-grid{grid-template-columns:1fr}.controls{align-items:stretch}.controls label:not(.search-label){width:100%}.controls select{flex:1}.details-panel{min-height:180px}#graph{min-height:280px}}
+\n#graph{touch-action:pan-y;cursor:grab}#graph:active{cursor:grabbing}\n
