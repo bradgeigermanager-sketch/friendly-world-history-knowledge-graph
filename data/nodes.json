@@ -329,5 +329,524 @@
     "status": "proposed",
     "version": 1,
     "region": "Indian Ocean"
+  },
+  {
+    "id": "concept:marxism-leninism",
+    "type": "concept",
+    "label": "Marxism–Leninism",
+    "summary": "A political and theoretical tradition developed from Marxist ideas and Leninist party and state practices; interpretations and institutional forms varied across movements and states.",
+    "temporal": {
+      "start": "1917",
+      "end": null,
+      "display": "Developed as a state doctrine after the Bolshevik Revolution; later adapted in many settings.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-compare"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Transregional"
+  },
+  {
+    "id": "event:october-revolution-1917",
+    "type": "event",
+    "label": "Bolshevik / October Revolution",
+    "summary": "The Bolshevik seizure of central state power in Petrograd during the second of the 1917 Russian revolutions; it followed the February overthrow of the tsar.",
+    "temporal": {
+      "start": "1917-11",
+      "end": "1917-11",
+      "display": "October 1917 Old Style / November 1917 Gregorian calendar",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:ushmm-russian-revolution",
+      "source:oxford-russian-revolutions"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eastern Europe"
+  },
+  {
+    "id": "process:russian-civil-war",
+    "type": "process",
+    "label": "Russian Civil War and Bolshevik consolidation",
+    "summary": "A multi-sided conflict and series of campaigns, rebellions, interventions, and state-building struggles through which Bolshevik power was consolidated across former imperial territories.",
+    "temporal": {
+      "start": "1918",
+      "end": "1922",
+      "display": "Usually dated 1918–1921, with some scholars extending boundaries into 1922 or later.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eurasia"
+  },
+  {
+    "id": "polity:soviet-union",
+    "type": "polity",
+    "label": "Union of Soviet Socialist Republics",
+    "summary": "A federal state established in 1922 under Communist Party rule after the Bolshevik Revolution and civil war; its institutions and borders changed over time.",
+    "temporal": {
+      "start": "1922",
+      "end": "1991",
+      "display": "1922–1991",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eurasia"
+  },
+  {
+    "id": "institution:chinese-communist-party",
+    "type": "institution",
+    "label": "Chinese Communist Party",
+    "summary": "A political party founded in 1921 that developed through changing alliances, rural mobilization, war against Japan, civil war, and the establishment of the PRC.",
+    "temporal": {
+      "start": "1921",
+      "end": null,
+      "display": "Founded in 1921; continues to govern the People's Republic of China.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "event:chinese-communist-revolution",
+    "type": "event",
+    "label": "Chinese Communist Revolution",
+    "summary": "The extended revolutionary process culminating in CCP victory in the civil war and proclamation of the People's Republic in 1949.",
+    "temporal": {
+      "start": "1921",
+      "end": "1949",
+      "display": "Long revolutionary process; decisive civil-war victory and state formation in 1949.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "polity:people-republic-china",
+    "type": "polity",
+    "label": "People's Republic of China",
+    "summary": "The state proclaimed on 1 October 1949 following the Chinese Communist Party's victory on the mainland; its later history includes major transformations and ruptures.",
+    "temporal": {
+      "start": "1949",
+      "end": null,
+      "display": "Established in 1949; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "event:yugoslav-partisan-revolution",
+    "type": "event",
+    "label": "Yugoslav Partisan revolution",
+    "summary": "A communist-led wartime resistance and revolutionary process that challenged Axis occupation and rival domestic forces and culminated in a new federal communist-led state.",
+    "temporal": {
+      "start": "1941",
+      "end": "1946",
+      "display": "Wartime insurgency from 1941; postwar consolidation through the mid-1940s.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:yugoslavia"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "polity:socialist-federal-republic-yugoslavia",
+    "type": "polity",
+    "label": "Socialist Federal Republic of Yugoslavia",
+    "summary": "A multinational federal socialist state formed after the Partisan victory and governed by the Communist Party under Josip Broz Tito.",
+    "temporal": {
+      "start": "1945",
+      "end": "1992",
+      "display": "Federal socialist state established after World War II; formal dissolution began in 1991–1992.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:yugoslavia",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:albanian-communist-revolution",
+    "type": "event",
+    "label": "Albanian communist-led wartime revolution",
+    "summary": "A wartime resistance and revolutionary process through which Albanian communist forces established a communist-led government after World War II.",
+    "temporal": {
+      "start": "1941",
+      "end": "1946",
+      "display": "Party formation in 1941; revolutionary victory and state consolidation by 1944–1946.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:albania"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:cuban-revolution",
+    "type": "event",
+    "label": "Cuban Revolution",
+    "summary": "A broad anti-Batista revolutionary movement that overthrew the government in January 1959; the new leadership subsequently moved toward a declared socialist system.",
+    "temporal": {
+      "start": "1953",
+      "end": "1965",
+      "display": "Insurrectionary phase 1953–1959; institutional consolidation continued through the 1960s.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba",
+      "source:oxford-compare"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Caribbean"
+  },
+  {
+    "id": "polity:socialist-cuba",
+    "type": "polity",
+    "label": "Cuban socialist state",
+    "summary": "The post-1959 Cuban state developed through revolutionary consolidation, nationalization, party mergers, and formal declaration of socialism.",
+    "temporal": {
+      "start": "1959",
+      "end": null,
+      "display": "Revolutionary government established in 1959; socialism formally declared in the early 1960s.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Caribbean"
+  },
+  {
+    "id": "event:vietnamese-august-revolution",
+    "type": "event",
+    "label": "Vietnamese August Revolution",
+    "summary": "The Viet Minh's seizure of power in August 1945 amid the collapse of Japanese occupation and the end of the monarchy.",
+    "temporal": {
+      "start": "1945-08",
+      "end": "1945-09",
+      "display": "August–September 1945",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:vietnamese-revolutionary-wars",
+    "type": "process",
+    "label": "Vietnamese wars of independence and reunification",
+    "summary": "A sequence of distinct conflicts: struggle against French colonial restoration, division after 1954, and the later war ending in reunification in 1975.",
+    "temporal": {
+      "start": "1945",
+      "end": "1975",
+      "display": "1945–1975, with distinct phases and political actors.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam",
+      "source:cambridge-vietnam-august"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:socialist-republic-vietnam",
+    "type": "polity",
+    "label": "Socialist Republic of Vietnam",
+    "summary": "The unified Vietnamese state established in 1976 after the end of the Vietnam War and formal reunification.",
+    "temporal": {
+      "start": "1976",
+      "end": null,
+      "display": "Established in 1976; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "event:lao-pathet-lao-takeover",
+    "type": "event",
+    "label": "Pathet Lao takeover",
+    "summary": "The Pathet Lao's assumption of power in 1975 after prolonged Lao conflict, ending the monarchy and establishing a socialist republic.",
+    "temporal": {
+      "start": "1975-12",
+      "end": "1975-12",
+      "display": "December 1975",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:lao-peoples-democratic-republic",
+    "type": "polity",
+    "label": "Lao People's Democratic Republic",
+    "summary": "The Lao state established in December 1975 under the Lao People's Revolutionary Party after the Pathet Lao takeover.",
+    "temporal": {
+      "start": "1975",
+      "end": null,
+      "display": "Established in 1975; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:eastern-europe-sovietization",
+    "type": "process",
+    "label": "Postwar Sovietization of Eastern Europe",
+    "summary": "A varied set of political transformations through which communist parties established one-party regimes after World War II, shaped by occupation, local organization, coups, and coercion.",
+    "temporal": {
+      "start": "1944",
+      "end": "1953",
+      "display": "Approximately 1944–1953; processes differed substantially by country.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eastern Europe"
+  },
+  {
+    "id": "event:greek-civil-war-communist-defeat",
+    "type": "event",
+    "label": "Greek Civil War and communist defeat",
+    "summary": "A conflict in which communist-led resistance forces fought for political power after Axis occupation; the communist side was defeated in 1949.",
+    "temporal": {
+      "start": "1946",
+      "end": "1949",
+      "display": "Main civil-war phase 1946–1949; preceded by violent conflict in 1944–1945.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:greece"
+    ],
+    "source_ids": [
+      "source:cambridge-greece"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:saur-revolution-afghanistan",
+    "type": "event",
+    "label": "Saur Revolution",
+    "summary": "The April 1978 coup by leftist army officers aligned with the PDPA, overthrowing President Mohammed Daoud Khan and inaugurating a communist-led government.",
+    "temporal": {
+      "start": "1978-04",
+      "end": "1978-04",
+      "display": "April 1978",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
+  },
+  {
+    "id": "polity:democratic-republic-afghanistan-1978",
+    "type": "polity",
+    "label": "Democratic Republic of Afghanistan (1978–1992)",
+    "summary": "The state proclaimed after the Saur coup and governed by the PDPA; its rule faced internal divisions, rebellion, and Soviet military intervention.",
+    "temporal": {
+      "start": "1978",
+      "end": "1992",
+      "display": "1978–1992",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
+  },
+  {
+    "id": "event:khmer-rouge-seizure-phnom-penh",
+    "type": "event",
+    "label": "Khmer Rouge seizure of Phnom Penh",
+    "summary": "The Communist Party of Kampuchea's forces took Phnom Penh in April 1975 and established Democratic Kampuchea; the subsequent project involved forced transformation and genocide.",
+    "temporal": {
+      "start": "1975-04",
+      "end": "1975-04",
+      "display": "April 1975",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:democratic-kampuchea",
+    "type": "polity",
+    "label": "Democratic Kampuchea",
+    "summary": "The Khmer Rouge state from 1975 to 1979, whose radical social engineering, coercive apparatus, and mass violence culminated in genocide.",
+    "temporal": {
+      "start": "1975",
+      "end": "1979",
+      "display": "1975–1979",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:nepalese-maoist-insurgency",
+    "type": "process",
+    "label": "Nepalese Maoist insurgency and peace transition",
+    "summary": "An armed Maoist insurgency beginning in 1996 that ended through a 2006 peace agreement and developed into a political transition involving multiparty politics and abolition of the monarchy.",
+    "temporal": {
+      "start": "1996",
+      "end": "2008",
+      "display": "Armed conflict 1996–2006; subsequent political transition through 2008.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:nepal"
+    ],
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
   }
 ]
