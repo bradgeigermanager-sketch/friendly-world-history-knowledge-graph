@@ -27,3 +27,7 @@ The interactive explorer in `site/` includes a relationship graph, timeline, sch
 
 ## Status
 Early foundation. This is not a comprehensive history database. Dataset expansion will be source-led and reviewed incrementally.
+
+## Comparative historical case studies
+
+- [Communist revolutions and revolutionary state formation](docs/COMMUNIST_REVOLUTIONS.md) — comparative case studies, source-backed claims, and classification guidance.
