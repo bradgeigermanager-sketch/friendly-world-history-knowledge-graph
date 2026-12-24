@@ -17,7 +17,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Knowledge model](docs/KNOWLEDGE_MODEL.md)
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md)\n- [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)\n- [Research backlog](docs/RESEARCH_BACKLOG.md)
 - [Starter data](data/README.md)
 
 ## Web preview
