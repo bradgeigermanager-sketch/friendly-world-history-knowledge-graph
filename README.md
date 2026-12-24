@@ -18,7 +18,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)
+- [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)\n- [Initial comparative case studies](docs/CASE_STUDIES_INITIAL_SET.md)
 - [Research backlog](docs/RESEARCH_BACKLOG.md)
 - [Starter data](data/README.md)
 
