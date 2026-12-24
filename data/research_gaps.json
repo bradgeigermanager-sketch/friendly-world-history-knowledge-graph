@@ -489,7 +489,12 @@
       "Europe",
       "Caribbean",
       "Africa",
-      "Latin America"
+      "Latin America",
+      "Southeast Africa",
+      "Central Africa",
+      "Horn of Africa",
+      "Central America",
+      "South America"
     ],
     "periods": [
       "1917–1945",
@@ -538,8 +543,17 @@
       "event:greek-civil-war-communist-defeat",
       "event:saur-revolution-afghanistan",
       "event:khmer-rouge-seizure-phnom-penh",
-      "process:nepalese-maoist-insurgency"
+      "process:nepalese-maoist-insurgency",
+      "process:mozambique-liberation-and-socialist-state-formation",
+      "process:angolan-liberation-and-mpla-state-formation",
+      "event:ethiopian-revolution-1974",
+      "event:sandinista-revolution",
+      "process:chilean-road-to-socialism",
+      "polity:people-republic-mozambique",
+      "polity:people-republic-angola",
+      "polity:peoples-democratic-republic-ethiopia",
+      "polity:nicaragua-sandinista-government"
     ],
-    "notes": "Initial set is incomplete. Distinguish ideology, party, movement, revolution, civil war, coup, state formation, governance, and policy. Do not infer communist identity from nationalization or land reform alone."
+    "notes": "Initial set is incomplete. Distinguish ideology, party, movement, revolution, civil war, coup, state formation, governance, and policy. Do not infer communist identity from nationalization or land reform alone. Expanded with Lusophone African liberation movements, the Ethiopian Revolution and Derg, the Sandinista Revolution, and Chile's elected socialist path as a deliberate non-insurrectionary comparison."
   }
 ]
