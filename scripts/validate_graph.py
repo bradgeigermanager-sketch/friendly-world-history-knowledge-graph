@@ -69,7 +69,7 @@ def main():
         if not source.get("url", "").startswith("https://"):
             ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
     if ERRORS:
-        print("\\n".join(f"ERROR: {message}" for message in ERRORS))
+        print("\n".join(f"ERROR: {message}" for message in ERRORS))
         return 1
     print("OK: schema and reference validation passed")
     print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
