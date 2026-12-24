@@ -1,6 +1,6 @@
 const DATA = { nodes: [], edges: [], claims: [], sources: [] };
 const $ = (s) => document.querySelector(s);
-const state = { query: "", type: "all", selected: null };
+const state = { query: "", type: "all", selected: null, zoom: 1, panX: 0, panY: 0 };
 const typeNames = { person:"People", group:"Groups", polity:"Polities", institution:"Institutions", place:"Places", event:"Events", process:"Processes", period:"Periods", concept:"Concepts", technology:"Technologies", work:"Works", source:"Sources" };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function nodeById(id){ return DATA.nodes.find(n=>n.id===id); }
@@ -13,11 +13,11 @@ function renderFilters(){
 function renderGraph(){
  const visible=DATA.nodes.filter(matches), ids=new Set(visible.map(n=>n.id));
  const edges=DATA.edges.filter(e=>ids.has(e.from)&&ids.has(e.to));
- const w=900,h=Math.max(440,Math.ceil(visible.length/3)*170);
+ const w=900,h=Math.max(440,Math.ceil(visible.length/3)*170);\n const viewW=w/state.zoom, viewH=h/state.zoom;\n const viewX=(w-viewW)/2+state.panX, viewY=(h-viewH)/2+state.panY;
  const positions=new Map(visible.map((n,i)=>[n.id,{x:145+(i%3)*305,y:90+Math.floor(i/3)*155}]));
  const lines=edges.map(e=>{const a=positions.get(e.from),b=positions.get(e.to);return '<g class="edge"><line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/><text x="'+((a.x+b.x)/2)+'" y="'+((a.y+b.y)/2-8)+'">'+esc(e.type.replaceAll("_"," ").toLowerCase())+'</text></g>';}).join("");
  const circles=visible.map(n=>{const p=positions.get(n.id);return '<g class="node '+(state.selected===n.id?'selected':'')+'" data-id="'+esc(n.id)+'" tabindex="0" role="button" aria-label="Open '+esc(n.label)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="48"/><text class="node-type" x="'+p.x+'" y="'+(p.y-5)+'">'+esc((typeNames[n.type]||n.type).slice(0,18))+'</text><text class="node-label" x="'+p.x+'" y="'+(p.y+14)+'">'+esc(n.label.length>25?n.label.slice(0,23)+"…":n.label)+'</text></g>';}).join("");
- $("#graph").setAttribute("viewBox","0 0 "+w+" "+h);
+ $("#graph").setAttribute("viewBox",viewX+" "+viewY+" "+viewW+" "+viewH);
  $("#graph").innerHTML=lines+circles;
  $("#graph-count").textContent=visible.length+" entities · "+edges.length+" visible connections";
  $("#empty-state").hidden=visible.length>0;
@@ -48,5 +48,5 @@ async function load(){
 }
 $("#search").addEventListener("input",e=>{state.query=e.target.value;renderGraph();});
 $("#type-filter").addEventListener("change",e=>{state.type=e.target.value;renderGraph();});
-$("#reset").addEventListener("click",()=>{$("#search").value="";$("#type-filter").value="all";state.query="";state.type="all";state.selected=null;renderGraph();$("#details").innerHTML='<p class="muted">Choose an entity in the graph to inspect its context and evidence.</p>';});
+$("#zoom-in").addEventListener("click",()=>{state.zoom=Math.min(3,state.zoom*1.25);renderGraph();});\n$("#zoom-out").addEventListener("click",()=>{state.zoom=Math.max(0.65,state.zoom/1.25);renderGraph();});\n$("#reset-view").addEventListener("click",()=>{state.zoom=1;state.panX=0;state.panY=0;renderGraph();});\nlet drag=null;\n$("#graph").addEventListener("pointerdown",e=>{if(e.target.closest(".node"))return;drag={x:e.clientX,y:e.clientY,px:state.panX,py:state.panY};$("#graph").setPointerCapture(e.pointerId);});\n$("#graph").addEventListener("pointermove",e=>{if(!drag)return;const rect=$("#graph").getBoundingClientRect();const scale=900/state.zoom/rect.width;state.panX=drag.px-(e.clientX-drag.x)*scale;state.panY=drag.py-(e.clientY-drag.y)*scale;renderGraph();});\n$("#graph").addEventListener("pointerup",()=>{drag=null;});\n$("#graph").addEventListener("pointercancel",()=>{drag=null;});\n$("#graph").addEventListener("wheel",e=>{e.preventDefault();state.zoom=Math.max(.65,Math.min(3,state.zoom*(e.deltaY<0?1.12:.89)));renderGraph();},{passive:false});\n$("#reset").addEventListener("click",()=>{$("#search").value="";$("#type-filter").value="all";state.query="";state.type="all";state.selected=null;state.zoom=1;state.panX=0;state.panY=0;renderGraph();$("#details").innerHTML='<p class="muted">Choose an entity in the graph to inspect its context and evidence.</p>';});
 load();
