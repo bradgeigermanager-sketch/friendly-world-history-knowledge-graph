@@ -44,10 +44,12 @@ def main():
     source_ids = unique_ids(data["sources"], "source")
     gaps = load(DATA / "research_gaps.json")
     unique_ids(gaps, "research gap")
-    for name, schema in (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
-                         ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
-                         ("research_gaps", "research_gap.schema.json")):
-        validate_schema(data[name] if name in data else gaps, schema, name)
+    schemas = (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
+               ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
+               ("research gaps", "research_gap.schema.json"))
+    for label, schema in schemas:
+        records = gaps if label == "research gaps" else data[label]
+        validate_schema(records, schema, label)
     for edge in data["edges"]:
         for endpoint in ("from", "to"):
             if edge.get(endpoint) not in node_ids:
@@ -71,6 +73,7 @@ def main():
         return 1
     print("OK: schema and reference validation passed")
     print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
+    print(f"{len(gaps)} research gaps")
     return 0
 
 if __name__ == "__main__":
