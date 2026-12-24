@@ -31,3 +31,5 @@ Early foundation. This is not a comprehensive history database. Dataset expansio
 ## Comparative historical case studies
 
 - [Communist revolutions and revolutionary state formation](docs/COMMUNIST_REVOLUTIONS.md) — comparative case studies, source-backed claims, and classification guidance.
+
+- [Further comparative cases: Africa and Latin America](docs/COMMUNIST_REVOLUTIONS_AFRICA_LATIN_AMERICA.md)
