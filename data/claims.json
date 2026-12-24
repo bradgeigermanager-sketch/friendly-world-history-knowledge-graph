@@ -28,5 +28,65 @@
       "source:british-museum-cuneiform"
     ],
     "note": "The precise origins and location of invention should not be overstated."
+  },
+  {
+    "id": "claim:kilwa-swahili-trade",
+    "statement": "Kilwa Kisiwani and Songo Mnara were Swahili trading cities whose prosperity was closely connected to Indian Ocean commerce; UNESCO describes trade in goods including gold and ivory from the hinterland and imported silver, carnelian, perfumes, Persian ceramics, and Chinese porcelain.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "note": "This is a concise synthesis of the UNESCO World Heritage description. Do not infer that all commodities moved in equal quantities or that the listed trade was constant throughout the site's occupation."
+  },
+  {
+    "id": "claim:swahili-african-agency",
+    "statement": "The Swahili coast's maritime societies developed through the agency of East African communities and their interactions with wider Indian Ocean networks; linguistic and archaeological evidence supports Bantu-speaking roots for Kiswahili alongside substantial language contact.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:loc-africa-indian-ocean"
+    ],
+    "note": "The Library of Congress guide summarizes scholarship and explicitly counters older accounts that treated Swahili society as primarily founded by overseas settlers. Avoid presenting coastal communities as culturally uniform."
+  },
+  {
+    "id": "claim:western-indian-ocean-ancient-networks",
+    "statement": "Archaeological evidence indicates that the western Indian Ocean connected communities across East Africa, Arabia, the Persian Gulf, South Asia, and the Red Sea during the centuries around the turn of the first millennium CE.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:seland-western-indian-ocean"
+    ],
+    "note": "The cited review concentrates on the western Indian Ocean and emphasizes archaeological evidence; it does not represent every part of the Indian Ocean equally."
+  },
+  {
+    "id": "claim:timbuktu-scholarship-trade",
+    "statement": "Timbuktu was an important intellectual and spiritual centre in the 15th and 16th centuries and a commercial crossroads where manuscripts were traded alongside goods moving between Saharan and Sahelian regions.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "note": "Use UNESCO's broad heritage synthesis as a starting point. Avoid repeating its school and student totals without checking their historical basis and definitions."
+  },
+  {
+    "id": "claim:maya-san-bartolo-calendar",
+    "statement": "Painted mural fragments from a sealed architectural context at San Bartolo, Guatemala, preserve a Maya-region calendar notation identified as 7 Deer and dated by the study's authors to 300–200 BCE.",
+    "status": "proposed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "note": "This is the dating and interpretation reported by the 2022 study. It is an early attestation, not proof that the calendar system originated at San Bartolo or at that date."
+  },
+  {
+    "id": "claim:maya-san-bartolo-writing-tradition",
+    "statement": "The San Bartolo mural fragments include multiple text fragments and evidence of multiple scribal hands, which the authors interpret as evidence of an established writing tradition by 300–200 BCE.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "note": "The record documents an already developed tradition in this context; it does not identify a single inventor or the first moment of writing."
   }
 ]
