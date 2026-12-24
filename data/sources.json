@@ -23,5 +23,50 @@
     "source_type": "museum_educational_resource",
     "accessed": "2026-12-24",
     "notes": "Introductory overview; consult specialist scholarship for detailed claims."
+  },
+  {
+    "id": "source:unesco-kilwa",
+    "title": "Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/144",
+    "source_type": "heritage_dossier",
+    "accessed": "2026-12-24",
+    "notes": "Institutional heritage synthesis; pair with specialist archaeological scholarship for detailed interpretation."
+  },
+  {
+    "id": "source:loc-africa-indian-ocean",
+    "title": "Africa in the Indian Ocean World: Introduction",
+    "publisher": "Library of Congress",
+    "url": "https://guides.loc.gov/africa-in-the-indian-ocean-world",
+    "source_type": "research_guide",
+    "accessed": "2026-12-24",
+    "notes": "Research guide synthesizing scholarship; especially useful for East African agency, language, and exchange context."
+  },
+  {
+    "id": "source:seland-western-indian-ocean",
+    "title": "Archaeology of Trade in the Western Indian Ocean, 300 BC–AD 700",
+    "publisher": "Journal of Archaeological Research / Springer Nature",
+    "url": "https://link.springer.com/article/10.1007/s10814-014-9075-7",
+    "source_type": "peer_reviewed_review_article",
+    "accessed": "2026-12-24",
+    "notes": "Eivind Heldaas Seland, 2014, volume 22, pages 367–402; open-access review of archaeological research."
+  },
+  {
+    "id": "source:unesco-timbuktu",
+    "title": "Timbuktu",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/119",
+    "source_type": "heritage_dossier",
+    "accessed": "2026-12-24",
+    "notes": "Institutional heritage synthesis; numerical descriptions of historic schools/students should be independently checked before reuse."
+  },
+  {
+    "id": "source:stuart-et-al-maya-calendar",
+    "title": "An early Maya calendar record from San Bartolo, Guatemala",
+    "publisher": "Science Advances (indexed by PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35417231/",
+    "source_type": "peer_reviewed_research_article",
+    "accessed": "2026-12-24",
+    "notes": "David Stuart, Heather Hurst, Boris Beltrán, and William Saturno, 2022; DOI 10.1126/sciadv.abl9290."
   }
 ]
