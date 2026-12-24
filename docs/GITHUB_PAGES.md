@@ -20,7 +20,7 @@ The address becomes live only after the workflow is run against the default bran
 
 ## Local preview
 
-Serve the repository root with any static HTTP server, then open `/site/`. The explorer fetches `../data/{nodes,edges,claims,sources}.json`; opening the HTML directly as a `file://` URL is not supported because browsers restrict local JSON fetches.
+Serve the repository root with any static HTTP server, then open `/site/`. The explorer fetches `data/{nodes,edges,claims,sources,research_gaps}.json`; opening the HTML directly as a `file://` URL is not supported because browsers restrict local JSON fetches.
 
 ## Published interface components
 
@@ -28,6 +28,6 @@ The Pages site currently includes:
 - Interactive entity/relationship graph.
 - Timeline generated from numeric year bounds in node temporal records. Negative years are BCE; dates are approximate where the record says so. Missing bounds are not inferred.
 - Schematic coordinate plot for place records with location metadata. Each marker includes its precision and note. Regional centroids are not precise locations, and the plot is not a historical boundary map.
-- Coverage/evidence dashboard reporting dataset counts and missing metadata. These diagnostics do not establish that the dataset is historically representative or complete.
+- Coverage/evidence dashboard reporting dataset counts and missing metadata, plus the structured research-gap agenda. These diagnostics do not establish that the dataset is historically representative or complete.
 
 The site reads canonical JSON from `data/`; do not maintain a separate manually edited copy of the same records under `site/`.
