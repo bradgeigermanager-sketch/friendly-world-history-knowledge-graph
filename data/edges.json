@@ -418,5 +418,82 @@
     ],
     "status": "proposed",
     "version": 1
+  },
+  {
+    "id": "edge:mozambique-frelimo-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:mozambique-liberation-and-socialist-state-formation",
+    "to": "polity:people-republic-mozambique",
+    "explanation": "The FRELIMO-led liberation struggle and negotiated transition culminated in independence and the establishment of a one-party socialist state in 1975.",
+    "claim_ids": [
+      "claim:mozambique-frelimo"
+    ],
+    "source_ids": [
+      "source:mozambique-transition",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:angola-mpla-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:angolan-liberation-and-mpla-state-formation",
+    "to": "polity:people-republic-angola",
+    "explanation": "The liberation struggle and contested independence process culminated in the MPLA-led government in 1975; rival movements and foreign intervention shaped the conflict.",
+    "claim_ids": [
+      "claim:angola-mpla"
+    ],
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:ethiopia-derg-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:ethiopian-revolution-1974",
+    "to": "polity:peoples-democratic-republic-ethiopia",
+    "explanation": "The popular upheaval ended imperial rule, while the Derg's military takeover and subsequent socialist turn produced a distinct military-led revolutionary state project.",
+    "claim_ids": [
+      "claim:ethiopian-derg"
+    ],
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:sandinista-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:sandinista-revolution",
+    "to": "polity:nicaragua-sandinista-government",
+    "explanation": "The 1979 overthrow of the Somoza dictatorship established the revolutionary government led by the FSLN, which governed through a broader and changing political context.",
+    "claim_ids": [
+      "claim:sandinista"
+    ],
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:chile-comparative-path",
+    "type": "CONNECTED_BY",
+    "from": "process:chilean-road-to-socialism",
+    "to": "concept:marxism-leninism",
+    "explanation": "Chile's elected Marxist-led coalition provides a comparison with communist revolutionary state formations, but followed a constitutional electoral path rather than armed seizure of power.",
+    "claim_ids": [
+      "claim:chile-allende"
+    ],
+    "source_ids": [
+      "source:chile-allende"
+    ],
+    "status": "proposed",
+    "version": 1
   }
 ]
