@@ -6,6 +6,41 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&
 function nodeById(id){ return DATA.nodes.find(n=>n.id===id); }
 function related(id){ return DATA.edges.filter(e=>e.from===id||e.to===id); }
 function matches(n){ const q=state.query.trim().toLowerCase(); return (!q || [n.label,n.summary,n.id,n.type].join(" ").toLowerCase().includes(q)) && (state.type==="all"||n.type===state.type); }
+
+function historicalYear(value){ if(value===null||value===undefined||value==="")return null; const n=Number(value); return Number.isFinite(n)?n:null; }
+function yearLabel(year){ if(year===null)return "Date not specified"; return year<0?Math.abs(year)+" BCE":year===0?"c. 1 BCE/CE boundary":year+" CE"; }
+function renderTimeline(){
+ const records=DATA.nodes.map(n=>({node:n,start:historicalYear(n.temporal?.start),end:historicalYear(n.temporal?.end)})).filter(x=>x.start!==null||x.end!==null).sort((a,b)=>(a.start??a.end)-(b.start??b.end));
+ const host=$("#timeline-list");
+ if(!records.length){host.innerHTML='<p class="muted">No dated records yet. Add temporal.start or temporal.end values with a precision note.</p>';return;}
+ const years=records.flatMap(x=>[x.start,x.end].filter(v=>v!==null)); const min=Math.min(...years),max=Math.max(...years),span=Math.max(1,max-min);
+ host.innerHTML=records.map(x=>{const left=(( (x.start??x.end)-min)/span)*100;const width=x.start!==null&&x.end!==null?Math.max(2,((x.end-x.start)/span)*100):2;const t=x.node.temporal||{};return '<article class="timeline-item"><div class="timeline-copy"><button class="text-button" data-timeline="'+esc(x.node.id)+'">'+esc(x.node.label)+'</button><p class="meta">'+esc(yearLabel(x.start))+' – '+esc(yearLabel(x.end))+' · '+esc(t.precision||"precision unspecified")+'</p><p>'+esc(t.certainty_note||"")+'</p></div><div class="timeline-track" aria-label="'+esc(x.node.label)+' chronology"><span style="left:'+left+'%;width:'+width+'%"></span></div></article>';}).join("");
+ host.querySelectorAll("[data-timeline]").forEach(b=>b.addEventListener("click",()=>{selectNode(b.dataset.timeline);$("#explorer").scrollIntoView({behavior:"smooth",block:"start"});}));
+}
+function renderMap(){
+ const places=DATA.nodes.filter(n=>n.type==="place"&&n.location&&Number.isFinite(n.location.lat)&&Number.isFinite(n.location.lon));
+ const host=$("#map-points");
+ if(!places.length){host.innerHTML='<p class="muted">No georeferenced place records yet. Add qualified location metadata to place records.</p>';return;}
+ const W=900,H=420,pad=55;
+ const x=lon=>pad+(lon+180)/360*(W-2*pad),y=lat=>H-pad-(lat+60)/150*(H-2*pad);
+ const grid=[-120,-60,0,60,120].map(lon=>'<line class="map-grid" x1="'+x(lon)+'" y1="'+pad+'" x2="'+x(lon)+'" y2="'+(H-pad)+'"/>').join("")+
+ [-30,0,30,60].map(lat=>'<line class="map-grid" x1="'+pad+'" y1="'+y(lat)+'" x2="'+(W-pad)+'" y2="'+y(lat)+'"/>').join("");
+ const dots=places.map(n=>{const p=n.location;return '<g class="map-marker" tabindex="0" role="button" data-map="'+esc(n.id)+'" aria-label="Inspect '+esc(n.label)+'"><circle cx="'+x(p.lon)+'" cy="'+y(p.lat)+'" r="9"/><text x="'+(x(p.lon)+12)+'" y="'+(y(p.lat)-10)+'">'+esc(n.label)+'</text></g>';}).join("");
+ host.innerHTML='<svg class="map-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Schematic world coordinate plot of georeferenced historical places">'+grid+'<rect x="'+pad+'" y="'+pad+'" width="'+(W-2*pad)+'" height="'+(H-2*pad)+'" class="map-boundary"/>'+dots+'</svg><ul class="map-legend">'+places.map(n=>'<li><button class="text-button" data-map-list="'+esc(n.id)+'">'+esc(n.label)+'</button> <span class="meta">('+esc(n.region||"region unspecified")+'; '+esc(n.location.precision||"precision unspecified")+')</span><p class="meta">'+esc(n.location.note||"")+'</p></li>').join("")+'</ul><p class="meta">Schematic longitude/latitude plot, not a reconstructed historical boundary map. Markers are approximate or regional centroids where stated; modern coordinates do not imply fixed historical borders.</p>';
+ host.querySelectorAll("[data-map],[data-map-list]").forEach(el=>{const open=()=>{selectNode(el.dataset.map||el.dataset.mapList);$("#explorer").scrollIntoView({behavior:"smooth",block:"start"});};el.addEventListener("click",open);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
+}
+function renderCoverage(){
+ const counts=(key)=>DATA.nodes.reduce((a,n)=>{const v=key(n)||"Not recorded";a[v]=(a[v]||0)+1;return a;},{});
+ const byType=counts(n=>n.type),byRegion=counts(n=>n.region);
+ const dated=DATA.nodes.filter(n=>n.temporal&&(n.temporal.start!==undefined||n.temporal.end!==undefined)).length;
+ const linked=DATA.nodes.filter(n=>(n.source_ids||[]).length>0).length;
+ const sourcedClaims=DATA.claims.filter(c=>(c.source_ids||[]).length>0).length;
+ const totalClaims=DATA.claims.length;
+ const bar=(title,obj)=>'<section class="coverage-group"><h4>'+title+'</h4>'+Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="coverage-row"><span>'+esc(k)+'</span><span class="coverage-bar"><i style="width:'+Math.max(3,v/DATA.nodes.length*100)+'%"></i></span><strong>'+v+'</strong></div>').join("")+'</section>';
+ const missing=DATA.nodes.filter(n=>!n.region||!n.temporal?.precision||!(n.source_ids||[]).length).map(n=>n.label);
+ $("#coverage-dashboard").innerHTML='<div class="coverage-stats"><article><strong>'+DATA.nodes.length+'</strong><span>entities</span></article><article><strong>'+DATA.edges.length+'</strong><span>relationships</span></article><article><strong>'+dated+'/'+DATA.nodes.length+'</strong><span>with date bounds</span></article><article><strong>'+linked+'/'+DATA.nodes.length+'</strong><span>with source links</span></article><article><strong>'+sourcedClaims+'/'+totalClaims+'</strong><span>claims with sources</span></article></div><div class="coverage-columns">'+bar("Entity types",byType)+bar("Recorded regions",byRegion)+'</div><section class="coverage-group"><h4>Metadata review queue</h4><p class="meta">Records missing region, temporal precision, or direct source links should be reviewed. Missing metadata is a research prompt, not proof of historical absence.</p>'+(missing.length?'<ul>'+missing.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>No missing items detected by these basic checks.</p>')+'</section><p class="meta">This dashboard measures the current dataset only. It does not measure historical importance, population, cultural value, or the completeness of a region’s history.</p>';
+}
+
 function renderFilters(){
  const types=[...new Set(DATA.nodes.map(n=>n.type))].sort();
  $("#type-filter").innerHTML='<option value="all">All categories</option>'+types.map(t=>'<option value="'+esc(t)+'">'+esc(typeNames[t]||t)+'</option>').join("");
@@ -43,7 +78,7 @@ async function load(){
   const base="data/";
   const [nodes,edges,claims,sources]=await Promise.all(["nodes","edges","claims","sources"].map(async name=>{const r=await fetch(base+name+".json");if(!r.ok)throw new Error("Could not load "+name+".json ("+r.status+")");return r.json();}));
   Object.assign(DATA,{nodes,edges,claims,sources});
-  renderFilters(); renderGraph();
+  renderFilters(); renderGraph(); renderTimeline(); renderMap(); renderCoverage();
   $("#loading").hidden=true; $("#explorer").hidden=false;
   $("#details").innerHTML='<p class="muted">Choose an entity in the graph or search above to inspect its context, connections, claims, and sources.</p>';
  }catch(err){$("#loading").textContent="The graph data could not be loaded. "+err.message+" Please open this site through its GitHub Pages address rather than as a local file.";}
