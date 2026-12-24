@@ -33,6 +33,16 @@ class GraphValidationTests(unittest.TestCase):
                 for identifier in record.get("source_ids", []):
                     self.assertIn(identifier, source_ids)
 
+    def test_research_gap_register_is_structured(self):
+        gaps = json.loads((ROOT / "data/research_gaps.json").read_text(encoding="utf-8"))
+        self.assertIsInstance(gaps, list)
+        self.assertGreater(len(gaps), 0)
+        identifiers = [item["id"] for item in gaps]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+        for item in gaps:
+            self.assertIn(item["status"], {"open", "researching", "ready_for_review", "addressed"})
+            self.assertTrue(item["scope"])
+
     def test_full_validator_passes(self):
         result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT,
                                  text=True, capture_output=True)
