@@ -18,7 +18,8 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)\n- [Initial comparative case studies](docs/CASE_STUDIES_INITIAL_SET.md)
+- [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)
+- [Initial comparative case studies](docs/CASE_STUDIES_INITIAL_SET.md)
 - [Research backlog](docs/RESEARCH_BACKLOG.md)
 - [Starter data](data/README.md)
 
@@ -31,5 +32,5 @@ Early foundation. This is not a comprehensive history database. Dataset expansio
 ## Comparative historical case studies
 
 - [Communist revolutions and revolutionary state formation](docs/COMMUNIST_REVOLUTIONS.md) — comparative case studies, source-backed claims, and classification guidance.
-
 - [Further comparative cases: Africa and Latin America](docs/COMMUNIST_REVOLUTIONS_AFRICA_LATIN_AMERICA.md)
+- [Comparative framework for revolutions and state transformation](docs/COMPARATIVE_REVOLUTION_FRAMEWORK.md) — reusable dimensions, cross-case orientation, evidence protocol, and review workflow.
