@@ -21,7 +21,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Starter data](data/README.md)
 
 ## Web preview
-A static landing page lives in site/. The first pass is a project preview, not yet an interactive historical graph.
+The interactive explorer in `site/` includes a relationship graph, timeline, schematic place plot, and research coverage dashboard. The GitHub Pages workflow publishes it only from the default branch or manual deployment.
 
 ## Status
 Early foundation. This is not a comprehensive history database. Dataset expansion will be source-led and reviewed incrementally.
