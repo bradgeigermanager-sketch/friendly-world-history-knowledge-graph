@@ -307,5 +307,27 @@
     "status": "proposed",
     "version": 1,
     "region": "Mesoamerica"
+  },
+  {
+    "id": "process:kilwa-era-indian-ocean-trade",
+    "type": "process",
+    "label": "Indian Ocean trade in Kilwa's era",
+    "summary": "Maritime and hinterland commercial connections associated with Kilwa's prosperity, including trade with Arabia, India, and China.",
+    "temporal": {
+      "start": "1200",
+      "end": "1600",
+      "display": "Especially documented for the 13th–16th centuries.",
+      "precision": "century",
+      "certainty_note": "This period describes the trade highlighted in the UNESCO site account; it does not imply the same intensity in every century."
+    },
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Indian Ocean"
   }
 ]
