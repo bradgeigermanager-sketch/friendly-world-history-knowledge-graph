@@ -68,5 +68,158 @@
     "source_type": "peer_reviewed_research_article",
     "accessed": "2026-12-24",
     "notes": "David Stuart, Heather Hurst, Boris Beltrán, and William Saturno, 2022; DOI 10.1126/sciadv.abl9290."
+  },
+  {
+    "id": "source:ushmm-russian-revolution",
+    "title": "Russian Revolution, 1917",
+    "publisher": "United States Holocaust Memorial Museum",
+    "url": "https://encyclopedia.ushmm.org/content/en/article/the-russian-revolution-1917",
+    "source_type": "institutional_historical_overview",
+    "accessed": "2026-12-24",
+    "notes": "Distinguishes February and Bolshevik October revolutions."
+  },
+  {
+    "id": "source:oxford-russian-revolutions",
+    "title": "Russian Revolutions and Civil War, 1917–1921",
+    "publisher": "Oxford Bibliographies in International Relations",
+    "url": "https://academic.oup.com/reference/62360/reference-article-abstract/554546917",
+    "source_type": "scholarly_bibliography",
+    "accessed": "2026-12-24",
+    "notes": "Michael Kort; historiographical overview."
+  },
+  {
+    "id": "source:oxford-russian-civil-war",
+    "title": "Russian Civil War, 1918–1921",
+    "publisher": "Oxford Bibliographies in International Relations",
+    "url": "https://academic.oup.com/reference/62399/reference-article-abstract/571721279",
+    "source_type": "scholarly_bibliography",
+    "accessed": "2026-12-24",
+    "notes": "Roger Reese; competing boundaries and multiple opponents."
+  },
+  {
+    "id": "source:us-state-chinese-revolution",
+    "title": "The Chinese Revolution of 1949",
+    "publisher": "U.S. Department of State, Office of the Historian",
+    "url": "https://history.state.gov/milestones/1945-1952/chinese-rev",
+    "source_type": "government_historical_overview",
+    "accessed": "2026-12-24",
+    "notes": "Retired historical overview; supplement with specialist scholarship."
+  },
+  {
+    "id": "source:oxford-chinese-civil-war",
+    "title": "Chinese Civil War, 1945–1949",
+    "publisher": "Oxford Bibliographies in Military History",
+    "url": "https://academic.oup.com/reference/62399/reference-article-abstract/555386864",
+    "source_type": "scholarly_bibliography",
+    "accessed": "2026-12-24",
+    "notes": "Harold Tanner; international and civil-war context."
+  },
+  {
+    "id": "source:oxford-yugoslavia-albania",
+    "title": "The Muslim Road to the Communist Triumph in Yugoslavia",
+    "publisher": "Oxford University Press",
+    "url": "https://academic.oup.com/book/7983/chapter-abstract/153314929",
+    "source_type": "scholarly_monograph_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Marko Attila Hoare; indigenous communist-led wartime revolutions in Yugoslavia and Albania."
+  },
+  {
+    "id": "source:cambridge-cuba",
+    "title": "Cuba since 1959",
+    "publisher": "Cambridge University Press",
+    "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-latin-america/cuba-since-1959/5E9B54B13EDB656F5C6CA61626D86B26",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Post-1959 consolidation and transformation."
+  },
+  {
+    "id": "source:cambridge-vietnam-august",
+    "title": "The Vietnamese August Revolution Reinterpreted",
+    "publisher": "The Journal of Asian Studies, Cambridge University Press",
+    "url": "https://www.cambridge.org/core/journals/journal-of-asian-studies/article/abs/vietnamese-august-revolution-reinterpreted/83FED82A8ABBA8ACB20DDDD47DF05062",
+    "source_type": "peer_reviewed_journal_article",
+    "accessed": "2026-12-24",
+    "notes": "Huynh Kim Khanh; social conditions and Viet Minh organization."
+  },
+  {
+    "id": "source:loc-vietnam",
+    "title": "Vietnam: A Country Study",
+    "publisher": "Library of Congress, Federal Research Division",
+    "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/vi/vietnamcountryst00cima_0/vietnamcountryst00cima_0.pdf",
+    "source_type": "government_country_study",
+    "accessed": "2026-12-24",
+    "notes": "Notes independence and reunification goals predated communist leadership."
+  },
+  {
+    "id": "source:cambridge-laos",
+    "title": "Laos at War",
+    "publisher": "Cambridge University Press, The Cambridge History of the Vietnam War",
+    "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-vietnam-war/laos-at-war/51073E32E1D07260C0C555828EFD094B",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Ian G. Baird; Pathet Lao takeover in context of Lao civil conflict."
+  },
+  {
+    "id": "source:cambridge-east-europe",
+    "title": "The Sovietization of Eastern Europe, 1944–1953",
+    "publisher": "Cambridge University Press, The Cambridge History of the Cold War",
+    "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-cold-war/sovietization-of-eastern-europe-19441953/A741EADA14C66E9AB80295FE441E93C6",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Norman Naimark; occupation and variation in routes to communist rule."
+  },
+  {
+    "id": "source:oxford-east-europe",
+    "title": "The Creation of East European Communist States",
+    "publisher": "Oxford University Press",
+    "url": "https://oup.silverchair-cdn.com/book-minimal/40007/chapter-minimal/340343478",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "George W. Breslauer; distinguishes imposed regimes, indigenous victories, and coups."
+  },
+  {
+    "id": "source:cambridge-greece",
+    "title": "The Civil War (1945–1949)",
+    "publisher": "Edinburgh University Press / Cambridge Core",
+    "url": "https://www.cambridge.org/core/books/abs/edinburgh-history-of-the-greeks-20th-and-early-21st-centuries/civil-war-19451949/6F4C782E3656819E8C3B38426E469B8C",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Greek communist insurgency defeated in 1949."
+  },
+  {
+    "id": "source:ndu-saur",
+    "title": "Understanding War in Afghanistan: The Saur Revolution and the Soviet-Afghan War",
+    "publisher": "National Defense University Press",
+    "url": "https://ndupress.ndu.edu/Portals/68/Documents/Books/understanding-war-afghan.pdf",
+    "source_type": "military_history_study",
+    "accessed": "2026-12-24",
+    "notes": "Describes the Saur Revolution as a coup by PDPA-aligned army officers."
+  },
+  {
+    "id": "source:cambridge-cambodia",
+    "title": "Structural Violence during the Cambodian Genocide, 1975–1979",
+    "publisher": "Cambridge University Press, The Cambridge World History of Violence",
+    "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-violence/structural-violence-during-the-cambodian-genocide-19751979/B01F268A1559C53E05C2B4C4A70D7C18",
+    "source_type": "scholarly_history_chapter",
+    "accessed": "2026-12-24",
+    "notes": "James A. Tyner; Communist Party of Kampuchea and structural violence."
+  },
+  {
+    "id": "source:ohchr-nepal",
+    "title": "Nepal Conflict Report 2012",
+    "publisher": "Office of the United Nations High Commissioner for Human Rights",
+    "url": "https://www.ohchr.org/Documents/Countries/NP/OHCHR_Nepal_Conflict_Report2012.pdf",
+    "source_type": "human_rights_investigation_report",
+    "accessed": "2026-12-24",
+    "notes": "Documents 1996–2006 insurgency and abuses by multiple parties."
+  },
+  {
+    "id": "source:oxford-compare",
+    "title": "Communist revolutions: Russia, China, and Cuba",
+    "publisher": "Oxford University Press, Revolutions: A Very Short Introduction",
+    "url": "https://academic.oup.com/book/55345/chapter-abstract/429186803",
+    "source_type": "scholarly_comparative_chapter",
+    "accessed": "2026-12-24",
+    "notes": "Jack A. Goldstone; comparative framing."
   }
 ]
