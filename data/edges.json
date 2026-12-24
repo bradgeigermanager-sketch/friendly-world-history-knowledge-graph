@@ -154,5 +154,269 @@
     ],
     "status": "proposed",
     "version": 1
+  },
+  {
+    "id": "edge:october-revolution-soviet",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:october-revolution-1917",
+    "to": "polity:soviet-union",
+    "explanation": "The Bolshevik seizure and subsequent civil-war consolidation created foundations from which the USSR was established in 1922; this was multi-stage, not an immediate state founding.",
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:civil-war-soviet",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:russian-civil-war",
+    "to": "polity:soviet-union",
+    "explanation": "The civil war and associated campaigns consolidated Bolshevik authority before the formal creation of the USSR.",
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:october-ideology",
+    "type": "INTERPRETED_AS",
+    "from": "event:october-revolution-1917",
+    "to": "concept:marxism-leninism",
+    "explanation": "The Bolshevik project became a foundational reference for later Marxist-Leninist movements; the label does not explain all social forces in 1917.",
+    "claim_ids": [
+      "claim:russian-revolutions"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:ccp-china",
+    "type": "LED",
+    "from": "institution:chinese-communist-party",
+    "to": "event:chinese-communist-revolution",
+    "explanation": "The CCP organized the movement culminating in victory in 1949.",
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:china-prc",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:chinese-communist-revolution",
+    "to": "polity:people-republic-china",
+    "explanation": "The CCP's civil-war victory culminated in the PRC's proclamation on 1 October 1949.",
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:yugoslavia-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:yugoslav-partisan-revolution",
+    "to": "polity:socialist-federal-republic-yugoslavia",
+    "explanation": "Partisan victory and postwar consolidation established the new federal socialist state.",
+    "claim_ids": [
+      "claim:yugoslavia"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:albania-postwar",
+    "type": "CONNECTED_BY",
+    "from": "event:albanian-communist-revolution",
+    "to": "process:eastern-europe-sovietization",
+    "explanation": "Albania formed part of postwar communist transformations, but its path to power was more indigenous than Soviet-imposed regimes in several states.",
+    "claim_ids": [
+      "claim:albania",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:cuba-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:cuban-revolution",
+    "to": "polity:socialist-cuba",
+    "explanation": "The anti-Batista revolution created the new government, which subsequently consolidated a socialist and communist-party-led structure.",
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:vietnam-phases",
+    "type": "PRECEDED",
+    "from": "event:vietnamese-august-revolution",
+    "to": "process:vietnamese-revolutionary-wars",
+    "explanation": "The 1945 seizure preceded distinct wars for independence, division, and reunification.",
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:vietnam-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:vietnamese-revolutionary-wars",
+    "to": "polity:socialist-republic-vietnam",
+    "explanation": "The later conflict and 1975 victory led to formal reunification and establishment of the SRV in 1976.",
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:laos-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:lao-pathet-lao-takeover",
+    "to": "polity:lao-peoples-democratic-republic",
+    "explanation": "The December 1975 takeover ended the monarchy and established the Lao PDR.",
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:laos-regional",
+    "type": "CONNECTED_BY",
+    "from": "event:lao-pathet-lao-takeover",
+    "to": "process:vietnamese-revolutionary-wars",
+    "explanation": "The Lao conflict was closely connected to regional wars and intervention but remained a distinct Lao political history.",
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:europe-soviet",
+    "type": "CONNECTED_BY",
+    "from": "process:eastern-europe-sovietization",
+    "to": "polity:soviet-union",
+    "explanation": "Soviet occupation and political pressure shaped several regimes, but national paths and degrees of autonomy differed.",
+    "claim_ids": [
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:greece-defeat",
+    "type": "OPPOSED",
+    "from": "event:greek-civil-war-communist-defeat",
+    "to": "process:eastern-europe-sovietization",
+    "explanation": "The Greek communist insurgency was defeated, unlike communist state formations elsewhere in postwar Europe.",
+    "claim_ids": [
+      "claim:greece",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-greece",
+      "source:cambridge-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:saur-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:saur-revolution-afghanistan",
+    "to": "polity:democratic-republic-afghanistan-1978",
+    "explanation": "The coup brought the PDPA to power and proclaimed the Democratic Republic of Afghanistan.",
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:khmer-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:khmer-rouge-seizure-phnom-penh",
+    "to": "polity:democratic-kampuchea",
+    "explanation": "The seizure established the Khmer Rouge state; its institutions must be connected to genocide and survivor experience.",
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:nepal-comparison",
+    "type": "CONNECTED_BY",
+    "from": "process:nepalese-maoist-insurgency",
+    "to": "concept:marxism-leninism",
+    "explanation": "Nepal's movement drew on Maoist ideology but ended through a negotiated political transition, not establishment of a one-party communist state.",
+    "claim_ids": [
+      "claim:nepal"
+    ],
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "status": "proposed",
+    "version": 1
   }
 ]
