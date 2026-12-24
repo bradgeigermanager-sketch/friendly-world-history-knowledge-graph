@@ -20,7 +20,7 @@
 
 ## Coverage and research
 - [x] Provide initial type, region, chronology, and source-link coverage metrics.
-- [ ] Add formal coverage targets and gap review by region, period, community, and theme.
+- [x] Add a structured research-gap register and global coverage expansion process.\n- [ ] Add formal coverage targets and gap review by region, period, community, and theme.
 - [ ] Add curated learning paths and comparison questions.
 - [ ] Add source registry, citation-quality review, and claim-level evidence assessment.
 - [ ] Track gaps, duplicates, stale sources, contested claims, and unresolved interpretations.
