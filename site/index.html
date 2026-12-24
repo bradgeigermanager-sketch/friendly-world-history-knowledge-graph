@@ -27,7 +27,10 @@
       <input id="search" type="search" placeholder="Try Silk Roads, Uruk, writing…" autocomplete="off">
       <label for="type-filter">Category</label>
       <select id="type-filter"><option value="all">All categories</option></select>
-      <button id="zoom-in" type="button" class="secondary-button" aria-label="Zoom in">Zoom +</button>\n      <button id="zoom-out" type="button" class="secondary-button" aria-label="Zoom out">Zoom −</button>\n      <button id="reset-view" type="button" class="secondary-button">Reset view</button>\n      <button id="reset" type="button" class="secondary-button">Clear filters</button>
+      <button id="zoom-in" type="button" class="secondary-button" aria-label="Zoom in">Zoom +</button>
+      <button id="zoom-out" type="button" class="secondary-button" aria-label="Zoom out">Zoom −</button>
+      <button id="reset-view" type="button" class="secondary-button">Reset view</button>
+      <button id="reset" type="button" class="secondary-button">Clear filters</button>
     </div>
     <p id="loading" class="loading" role="status">Loading the history graph and evidence records…</p>
     <div id="explorer" class="explorer-grid" hidden>
@@ -40,6 +43,22 @@
         <div id="details" aria-live="polite"><p class="muted">Choose an entity to inspect it.</p></div>
       </aside>
     </div>
+  </section>
+
+  <section class="feature-section" id="timeline-section">
+    <p class="eyebrow">Chronological view</p><h2>Explore the timeline</h2>
+    <p>Records are placed using their stored date bounds. Approximate and open-ended chronologies remain visibly qualified; undated records are not silently assigned dates.</p>
+    <div id="timeline-list" class="timeline-list"></div>
+  </section>
+  <section class="feature-section" id="map-section">
+    <p class="eyebrow">Geographic view</p><h2>Explore places and regions</h2>
+    <p>Location markers are schematic and carry their own precision notes. They do not represent historical borders or imply that a broad region is a single point.</p>
+    <div id="map-points" class="map-panel"></div>
+  </section>
+  <section class="feature-section" id="coverage-section">
+    <p class="eyebrow">Research and editorial view</p><h2>Coverage and evidence dashboard</h2>
+    <p>Inspect which record types, regions, dates, and evidence links are represented in the current dataset—and where further research is needed.</p>
+    <div id="coverage-dashboard"></div>
   </section>
   <section class="principles">
     <h2>History with its evidence in view</h2>
