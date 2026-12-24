@@ -1,28 +1,74 @@
-import json, sys
+import json
+import sys
 from pathlib import Path
-D=Path(__file__).resolve().parents[1]/"data"
-def load(n):
-    return json.loads((D/n).read_text(encoding="utf-8"))
-nodes,edges,claims,sources=(load(n) for n in ("nodes.json","edges.json","claims.json","sources.json"))
-errors=[]
-def ids(items,label):
-    values=[x.get("id") for x in items]
-    if None in values or len(values)!=len(set(values)): errors.append(f"Missing or duplicate {label} IDs")
-    return set(values)
-ni,ei,ci,si=ids(nodes,"node"),ids(edges,"edge"),ids(claims,"claim"),ids(sources,"source")
-for edge in edges:
-    for endpoint in ("from","to"):
-        if edge.get(endpoint) not in ni: errors.append(f"{edge.get('id')}: unresolved {endpoint}")
-for label,items in (("node",nodes),("edge",edges),("claim",claims)):
-    for item in items:
-        for cid in item.get("claim_ids",[]):
-            if cid not in ci: errors.append(f"{label} {item.get('id')}: unresolved claim {cid}")
-        for sid in item.get("source_ids",[]):
-            if sid not in si: errors.append(f"{label} {item.get('id')}: unresolved source {sid}")
-for claim in claims:
-    if claim.get("status")=="published" and not claim.get("source_ids"): errors.append(f"Published claim without source: {claim['id']}")
-for source in sources:
-    if not str(source.get("url","")).startswith("https://"): errors.append(f"Invalid source URL: {source.get('id')}")
-if errors:
-    print("\n".join("ERROR: "+e for e in errors)); sys.exit(1)
-print(f"OK: {len(nodes)} nodes, {len(edges)} edges, {len(claims)} claims, {len(sources)} sources")
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, SCHEMAS = ROOT / "data", ROOT / "schemas"
+ERRORS = []
+
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        ERRORS.append(f"{path.relative_to(ROOT)}: {exc}")
+        return []
+
+def unique_ids(records, kind):
+    found = set()
+    for record in records:
+        identifier = record.get("id")
+        if not identifier:
+            ERRORS.append(f"{kind}: record is missing an id")
+        elif identifier in found:
+            ERRORS.append(f"{kind}: duplicate id {identifier}")
+        found.add(identifier)
+    return found
+
+def validate_schema(records, schema_name, label):
+    schema = load(SCHEMAS / schema_name)
+    if not schema:
+        return
+    validator = Draft202012Validator(schema)
+    for index, record in enumerate(records):
+        for error in validator.iter_errors(record):
+            location = ".".join(str(part) for part in error.absolute_path)
+            suffix = f" at {location}" if location else ""
+            ERRORS.append(f"{label}[{index}]{suffix}: {error.message}")
+
+def main():
+    data = {name: load(DATA / f"{name}.json") for name in ("nodes", "edges", "claims", "sources")}
+    node_ids = unique_ids(data["nodes"], "node")
+    unique_ids(data["edges"], "edge")
+    claim_ids = unique_ids(data["claims"], "claim")
+    source_ids = unique_ids(data["sources"], "source")
+    for name, schema in (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
+                         ("claims", "claim.schema.json"), ("sources", "source.schema.json")):
+        validate_schema(data[name], schema, name)
+    for edge in data["edges"]:
+        for endpoint in ("from", "to"):
+            if edge.get(endpoint) not in node_ids:
+                ERRORS.append(f"{edge.get('id')}: unresolved {endpoint} node {edge.get(endpoint)}")
+    for kind in ("nodes", "edges", "claims"):
+        for record in data[kind]:
+            for identifier in record.get("claim_ids", []):
+                if identifier not in claim_ids:
+                    ERRORS.append(f"{record.get('id')}: unresolved claim {identifier}")
+            for identifier in record.get("source_ids", []):
+                if identifier not in source_ids:
+                    ERRORS.append(f"{record.get('id')}: unresolved source {identifier}")
+    for claim in data["claims"]:
+        if claim.get("status") in ("reviewed", "published") and not claim.get("source_ids"):
+            ERRORS.append(f"{claim.get('id')}: reviewed/published claim has no source")
+    for source in data["sources"]:
+        if not source.get("url", "").startswith("https://"):
+            ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
+    if ERRORS:
+        print("\\n".join(f"ERROR: {message}" for message in ERRORS))
+        return 1
+    print("OK: schema and reference validation passed")
+    print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
