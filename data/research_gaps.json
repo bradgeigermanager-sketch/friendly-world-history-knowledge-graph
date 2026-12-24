@@ -1,0 +1,481 @@
+[
+  {
+    "id": "gap:indian-ocean-worlds",
+    "scope": "Indian Ocean worlds",
+    "regions": [
+      "East Africa",
+      "West Asia",
+      "South Asia",
+      "Southeast Asia"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern"
+    ],
+    "themes": [
+      "maritime exchange",
+      "ports",
+      "diasporas",
+      "religion",
+      "technology",
+      "ecology"
+    ],
+    "questions": [
+      "How did ports and communities connect maritime routes across periods?",
+      "How did monsoon knowledge, ship technologies, and political conditions shape exchange?",
+      "Which local actors and inland connections are obscured by route-centred narratives?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Build a connected maritime history with multiple coastal and inland perspectives; do not treat the ocean as one unified system.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:trans-saharan-networks",
+    "scope": "Trans-Saharan networks and societies",
+    "regions": [
+      "North Africa",
+      "West Africa",
+      "Sahel",
+      "Central Sahara"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern"
+    ],
+    "themes": [
+      "trade",
+      "mobility",
+      "states",
+      "religion",
+      "knowledge",
+      "environment"
+    ],
+    "questions": [
+      "How did routes, oases, towns, and authorities change over time?",
+      "How did local African societies shape exchange?",
+      "What do archaeology, oral histories, and written sources each reveal or omit?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Avoid reducing African history to external trade connections; include locally grounded political, social, and intellectual histories.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:americas-connected-histories",
+    "scope": "Histories of the Americas before and after 1492",
+    "regions": [
+      "North America",
+      "Mesoamerica",
+      "Caribbean",
+      "Central America",
+      "Andes",
+      "Amazonia",
+      "Southern Cone"
+    ],
+    "periods": [
+      "pre-Columbian",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "urbanism",
+      "agriculture",
+      "migration",
+      "polities",
+      "knowledge",
+      "colonialism",
+      "resistance",
+      "environment"
+    ],
+    "questions": [
+      "How did Indigenous societies differ and interact across ecological zones?",
+      "How did colonial encounters transform but not erase existing institutions and knowledge?",
+      "How can Indigenous knowledge and oral traditions be represented with context and appropriate permissions?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Indigenous histories must not become a prelude to European arrival; do not flatten diverse societies.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:pacific-oceans",
+    "scope": "Pacific worlds and long-distance navigation",
+    "regions": [
+      "Oceania",
+      "Island Southeast Asia",
+      "East Asia",
+      "Pacific coasts of the Americas"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern"
+    ],
+    "themes": [
+      "navigation",
+      "settlement",
+      "language",
+      "ecology",
+      "exchange",
+      "colonial encounters"
+    ],
+    "questions": [
+      "What evidence supports specific settlement and voyaging chronologies?",
+      "How did island societies maintain networks and distinct political traditions?",
+      "How should oral traditions, linguistic evidence, archaeology, and environmental data be compared?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Counter land-centred models and represent Pacific peoples as historical agents and navigators.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:east-and-southeast-asia",
+    "scope": "East and Southeast Asian histories beyond a single dynastic frame",
+    "regions": [
+      "China",
+      "Korea",
+      "Japan",
+      "Vietnam",
+      "Mainland Southeast Asia",
+      "Maritime Southeast Asia"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "states",
+      "trade",
+      "religion",
+      "technology",
+      "migration",
+      "literature",
+      "environment"
+    ],
+    "questions": [
+      "How did regional polities interact without being subsumed into one civilizational narrative?",
+      "What roles did women, merchants, religious communities, and borderland peoples play?",
+      "How did maritime and overland networks intersect?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Maintain distinctions among societies while tracing connections and internal diversity.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:south-asia-regional",
+    "scope": "South Asian regional and transregional histories",
+    "regions": [
+      "South Asia",
+      "Himalayan regions",
+      "Indian Ocean"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "languages",
+      "religions",
+      "polities",
+      "knowledge",
+      "agriculture",
+      "trade",
+      "social formations"
+    ],
+    "questions": [
+      "How did regional histories vary across the subcontinent and adjoining highland regions?",
+      "How did knowledge traditions move through translation and patronage?",
+      "How do caste, gender, class, and local identities require period-specific treatment?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Avoid treating South Asia as timelessly unified or reducing it to empires and religions.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:west-central-asia",
+    "scope": "West, Central Asian, and Caucasus borderlands",
+    "regions": [
+      "West Asia",
+      "Central Asia",
+      "Caucasus",
+      "Anatolia",
+      "Iranian plateau"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "borderlands",
+      "empires",
+      "languages",
+      "religion",
+      "migration",
+      "trade",
+      "ecology"
+    ],
+    "questions": [
+      "How did mobile and settled communities interact across changing boundaries?",
+      "How should overlapping identities and multilingual source traditions be represented?",
+      "Which histories disappear when modern national borders are projected backwards?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Represent interconnected borderlands without projecting modern nation-states into earlier periods.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:african-regional-histories",
+    "scope": "African regional histories beyond a few familiar states and routes",
+    "regions": [
+      "West Africa",
+      "Central Africa",
+      "East Africa",
+      "Southern Africa",
+      "North Africa",
+      "Horn of Africa"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "political systems",
+      "urban life",
+      "agriculture",
+      "technology",
+      "religion",
+      "oral history",
+      "environment"
+    ],
+    "questions": [
+      "Which local political, intellectual, and economic histories need representation?",
+      "How can oral traditions and archaeology be integrated without treating them as interchangeable?",
+      "How did ecological zones and regional networks shape distinct histories?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Broaden coverage beyond a small set of kingdoms and external-contact narratives.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:european-diversity",
+    "scope": "European histories with internal diversity and global connections",
+    "regions": [
+      "Northern Europe",
+      "Eastern Europe",
+      "Southern Europe",
+      "Western Europe",
+      "Mediterranean",
+      "Atlantic"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "borderlands",
+      "migration",
+      "religion",
+      "labor",
+      "science",
+      "colonialism",
+      "environment"
+    ],
+    "questions": [
+      "Which communities and borderlands are obscured by nation-centred narratives?",
+      "How did European histories depend on and reshape connections beyond Europe?",
+      "How should colonial power, extraction, and resistance be integrated without making Europe the default frame?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Improve comparative balance while retaining Europe’s internal complexity and global relationships.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:global-environmental-histories",
+    "scope": "Comparative environmental and climate histories",
+    "regions": [
+      "global",
+      "cross-regional"
+    ],
+    "periods": [
+      "deep history",
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "climate",
+      "disease",
+      "land use",
+      "water",
+      "energy",
+      "animals",
+      "plants",
+      "disasters"
+    ],
+    "questions": [
+      "What can environmental proxies establish, and at what resolution?",
+      "How did human decisions interact with ecological constraints?",
+      "How can causal claims avoid environmental determinism?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Connect human histories with environmental processes without single-cause explanations.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:knowledge-technology-transmission",
+    "scope": "Knowledge, science, and technology across languages and institutions",
+    "regions": [
+      "global",
+      "cross-regional"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "translation",
+      "education",
+      "craft",
+      "medicine",
+      "mathematics",
+      "astronomy",
+      "printing",
+      "infrastructure"
+    ],
+    "questions": [
+      "Who created, adapted, preserved, translated, and transmitted specific knowledge?",
+      "What institutions and material practices enabled knowledge to travel?",
+      "How can attribution avoid assigning complex developments to one civilization or inventor?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Make knowledge transmission reciprocal and situated rather than a one-way diffusion story.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:gender-family-labor",
+    "scope": "Gender, family, labor, and everyday life",
+    "regions": [
+      "global",
+      "cross-regional"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "gender",
+      "kinship",
+      "care",
+      "labor",
+      "law",
+      "households",
+      "social status"
+    ],
+    "questions": [
+      "Whose experiences are visible in surviving evidence?",
+      "How did gendered roles vary by class, status, region, and period?",
+      "How can everyday life be reconstructed without overgeneralizing from elite sources?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Ensure histories extend beyond rulers and wars while respecting fragmentary evidence.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  },
+  {
+    "id": "gap:migration-diaspora",
+    "scope": "Migration, diaspora, forced movement, and mobility",
+    "regions": [
+      "global",
+      "cross-regional"
+    ],
+    "periods": [
+      "ancient",
+      "medieval",
+      "early modern",
+      "modern"
+    ],
+    "themes": [
+      "migration",
+      "diaspora",
+      "enslavement",
+      "refuge",
+      "labor",
+      "pilgrimage",
+      "trade"
+    ],
+    "questions": [
+      "How do voluntary, coerced, seasonal, and permanent movements differ?",
+      "How did migrants shape receiving societies?",
+      "What evidence supports scale estimates, and where are numbers uncertain?"
+    ],
+    "status": "open",
+    "priority": "high",
+    "rationale": "Represent movement as varied processes; distinguish documented events from estimates.",
+    "source_requirements": [
+      "specialist peer-reviewed scholarship",
+      "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
+    ]
+  }
+]
