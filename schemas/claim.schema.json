@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"World History Claim","type":"object","additionalProperties":false,
+  "required":["id","statement","status","source_ids"],
+  "properties":{
+    "id":{"type":"string","pattern":"^claim:[a-z0-9][a-z0-9._-]*$"},
+    "statement":{"type":"string","minLength":1},
+    "status":{"enum":["draft","proposed","reviewed","published","contested","deprecated"]},
+    "confidence":{"enum":["well-supported","supported","provisional","uncertain","disputed","unknown"]},
+    "source_ids":{"type":"array","items":{"type":"string"}},
+    "note":{"type":"string"}
+  }
+}
