@@ -107,6 +107,43 @@
     "version": {
       "type": "integer",
       "minimum": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "precision"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate",
+            "regional-centroid",
+            "approximate-area",
+            "unknown"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }
