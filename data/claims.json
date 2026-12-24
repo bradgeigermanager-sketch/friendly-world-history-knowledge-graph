@@ -88,5 +88,143 @@
       "source:stuart-et-al-maya-calendar"
     ],
     "note": "The record documents an already developed tradition in this context; it does not identify a single inventor or the first moment of writing."
+  },
+  {
+    "id": "claim:russian-revolutions",
+    "statement": "The events conventionally grouped as the Russian Revolution include distinct February and October 1917 upheavals: February ended tsarist rule and produced a Provisional Government, while the Bolsheviks seized power in October (November Gregorian calendar).",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ushmm-russian-revolution",
+      "source:oxford-russian-revolutions"
+    ],
+    "note": "Do not describe February as a Bolshevik revolution."
+  },
+  {
+    "id": "claim:russian-civil-war",
+    "statement": "Bolshevik rule was consolidated through a multi-sided civil war and associated conflicts after October 1917; its chronology and participants vary by scholarly definition.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-russian-civil-war",
+      "source:oxford-russian-revolutions"
+    ],
+    "note": "Not merely a two-sided Red-versus-White war."
+  },
+  {
+    "id": "claim:china-1949",
+    "statement": "The CCP's victory in the renewed civil war after 1945 culminated in the proclamation of the People's Republic of China on 1 October 1949.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "note": "Situate 1949 in longer party-building, rural mobilization, war, and political upheaval."
+  },
+  {
+    "id": "claim:yugoslavia",
+    "statement": "The communist-led Partisan movement developed an indigenous wartime revolutionary movement and helped establish a new communist-led federal state after World War II.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "note": "Include rival resistance, civil conflict, local variation, and coercive consolidation."
+  },
+  {
+    "id": "claim:albania",
+    "statement": "Communist forces in Albania came to power through a wartime resistance and revolutionary process with indigenous organization and important Yugoslav assistance.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "note": "Do not conflate with Soviet Red Army occupation elsewhere."
+  },
+  {
+    "id": "claim:cuba",
+    "statement": "The Cuban Revolution overthrew Batista in January 1959 through a broad anti-Batista coalition; the new government subsequently consolidated power and formally embraced socialism.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-cuba",
+      "source:oxford-compare"
+    ],
+    "note": "Do not project the later party-state structure onto every 1950s participant."
+  },
+  {
+    "id": "claim:vietnam",
+    "statement": "In August 1945 the Viet Minh, a communist-led nationalist coalition, took power amid the collapse of Japanese occupation and the end of the monarchy; later independence and reunification struggles unfolded through distinct wars.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "note": "Independence and reunification goals predated communist leadership; distinguish the separate wars and political phases."
+  },
+  {
+    "id": "claim:laos",
+    "statement": "The Pathet Lao took power in Laos in 1975 after years of civil conflict and regional war, ending the monarchy and establishing the Lao People's Democratic Republic.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "note": "Represent Lao history on its own terms."
+  },
+  {
+    "id": "claim:east-europe",
+    "statement": "Postwar Eastern European communist regimes emerged through different processes: Soviet occupation and pressure in several states, indigenous communist-led wartime victories in Yugoslavia and Albania, and a distinct coup in Czechoslovakia.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "note": "Avoid treating Eastern Europe as politically uniform."
+  },
+  {
+    "id": "claim:greece",
+    "statement": "The Greek Civil War ended in defeat for the communist-led insurgency in 1949; it is a case of revolutionary struggle that did not establish a communist government.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-greece"
+    ],
+    "note": "Include resistance, foreign intervention, displacement, and contested memory."
+  },
+  {
+    "id": "claim:saur",
+    "statement": "The April 1978 Saur Revolution brought the PDPA to power through a military coup led by leftist army officers, rather than a mass popular seizure comparable to other cases.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "note": "Keep the conventional name but model the coup mechanism."
+  },
+  {
+    "id": "claim:khmer-rouge",
+    "statement": "The Khmer Rouge's 1975 seizure of Phnom Penh established Communist Party of Kampuchea rule; the Democratic Kampuchea period must be studied as a revolutionary state project inseparable from mass violence and genocide.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "note": "Do not let ideological classification obscure victims and survivors."
+  },
+  {
+    "id": "claim:nepal",
+    "statement": "Nepal's Maoist insurgency began in 1996 and ended as armed conflict through the 2006 Comprehensive Peace Agreement; Maoist leaders entered multiparty politics and the monarchy was later abolished through a broader political process.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "note": "Do not label Nepal a one-party communist state established by revolutionary seizure."
   }
 ]
