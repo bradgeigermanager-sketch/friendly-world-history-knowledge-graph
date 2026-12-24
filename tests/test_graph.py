@@ -43,6 +43,27 @@ class GraphValidationTests(unittest.TestCase):
             self.assertIn(item["status"], {"open", "researching", "ready_for_review", "addressed"})
             self.assertTrue(item["scope"])
 
+    def test_initial_case_studies_are_proposed_and_sourced(self):
+        data = {name: json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8"))
+                for name in ("nodes", "edges", "claims", "sources")}
+        source_ids = {item["id"] for item in data["sources"]}
+        case_ids = {
+            "place:kilwa-kisiwani", "group:swahili-coastal-communities",
+            "place:timbuktu", "place:san-bartolo",
+            "event:san-bartolo-7-deer-inscription",
+        }
+        nodes = {item["id"]: item for item in data["nodes"]}
+        for identifier in case_ids:
+            self.assertIn(identifier, nodes)
+            self.assertEqual(nodes[identifier]["status"], "proposed")
+            self.assertTrue(nodes[identifier].get("source_ids"))
+            self.assertTrue(set(nodes[identifier]["source_ids"]).issubset(source_ids))
+        for claim in data["claims"]:
+            if claim["id"].startswith(("claim:kilwa-", "claim:swahili-", "claim:timbuktu-", "claim:maya-")):
+                self.assertEqual(claim["status"], "proposed")
+                self.assertTrue(claim["source_ids"])
+                self.assertTrue(set(claim["source_ids"]).issubset(source_ids))
+
     def test_full_validator_passes(self):
         result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT,
                                  text=True, capture_output=True)
