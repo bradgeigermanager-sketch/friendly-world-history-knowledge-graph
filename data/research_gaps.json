@@ -477,5 +477,69 @@
       "specialist peer-reviewed scholarship",
       "relevant primary, archaeological, material, linguistic, oral, or environmental evidence evaluated for this question"
     ]
+  },
+  {
+    "id": "gap:communist-revolutions-and-socialist-transformations",
+    "scope": "Communist revolutions, revolutionary movements, and socialist state formations",
+    "regions": [
+      "Eurasia",
+      "East Asia",
+      "Southeast Asia",
+      "South Asia",
+      "Europe",
+      "Caribbean",
+      "Africa",
+      "Latin America"
+    ],
+    "periods": [
+      "1917–1945",
+      "1945–1991",
+      "1991–present"
+    ],
+    "themes": [
+      "revolutionary ideologies",
+      "party organization",
+      "peasants and workers",
+      "anti-colonialism",
+      "civil wars",
+      "guerrilla movements",
+      "state formation",
+      "international networks",
+      "social transformation",
+      "political violence",
+      "memory and historiography"
+    ],
+    "questions": [
+      "How did social coalitions, institutions, wars, and international contexts shape communist movements?",
+      "Which movements achieved power through mass mobilization, partisan warfare, coups, negotiated transitions, or foreign occupation?",
+      "How did movements adapt Marxist traditions to local histories and political economies?",
+      "How did revolutionary governments transform land, labor, education, gender relations, religion, and institutions?",
+      "How should failed revolutions, defeated insurgencies, imposed regimes, and post-revolutionary transformations be classified separately?",
+      "How did the Soviet Union, China, Cuba, and other states influence movements abroad, and where did local actors diverge?",
+      "How can the graph represent repression, famine, genocide, war, social gains, and everyday life without reducing complex histories to a single verdict?"
+    ],
+    "status": "researching",
+    "priority": "high",
+    "rationale": "Communist revolutions shaped global history but differed sharply in social base, strategy, external support, political outcomes, and human consequences. A comparative framework prevents treating every case as a copy of 1917 or equating every communist-led regime with a revolution.",
+    "source_requirements": [
+      "specialist regional scholarship and comparative histories",
+      "primary documents and party/state records interpreted critically",
+      "oral histories, memoirs, survivor testimony, and community perspectives",
+      "archival and material evidence where relevant",
+      "human-rights and transitional-justice documentation for state violence and conflict"
+    ],
+    "related_node_ids": [
+      "event:october-revolution-1917",
+      "event:chinese-communist-revolution",
+      "event:yugoslav-partisan-revolution",
+      "event:cuban-revolution",
+      "event:vietnamese-august-revolution",
+      "event:lao-pathet-lao-takeover",
+      "event:greek-civil-war-communist-defeat",
+      "event:saur-revolution-afghanistan",
+      "event:khmer-rouge-seizure-phnom-penh",
+      "process:nepalese-maoist-insurgency"
+    ],
+    "notes": "Initial set is incomplete. Distinguish ideology, party, movement, revolution, civil war, coup, state formation, governance, and policy. Do not infer communist identity from nationalization or land reform alone."
   }
 ]
