@@ -36,7 +36,14 @@
       "source:unesco-changan"
     ],
     "status": "reviewed",
-    "version": 1
+    "version": 1,
+    "region": "East Asia",
+    "location": {
+      "lat": 34.26,
+      "lon": 108.94,
+      "precision": "approximate",
+      "note": "Modern Xi’an area; historical urban extent and coordinates varied."
+    }
   },
   {
     "id": "place:central-asia",
@@ -54,7 +61,14 @@
       "source:unesco-silk-roads"
     ],
     "status": "reviewed",
-    "version": 1
+    "version": 1,
+    "region": "Central Asia",
+    "location": {
+      "lat": 42,
+      "lon": 68,
+      "precision": "regional-centroid",
+      "note": "Schematic regional marker only; Central Asia is a large and historically variable region, not a single point."
+    }
   },
   {
     "id": "technology:cuneiform",
@@ -92,6 +106,13 @@
       "source:british-museum-cuneiform"
     ],
     "status": "reviewed",
-    "version": 1
+    "version": 1,
+    "region": "West Asia",
+    "location": {
+      "lat": 31.32,
+      "lon": 45.64,
+      "precision": "approximate",
+      "note": "Approximate archaeological-site location."
+    }
   }
 ]
