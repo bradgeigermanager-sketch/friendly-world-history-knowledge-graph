@@ -1,2 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore world history as an interconnected story."><title>Friendly World History Knowledge Graph</title><link rel="stylesheet" href="styles.css"></head><body><header class="hero"><p class="eyebrow">A connected guide to the human past</p><h1>World history is a web of stories.</h1><p class="intro">Explore the people, places, ideas, and events that shaped one another across time.</p><a class="primary-link" href="#explore">Start exploring</a></header><main id="explore"><section><h2>Many paths into history</h2><p>Begin with a time, place, person, or question. Follow connections outward to discover exchange, change, conflict, and creativity across regions.</p></section><section class="tiles"><article><h3>Time</h3><p>See developments unfold and overlap across regions.</p></article><article><h3>Places</h3><p>Explore changing landscapes, settlements, routes, and borders.</p></article><article><h3>People &amp; societies</h3><p>Meet historical actors and the communities around them.</p></article><article><h3>Connections</h3><p>Trace exchange, migration, influence, conflict, and shared challenges.</p></article></section><section class="note"><h2>History with its evidence in view</h2><p>Historical knowledge is built from sources, interpretation, and debate. This project aims to show what is supported, uncertain, and disputed.</p><p><strong>Early preview:</strong> the interactive graph and curated content are under development.</p></section></main><footer>Friendly World History Knowledge Graph · Open educational project</footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore world history as an interconnected, evidence-aware knowledge graph.">
+<title>Friendly World History Knowledge Graph</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">A connected guide to the human past</p>
+  <h1>World history is a web of stories.</h1>
+  <p class="intro">Explore the people, places, ideas, and events that shaped one another across time. Follow connections across regions without losing sight of evidence, uncertainty, or differing interpretations.</p>
+  <a class="primary-link" href="#explore">Explore the graph</a>
+</header>
+<main id="explore">
+  <section class="intro-section">
+    <h2>Start anywhere. Follow the connections.</h2>
+    <p>Search for a topic or choose an entity in the graph. Each record can lead to related places, processes, technologies, events, claims, and sources.</p>
+  </section>
+  <section class="explorer" aria-labelledby="explorer-heading">
+    <div class="explorer-heading"><div><p class="eyebrow">Interactive explorer</p><h2 id="explorer-heading">Explore connected history</h2></div><span id="graph-count" class="count" aria-live="polite">Loading records…</span></div>
+    <div class="controls">
+      <label class="search-label" for="search">Search records</label>
+      <input id="search" type="search" placeholder="Try Silk Roads, Uruk, writing…" autocomplete="off">
+      <label for="type-filter">Category</label>
+      <select id="type-filter"><option value="all">All categories</option></select>
+      <button id="reset" type="button" class="secondary-button">Reset</button>
+    </div>
+    <p id="loading" class="loading" role="status">Loading the history graph and evidence records…</p>
+    <div id="explorer" class="explorer-grid" hidden>
+      <div class="graph-panel">
+        <svg id="graph" role="img" aria-label="Interactive network of historical entities and their connections"></svg>
+        <p id="empty-state" class="empty" hidden>No records match that search. Try a broader term or reset the filters.</p>
+        <p class="graph-help">Select a circle to inspect the record. Lines represent documented relationships, not necessarily direct causation.</p>
+      </div>
+      <aside class="details-panel" aria-label="Selected record details">
+        <div id="details" aria-live="polite"><p class="muted">Choose an entity to inspect it.</p></div>
+      </aside>
+    </div>
+  </section>
+  <section class="principles">
+    <h2>History with its evidence in view</h2>
+    <div class="principle-grid">
+      <article><h3>Connected, not isolated</h3><p>Explore exchange, migration, conflict, adaptation, and shared challenges across regions.</p></article>
+      <article><h3>Careful with time and place</h3><p>Historical names, borders, identities, and chronologies change. Records preserve uncertainty instead of forcing false precision.</p></article>
+      <article><h3>Claims have sources</h3><p>Distinguish source material, historical claims, interpretation, and what remains contested or unknown.</p></article>
+    </div>
+  </section>
+  <section class="note">
+    <h2>A growing, reviewable resource</h2>
+    <p>This is an early, deliberately small dataset. The project will expand through sourced contributions and review, with global coverage audits to identify missing regions, communities, and perspectives.</p>
+    <p><a href="../docs/PROJECT_VISION.md">Project vision</a> · <a href="../docs/EDITORIAL_STANDARDS.md">Editorial standards</a> · <a href="../docs/GITHUB_PAGES.md">How this site is published</a> · <a href="https://github.com/bradgeigermanager-sketch/friendly-world-history-knowledge-graph">Repository on GitHub</a></p>
+  </section>
+</main>
+<footer>Friendly World History Knowledge Graph · Open educational project</footer>
+</body>
+</html>
