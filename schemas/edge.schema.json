@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World History Graph Edge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "from",
+    "to",
+    "status",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^edge:[a-z0-9][a-z0-9._-]*$"
+    },
+    "type": {
+      "enum": [
+        "PARTICIPATED_IN",
+        "LED",
+        "GOVERNED",
+        "MEMBER_OF",
+        "LOCATED_IN",
+        "OCCURRED_AT",
+        "CONTROLLED",
+        "BORDERED",
+        "PRECEDED",
+        "FOLLOWED",
+        "OVERLAPPED",
+        "PART_OF",
+        "INFLUENCED",
+        "ADAPTED",
+        "TRANSLATED",
+        "TRANSMITTED",
+        "TRADED_WITH",
+        "MIGRATED_TO",
+        "CONNECTED_BY",
+        "CAUSED_OR_CONTRIBUTED_TO",
+        "RESPONDED_TO",
+        "OPPOSED",
+        "CREATED",
+        "USED",
+        "DEVELOPED",
+        "SPREAD_TO",
+        "DOCUMENTED_BY",
+        "SUPPORTED_BY",
+        "DISPUTED_BY",
+        "INTERPRETED_AS"
+      ]
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "reviewed",
+        "published",
+        "contested",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

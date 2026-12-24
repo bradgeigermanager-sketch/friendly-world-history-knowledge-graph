@@ -1,0 +1,283 @@
+[
+  {
+    "id": "claim:silk-roads",
+    "statement": "The Silk Roads were a shifting network of land and maritime routes facilitating exchange of goods, people, knowledge, and cultural practices across Eurasia.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "note": "Do not imply one fixed route or uniform network across all centuries."
+  },
+  {
+    "id": "claim:changan-corridor",
+    "statement": "The Chang’an–Tianshan corridor took shape between the 2nd century BCE and 1st century CE and remained in use until the 16th century.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "note": "This chronology describes the inscribed corridor, not every route called part of the Silk Roads."
+  },
+  {
+    "id": "claim:cuneiform",
+    "statement": "Early cuneiform in Mesopotamia is associated with administrative record-keeping, and many early tablets are from Uruk.",
+    "status": "reviewed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "note": "The precise origins and location of invention should not be overstated."
+  },
+  {
+    "id": "claim:kilwa-swahili-trade",
+    "statement": "Kilwa Kisiwani and Songo Mnara were Swahili trading cities whose prosperity was closely connected to Indian Ocean commerce; UNESCO describes trade in goods including gold and ivory from the hinterland and imported silver, carnelian, perfumes, Persian ceramics, and Chinese porcelain.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "note": "This is a concise synthesis of the UNESCO World Heritage description. Do not infer that all commodities moved in equal quantities or that the listed trade was constant throughout the site's occupation."
+  },
+  {
+    "id": "claim:swahili-african-agency",
+    "statement": "The Swahili coast's maritime societies developed through the agency of East African communities and their interactions with wider Indian Ocean networks; linguistic and archaeological evidence supports Bantu-speaking roots for Kiswahili alongside substantial language contact.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:loc-africa-indian-ocean"
+    ],
+    "note": "The Library of Congress guide summarizes scholarship and explicitly counters older accounts that treated Swahili society as primarily founded by overseas settlers. Avoid presenting coastal communities as culturally uniform."
+  },
+  {
+    "id": "claim:western-indian-ocean-ancient-networks",
+    "statement": "Archaeological evidence indicates that the western Indian Ocean connected communities across East Africa, Arabia, the Persian Gulf, South Asia, and the Red Sea during the centuries around the turn of the first millennium CE.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:seland-western-indian-ocean"
+    ],
+    "note": "The cited review concentrates on the western Indian Ocean and emphasizes archaeological evidence; it does not represent every part of the Indian Ocean equally."
+  },
+  {
+    "id": "claim:timbuktu-scholarship-trade",
+    "statement": "Timbuktu was an important intellectual and spiritual centre in the 15th and 16th centuries and a commercial crossroads where manuscripts were traded alongside goods moving between Saharan and Sahelian regions.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "note": "Use UNESCO's broad heritage synthesis as a starting point. Avoid repeating its school and student totals without checking their historical basis and definitions."
+  },
+  {
+    "id": "claim:maya-san-bartolo-calendar",
+    "statement": "Painted mural fragments from a sealed architectural context at San Bartolo, Guatemala, preserve a Maya-region calendar notation identified as 7 Deer and dated by the study's authors to 300–200 BCE.",
+    "status": "proposed",
+    "confidence": "well-supported",
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "note": "This is the dating and interpretation reported by the 2022 study. It is an early attestation, not proof that the calendar system originated at San Bartolo or at that date."
+  },
+  {
+    "id": "claim:maya-san-bartolo-writing-tradition",
+    "statement": "The San Bartolo mural fragments include multiple text fragments and evidence of multiple scribal hands, which the authors interpret as evidence of an established writing tradition by 300–200 BCE.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "note": "The record documents an already developed tradition in this context; it does not identify a single inventor or the first moment of writing."
+  },
+  {
+    "id": "claim:russian-revolutions",
+    "statement": "The events conventionally grouped as the Russian Revolution include distinct February and October 1917 upheavals: February ended tsarist rule and produced a Provisional Government, while the Bolsheviks seized power in October (November Gregorian calendar).",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ushmm-russian-revolution",
+      "source:oxford-russian-revolutions"
+    ],
+    "note": "Do not describe February as a Bolshevik revolution."
+  },
+  {
+    "id": "claim:russian-civil-war",
+    "statement": "Bolshevik rule was consolidated through a multi-sided civil war and associated conflicts after October 1917; its chronology and participants vary by scholarly definition.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-russian-civil-war",
+      "source:oxford-russian-revolutions"
+    ],
+    "note": "Not merely a two-sided Red-versus-White war."
+  },
+  {
+    "id": "claim:china-1949",
+    "statement": "The CCP's victory in the renewed civil war after 1945 culminated in the proclamation of the People's Republic of China on 1 October 1949.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "note": "Situate 1949 in longer party-building, rural mobilization, war, and political upheaval."
+  },
+  {
+    "id": "claim:yugoslavia",
+    "statement": "The communist-led Partisan movement developed an indigenous wartime revolutionary movement and helped establish a new communist-led federal state after World War II.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "note": "Include rival resistance, civil conflict, local variation, and coercive consolidation."
+  },
+  {
+    "id": "claim:albania",
+    "statement": "Communist forces in Albania came to power through a wartime resistance and revolutionary process with indigenous organization and important Yugoslav assistance.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "note": "Do not conflate with Soviet Red Army occupation elsewhere."
+  },
+  {
+    "id": "claim:cuba",
+    "statement": "The Cuban Revolution overthrew Batista in January 1959 through a broad anti-Batista coalition; the new government subsequently consolidated power and formally embraced socialism.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-cuba",
+      "source:oxford-compare"
+    ],
+    "note": "Do not project the later party-state structure onto every 1950s participant."
+  },
+  {
+    "id": "claim:vietnam",
+    "statement": "In August 1945 the Viet Minh, a communist-led nationalist coalition, took power amid the collapse of Japanese occupation and the end of the monarchy; later independence and reunification struggles unfolded through distinct wars.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "note": "Independence and reunification goals predated communist leadership; distinguish the separate wars and political phases."
+  },
+  {
+    "id": "claim:laos",
+    "statement": "The Pathet Lao took power in Laos in 1975 after years of civil conflict and regional war, ending the monarchy and establishing the Lao People's Democratic Republic.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "note": "Represent Lao history on its own terms."
+  },
+  {
+    "id": "claim:east-europe",
+    "statement": "Postwar Eastern European communist regimes emerged through different processes: Soviet occupation and pressure in several states, indigenous communist-led wartime victories in Yugoslavia and Albania, and a distinct coup in Czechoslovakia.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "note": "Avoid treating Eastern Europe as politically uniform."
+  },
+  {
+    "id": "claim:greece",
+    "statement": "The Greek Civil War ended in defeat for the communist-led insurgency in 1949; it is a case of revolutionary struggle that did not establish a communist government.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-greece"
+    ],
+    "note": "Include resistance, foreign intervention, displacement, and contested memory."
+  },
+  {
+    "id": "claim:saur",
+    "statement": "The April 1978 Saur Revolution brought the PDPA to power through a military coup led by leftist army officers, rather than a mass popular seizure comparable to other cases.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "note": "Keep the conventional name but model the coup mechanism."
+  },
+  {
+    "id": "claim:khmer-rouge",
+    "statement": "The Khmer Rouge's 1975 seizure of Phnom Penh established Communist Party of Kampuchea rule; the Democratic Kampuchea period must be studied as a revolutionary state project inseparable from mass violence and genocide.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "note": "Do not let ideological classification obscure victims and survivors."
+  },
+  {
+    "id": "claim:nepal",
+    "statement": "Nepal's Maoist insurgency began in 1996 and ended as armed conflict through the 2006 Comprehensive Peace Agreement; Maoist leaders entered multiparty politics and the monarchy was later abolished through a broader political process.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "note": "Do not label Nepal a one-party communist state established by revolutionary seizure."
+  },
+  {
+    "id": "claim:mozambique-frelimo",
+    "statement": "FRELIMO led an armed struggle against Portuguese colonial rule and, after the 1974 Portuguese revolution and negotiated transition, Mozambique became independent on 25 June 1975 under a one-party socialist government; FRELIMO's formal adoption of Marxism-Leninism followed in 1977.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:mozambique-transition",
+      "source:angola-mozambique-revolution"
+    ],
+    "note": "Separate anti-colonial struggle, negotiated transfer, independence, and later ideological formalization."
+  },
+  {
+    "id": "claim:angola-mpla",
+    "statement": "The MPLA was one of several competing Angolan liberation movements; it established the government in Luanda at independence in November 1975 amid international intervention and an ensuing civil war, and later developed a Marxist-Leninist state orientation.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "note": "Do not represent independence as an uncontested single-movement revolution."
+  },
+  {
+    "id": "claim:ethiopian-derg",
+    "statement": "The Ethiopian Revolution began with strikes, mutinies, and broad popular unrest in 1974; a military committee known as the Derg displaced the emperor and took power, then adopted increasingly radical socialist and Marxist-Leninist positions amid factional conflict and repression.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "note": "Distinguish the diverse popular revolution from the military regime that consolidated power."
+  },
+  {
+    "id": "claim:sandinista",
+    "statement": "The Sandinista National Liberation Front emerged from anti-Somoza revolutionary organizing and helped lead the 1979 overthrow of the Somoza dictatorship; the revolutionary process included broad coalitions and subsequent contested political transformation.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "note": "Do not reduce the coalition to a single communist party or assume all participants shared one ideological programme."
+  },
+  {
+    "id": "claim:chile-allende",
+    "statement": "Salvador Allende became president in 1970 through constitutional elections as leader of the Popular Unity coalition, which included socialist and communist parties; his government pursued a parliamentary path toward socialism before being overthrown by a military coup in 1973.",
+    "status": "proposed",
+    "confidence": "supported",
+    "source_ids": [
+      "source:chile-allende"
+    ],
+    "note": "This is a crucial comparison but not a communist revolution by armed seizure of power."
+  }
+]

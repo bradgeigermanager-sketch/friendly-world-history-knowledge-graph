@@ -1,0 +1,80 @@
+import json
+import sys
+from pathlib import Path
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, SCHEMAS = ROOT / "data", ROOT / "schemas"
+ERRORS = []
+
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        ERRORS.append(f"{path.relative_to(ROOT)}: {exc}")
+        return []
+
+def unique_ids(records, kind):
+    found = set()
+    for record in records:
+        identifier = record.get("id")
+        if not identifier:
+            ERRORS.append(f"{kind}: record is missing an id")
+        elif identifier in found:
+            ERRORS.append(f"{kind}: duplicate id {identifier}")
+        found.add(identifier)
+    return found
+
+def validate_schema(records, schema_name, label):
+    schema = load(SCHEMAS / schema_name)
+    if not schema:
+        return
+    validator = Draft202012Validator(schema)
+    for index, record in enumerate(records):
+        for error in validator.iter_errors(record):
+            location = ".".join(str(part) for part in error.absolute_path)
+            suffix = f" at {location}" if location else ""
+            ERRORS.append(f"{label}[{index}]{suffix}: {error.message}")
+
+def main():
+    data = {name: load(DATA / f"{name}.json") for name in ("nodes", "edges", "claims", "sources")}
+    node_ids = unique_ids(data["nodes"], "node")
+    unique_ids(data["edges"], "edge")
+    claim_ids = unique_ids(data["claims"], "claim")
+    source_ids = unique_ids(data["sources"], "source")
+    gaps = load(DATA / "research_gaps.json")
+    unique_ids(gaps, "research gap")
+    schemas = (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
+               ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
+               ("research gaps", "research_gap.schema.json"))
+    for label, schema in schemas:
+        records = gaps if label == "research gaps" else data[label]
+        validate_schema(records, schema, label)
+    for edge in data["edges"]:
+        for endpoint in ("from", "to"):
+            if edge.get(endpoint) not in node_ids:
+                ERRORS.append(f"{edge.get('id')}: unresolved {endpoint} node {edge.get(endpoint)}")
+    for kind in ("nodes", "edges", "claims"):
+        for record in data[kind]:
+            for identifier in record.get("claim_ids", []):
+                if identifier not in claim_ids:
+                    ERRORS.append(f"{record.get('id')}: unresolved claim {identifier}")
+            for identifier in record.get("source_ids", []):
+                if identifier not in source_ids:
+                    ERRORS.append(f"{record.get('id')}: unresolved source {identifier}")
+    for claim in data["claims"]:
+        if claim.get("status") in ("reviewed", "published") and not claim.get("source_ids"):
+            ERRORS.append(f"{claim.get('id')}: reviewed/published claim has no source")
+    for source in data["sources"]:
+        if not source.get("url", "").startswith("https://"):
+            ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
+    if ERRORS:
+        print("\n".join(f"ERROR: {message}" for message in ERRORS))
+        return 1
+    print("OK: schema and reference validation passed")
+    print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
+    print(f"{len(gaps)} research gaps")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

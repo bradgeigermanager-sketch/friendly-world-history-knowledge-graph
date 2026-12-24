@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "process:silk-roads",
+    "type": "process",
+    "label": "Silk Roads exchange networks",
+    "summary": "A changing web of land and maritime routes connected communities across Eurasia, carrying goods, people, knowledge, technologies, languages, and beliefs.",
+    "temporal": {
+      "start": "-0200",
+      "end": "1800",
+      "display": "Developed over many centuries; routes and intensity varied",
+      "precision": "approximate",
+      "certainty_note": "A broad network label, not one road with a single start or end date."
+    },
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "place:chang-an",
+    "type": "place",
+    "label": "Chang’an (present-day Xi’an)",
+    "summary": "A major historical capital and eastern anchor of the UNESCO-inscribed Chang’an–Tianshan corridor.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Name and political role varied by period"
+    },
+    "claim_ids": [
+      "claim:changan-corridor"
+    ],
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "status": "reviewed",
+    "version": 1,
+    "region": "East Asia",
+    "location": {
+      "lat": 34.26,
+      "lon": 108.94,
+      "precision": "approximate",
+      "note": "Modern Xi’an area; historical urban extent and coordinates varied."
+    }
+  },
+  {
+    "id": "place:central-asia",
+    "type": "place",
+    "label": "Central Asia",
+    "summary": "A diverse region connected to multiple overland and transregional exchange routes.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Regional label; boundaries depend on context"
+    },
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1,
+    "region": "Central Asia",
+    "location": {
+      "lat": 42,
+      "lon": 68,
+      "precision": "regional-centroid",
+      "note": "Schematic regional marker only; Central Asia is a large and historically variable region, not a single point."
+    }
+  },
+  {
+    "id": "technology:cuneiform",
+    "type": "technology",
+    "label": "Cuneiform writing",
+    "summary": "A writing system used in ancient Mesopotamia; early tablets include administrative records.",
+    "temporal": {
+      "start": "-3200",
+      "end": null,
+      "display": "Emerges in the late fourth millennium BCE; use continued for centuries",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "place:uruk",
+    "type": "place",
+    "label": "Uruk",
+    "summary": "An ancient city in southern Mesopotamia associated with many early cuneiform tablets.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Ancient city with a long settlement history"
+    },
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1,
+    "region": "West Asia",
+    "location": {
+      "lat": 31.32,
+      "lon": 45.64,
+      "precision": "approximate",
+      "note": "Approximate archaeological-site location."
+    }
+  },
+  {
+    "id": "place:kilwa-kisiwani",
+    "type": "place",
+    "label": "Kilwa Kisiwani",
+    "summary": "An East African island port and Swahili trading city whose archaeological remains document long-lived coastal urban life and Indian Ocean connections.",
+    "temporal": {
+      "start": "0900",
+      "end": "1900",
+      "display": "Occupied from approximately the 9th to the 19th century; prosperity peaked in the 13th and 14th centuries.",
+      "precision": "approximate",
+      "certainty_note": "The UNESCO chronology describes the site's occupation; the intensity and character of activity changed over time."
+    },
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Africa",
+    "location": {
+      "lat": -8.96,
+      "lon": 39.52,
+      "precision": "approximate",
+      "note": "Approximate location of Kilwa Kisiwani island, Tanzania; marker does not represent the full archaeological landscape."
+    }
+  },
+  {
+    "id": "group:swahili-coastal-communities",
+    "type": "group",
+    "label": "Swahili coastal communities",
+    "summary": "Historically diverse East African coastal communities whose languages, urban cultures, religious lives, and commercial practices developed through local histories and wider maritime relationships.",
+    "temporal": {
+      "start": "0600",
+      "end": null,
+      "display": "First-millennium CE roots and later, changing histories; no single start or end date applies to all communities.",
+      "precision": "approximate",
+      "certainty_note": "A broad analytical label for diverse communities, not a single polity or uniform population."
+    },
+    "claim_ids": [
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:loc-africa-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Africa"
+  },
+  {
+    "id": "process:western-indian-ocean-exchange",
+    "type": "process",
+    "label": "Western Indian Ocean exchange networks",
+    "summary": "Overlapping maritime and coastal networks linking communities around the Arabian Sea, Persian Gulf, Gulf of Oman, Gulf of Aden, Red Sea, East Africa, and South Asia through changing patterns of trade and mobility.",
+    "temporal": {
+      "start": "-0300",
+      "end": "0700",
+      "display": "A scholarly review focuses on archaeological evidence from approximately 300 BCE to 700 CE.",
+      "precision": "approximate",
+      "certainty_note": "This bounded period reflects the scope of the cited review, not the beginning or end of Indian Ocean exchange."
+    },
+    "claim_ids": [
+      "claim:western-indian-ocean-ancient-networks"
+    ],
+    "source_ids": [
+      "source:seland-western-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Cross-regional"
+  },
+  {
+    "id": "place:timbuktu",
+    "type": "place",
+    "label": "Timbuktu",
+    "summary": "A city near the Niger River and Sahara whose histories include commerce, scholarship, manuscript culture, and changing relationships with regional powers and networks.",
+    "temporal": {
+      "start": "1100",
+      "end": null,
+      "display": "A major commercial and intellectual centre by the medieval and early modern periods; its history extends beyond this period.",
+      "precision": "approximate",
+      "certainty_note": "The record focuses on documented medieval and early modern roles; it does not imply the city's history began then."
+    },
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "West Africa",
+    "location": {
+      "lat": 16.77,
+      "lon": -3.01,
+      "precision": "approximate",
+      "note": "Approximate modern city location in Mali; historical settlement extent and regional boundaries changed."
+    }
+  },
+  {
+    "id": "process:timbuktu-saharan-sahelian-exchange",
+    "type": "process",
+    "label": "Saharan and Sahelian exchange around Timbuktu",
+    "summary": "Commercial connections that made Timbuktu a crossroads for exchange among Saharan, Sahelian, and wider North and West African regions, including manuscript and commodity markets.",
+    "temporal": {
+      "start": "1200",
+      "end": "1600",
+      "display": "Especially visible in the medieval and early modern histories of Timbuktu; exact continuity varied.",
+      "precision": "approximate",
+      "certainty_note": "A regional process centred on Timbuktu for this case study, not a claim that all trans-Saharan routes shared one organization."
+    },
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "West Africa"
+  },
+  {
+    "id": "place:san-bartolo",
+    "type": "place",
+    "label": "San Bartolo",
+    "summary": "An archaeological site in Guatemala where excavated mural fragments preserve early Maya writing and calendar evidence.",
+    "temporal": {
+      "precision": "unknown",
+      "display": "Archaeological site with multiple construction phases; the case-study inscription is separately dated."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar",
+      "claim:maya-san-bartolo-writing-tradition"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica",
+    "location": {
+      "lat": 17.22,
+      "lon": -89.63,
+      "precision": "approximate",
+      "note": "Approximate archaeological site location in Guatemala."
+    }
+  },
+  {
+    "id": "event:san-bartolo-7-deer-inscription",
+    "type": "event",
+    "label": "San Bartolo 7 Deer calendar attestation",
+    "summary": "A painted mural fragment preserving the day notation 7 Deer, reported in a peer-reviewed study as the earliest securely dated Maya-region calendar notation known to its authors.",
+    "temporal": {
+      "start": "-0300",
+      "end": "-0200",
+      "display": "Dated by the study to approximately 300–200 BCE.",
+      "precision": "range",
+      "certainty_note": "The range is the authors' archaeological-context dating; it should not be narrowed to a single year."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar",
+      "claim:maya-san-bartolo-writing-tradition"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica"
+  },
+  {
+    "id": "concept:maya-calendar-notation",
+    "type": "concept",
+    "label": "Maya-region 260-day calendar notation",
+    "summary": "A calendrical notation tradition documented in the San Bartolo mural fragments; the 7 Deer sign corresponds to a day in the 260-day count discussed by the study.",
+    "temporal": {
+      "start": "-0300",
+      "end": null,
+      "display": "Attested at San Bartolo by approximately 300–200 BCE; the wider tradition has a longer and continuing history.",
+      "precision": "approximate",
+      "certainty_note": "The earliest attestation currently represented here is not the origin date of the system."
+    },
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Mesoamerica"
+  },
+  {
+    "id": "process:kilwa-era-indian-ocean-trade",
+    "type": "process",
+    "label": "Indian Ocean trade in Kilwa's era",
+    "summary": "Maritime and hinterland commercial connections associated with Kilwa's prosperity, including trade with Arabia, India, and China.",
+    "temporal": {
+      "start": "1200",
+      "end": "1600",
+      "display": "Especially documented for the 13th–16th centuries.",
+      "precision": "century",
+      "certainty_note": "This period describes the trade highlighted in the UNESCO site account; it does not imply the same intensity in every century."
+    },
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Indian Ocean"
+  },
+  {
+    "id": "concept:marxism-leninism",
+    "type": "concept",
+    "label": "Marxism–Leninism",
+    "summary": "A political and theoretical tradition developed from Marxist ideas and Leninist party and state practices; interpretations and institutional forms varied across movements and states.",
+    "temporal": {
+      "start": "1917",
+      "end": null,
+      "display": "Developed as a state doctrine after the Bolshevik Revolution; later adapted in many settings.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-compare"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Transregional"
+  },
+  {
+    "id": "event:october-revolution-1917",
+    "type": "event",
+    "label": "Bolshevik / October Revolution",
+    "summary": "The Bolshevik seizure of central state power in Petrograd during the second of the 1917 Russian revolutions; it followed the February overthrow of the tsar.",
+    "temporal": {
+      "start": "1917-11",
+      "end": "1917-11",
+      "display": "October 1917 Old Style / November 1917 Gregorian calendar",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:ushmm-russian-revolution",
+      "source:oxford-russian-revolutions"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eastern Europe"
+  },
+  {
+    "id": "process:russian-civil-war",
+    "type": "process",
+    "label": "Russian Civil War and Bolshevik consolidation",
+    "summary": "A multi-sided conflict and series of campaigns, rebellions, interventions, and state-building struggles through which Bolshevik power was consolidated across former imperial territories.",
+    "temporal": {
+      "start": "1918",
+      "end": "1922",
+      "display": "Usually dated 1918–1921, with some scholars extending boundaries into 1922 or later.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eurasia"
+  },
+  {
+    "id": "polity:soviet-union",
+    "type": "polity",
+    "label": "Union of Soviet Socialist Republics",
+    "summary": "A federal state established in 1922 under Communist Party rule after the Bolshevik Revolution and civil war; its institutions and borders changed over time.",
+    "temporal": {
+      "start": "1922",
+      "end": "1991",
+      "display": "1922–1991",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eurasia"
+  },
+  {
+    "id": "institution:chinese-communist-party",
+    "type": "institution",
+    "label": "Chinese Communist Party",
+    "summary": "A political party founded in 1921 that developed through changing alliances, rural mobilization, war against Japan, civil war, and the establishment of the PRC.",
+    "temporal": {
+      "start": "1921",
+      "end": null,
+      "display": "Founded in 1921; continues to govern the People's Republic of China.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "event:chinese-communist-revolution",
+    "type": "event",
+    "label": "Chinese Communist Revolution",
+    "summary": "The extended revolutionary process culminating in CCP victory in the civil war and proclamation of the People's Republic in 1949.",
+    "temporal": {
+      "start": "1921",
+      "end": "1949",
+      "display": "Long revolutionary process; decisive civil-war victory and state formation in 1949.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "polity:people-republic-china",
+    "type": "polity",
+    "label": "People's Republic of China",
+    "summary": "The state proclaimed on 1 October 1949 following the Chinese Communist Party's victory on the mainland; its later history includes major transformations and ruptures.",
+    "temporal": {
+      "start": "1949",
+      "end": null,
+      "display": "Established in 1949; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "East Asia"
+  },
+  {
+    "id": "event:yugoslav-partisan-revolution",
+    "type": "event",
+    "label": "Yugoslav Partisan revolution",
+    "summary": "A communist-led wartime resistance and revolutionary process that challenged Axis occupation and rival domestic forces and culminated in a new federal communist-led state.",
+    "temporal": {
+      "start": "1941",
+      "end": "1946",
+      "display": "Wartime insurgency from 1941; postwar consolidation through the mid-1940s.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:yugoslavia"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "polity:socialist-federal-republic-yugoslavia",
+    "type": "polity",
+    "label": "Federal People's Republic / Socialist Federal Republic of Yugoslavia",
+    "summary": "A multinational federal socialist state formed after the Partisan victory. Its official name changed from the Federal People's Republic of Yugoslavia to the Socialist Federal Republic of Yugoslavia in 1963; it was governed by the Communist Party under Josip Broz Tito.",
+    "temporal": {
+      "start": "1945",
+      "end": "1992",
+      "display": "Federal socialist state established after World War II; formal dissolution began in 1991–1992.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:yugoslavia",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:albanian-communist-revolution",
+    "type": "event",
+    "label": "Albanian communist-led wartime revolution",
+    "summary": "A wartime resistance and revolutionary process through which Albanian communist forces established a communist-led government after World War II.",
+    "temporal": {
+      "start": "1941",
+      "end": "1946",
+      "display": "Party formation in 1941; revolutionary victory and state consolidation by 1944–1946.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:albania"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:cuban-revolution",
+    "type": "event",
+    "label": "Cuban Revolution",
+    "summary": "A broad anti-Batista revolutionary movement that overthrew the government in January 1959; the new leadership subsequently moved toward a declared socialist system.",
+    "temporal": {
+      "start": "1953",
+      "end": "1965",
+      "display": "Insurrectionary phase 1953–1959; institutional consolidation continued through the 1960s.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba",
+      "source:oxford-compare"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Caribbean"
+  },
+  {
+    "id": "polity:socialist-cuba",
+    "type": "polity",
+    "label": "Cuban socialist state",
+    "summary": "The post-1959 Cuban state developed through revolutionary consolidation, nationalization, party mergers, and formal declaration of socialism.",
+    "temporal": {
+      "start": "1959",
+      "end": null,
+      "display": "Revolutionary government established in 1959; socialism formally declared in the early 1960s.",
+      "precision": "approximate"
+    },
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Caribbean"
+  },
+  {
+    "id": "event:vietnamese-august-revolution",
+    "type": "event",
+    "label": "Vietnamese August Revolution",
+    "summary": "The Viet Minh's seizure of power in August 1945 amid the collapse of Japanese occupation and the end of the monarchy.",
+    "temporal": {
+      "start": "1945-08",
+      "end": "1945-09",
+      "display": "August–September 1945",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:vietnamese-revolutionary-wars",
+    "type": "process",
+    "label": "Vietnamese wars of independence and reunification",
+    "summary": "A sequence of distinct conflicts: struggle against French colonial restoration, division after 1954, and the later war ending in reunification in 1975.",
+    "temporal": {
+      "start": "1945",
+      "end": "1975",
+      "display": "1945–1975, with distinct phases and political actors.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam",
+      "source:cambridge-vietnam-august"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:socialist-republic-vietnam",
+    "type": "polity",
+    "label": "Socialist Republic of Vietnam",
+    "summary": "The unified Vietnamese state established in 1976 after the end of the Vietnam War and formal reunification.",
+    "temporal": {
+      "start": "1976",
+      "end": null,
+      "display": "Established in 1976; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "event:lao-pathet-lao-takeover",
+    "type": "event",
+    "label": "Pathet Lao takeover",
+    "summary": "The Pathet Lao's assumption of power in 1975 after prolonged Lao conflict, ending the monarchy and establishing a socialist republic.",
+    "temporal": {
+      "start": "1975-12",
+      "end": "1975-12",
+      "display": "December 1975",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:lao-peoples-democratic-republic",
+    "type": "polity",
+    "label": "Lao People's Democratic Republic",
+    "summary": "The Lao state established in December 1975 under the Lao People's Revolutionary Party after the Pathet Lao takeover.",
+    "temporal": {
+      "start": "1975",
+      "end": null,
+      "display": "Established in 1975; continues to exist.",
+      "precision": "year"
+    },
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:eastern-europe-sovietization",
+    "type": "process",
+    "label": "Postwar Sovietization of Eastern Europe",
+    "summary": "A varied set of political transformations through which communist parties established one-party regimes after World War II, shaped by occupation, local organization, coups, and coercion.",
+    "temporal": {
+      "start": "1944",
+      "end": "1953",
+      "display": "Approximately 1944–1953; processes differed substantially by country.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Eastern Europe"
+  },
+  {
+    "id": "event:greek-civil-war-communist-defeat",
+    "type": "event",
+    "label": "Greek Civil War and communist defeat",
+    "summary": "A conflict in which communist-led resistance forces fought for political power after Axis occupation; the communist side was defeated in 1949.",
+    "temporal": {
+      "start": "1946",
+      "end": "1949",
+      "display": "Main civil-war phase 1946–1949; preceded by violent conflict in 1944–1945.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:greece"
+    ],
+    "source_ids": [
+      "source:cambridge-greece"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Europe"
+  },
+  {
+    "id": "event:saur-revolution-afghanistan",
+    "type": "event",
+    "label": "Saur Revolution",
+    "summary": "The April 1978 coup by leftist army officers aligned with the PDPA, overthrowing President Mohammed Daoud Khan and inaugurating a communist-led government.",
+    "temporal": {
+      "start": "1978-04",
+      "end": "1978-04",
+      "display": "April 1978",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
+  },
+  {
+    "id": "polity:democratic-republic-afghanistan-1978",
+    "type": "polity",
+    "label": "Democratic Republic of Afghanistan (1978–1992)",
+    "summary": "The state proclaimed after the Saur coup and governed by the PDPA; its rule faced internal divisions, rebellion, and Soviet military intervention.",
+    "temporal": {
+      "start": "1978",
+      "end": "1992",
+      "display": "1978–1992",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
+  },
+  {
+    "id": "event:khmer-rouge-seizure-phnom-penh",
+    "type": "event",
+    "label": "Khmer Rouge seizure of Phnom Penh",
+    "summary": "The Communist Party of Kampuchea's forces took Phnom Penh in April 1975 and established Democratic Kampuchea; the subsequent project involved forced transformation and genocide.",
+    "temporal": {
+      "start": "1975-04",
+      "end": "1975-04",
+      "display": "April 1975",
+      "precision": "month"
+    },
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "polity:democratic-kampuchea",
+    "type": "polity",
+    "label": "Democratic Kampuchea",
+    "summary": "The Khmer Rouge state from 1975 to 1979, whose radical social engineering, coercive apparatus, and mass violence culminated in genocide.",
+    "temporal": {
+      "start": "1975",
+      "end": "1979",
+      "display": "1975–1979",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Asia"
+  },
+  {
+    "id": "process:nepalese-maoist-insurgency",
+    "type": "process",
+    "label": "Nepalese Maoist insurgency and peace transition",
+    "summary": "An armed Maoist insurgency beginning in 1996 that ended through a 2006 peace agreement and developed into a political transition involving multiparty politics and abolition of the monarchy.",
+    "temporal": {
+      "start": "1996",
+      "end": "2008",
+      "display": "Armed conflict 1996–2006; subsequent political transition through 2008.",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:nepal"
+    ],
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South Asia"
+  },
+  {
+    "id": "process:mozambique-liberation-and-socialist-state-formation",
+    "type": "process",
+    "label": "Mozambican liberation and socialist state formation",
+    "summary": "FRELIMO's anti-colonial armed struggle, the negotiated transition after Portugal's 1974 revolution, independence in 1975, and subsequent construction of a one-party socialist state.",
+    "temporal": {
+      "start": "1962",
+      "end": "1977",
+      "display": "1962–1977; independence in 1975 and formal Marxist-Leninist turn in 1977",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:mozambique-frelimo"
+    ],
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:mozambique-transition"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Africa"
+  },
+  {
+    "id": "process:angolan-liberation-and-mpla-state-formation",
+    "type": "process",
+    "label": "Angolan liberation struggle and MPLA state formation",
+    "summary": "The anti-colonial struggle and competition among liberation movements culminated in independence in 1975, with the MPLA establishing a government amid international intervention and civil war.",
+    "temporal": {
+      "start": "1961",
+      "end": "1976",
+      "display": "1961–1976; independence in 1975",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:angola-mpla"
+    ],
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Central Africa"
+  },
+  {
+    "id": "event:ethiopian-revolution-1974",
+    "type": "event",
+    "label": "Ethiopian Revolution and Derg takeover",
+    "summary": "A broad wave of strikes, mutinies, and popular protest overthrew imperial rule; a military committee, the Derg, assumed power and subsequently developed a socialist state project.",
+    "temporal": {
+      "start": "1974",
+      "end": "1977",
+      "display": "1974–1977; revolutionary upheaval and Derg consolidation",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:ethiopian-derg"
+    ],
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Horn of Africa"
+  },
+  {
+    "id": "event:sandinista-revolution",
+    "type": "event",
+    "label": "Nicaraguan / Sandinista Revolution",
+    "summary": "A broad revolutionary struggle led by the FSLN and allied sectors overthrew the Somoza dictatorship in 1979; subsequent governance and conflict involved shifting coalitions and international intervention.",
+    "temporal": {
+      "start": "1961",
+      "end": "1979",
+      "display": "1961–1979; revolutionary victory in July 1979",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:sandinista"
+    ],
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Central America"
+  },
+  {
+    "id": "process:chilean-road-to-socialism",
+    "type": "process",
+    "label": "Chile's constitutional road to socialism under Salvador Allende",
+    "summary": "A democratically elected Popular Unity government pursued a constitutional and parliamentary transition toward socialism from 1970 until the 1973 military coup. Included as a comparison, not classified as a communist seizure of power.",
+    "temporal": {
+      "start": "1970",
+      "end": "1973",
+      "display": "1970–1973",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:chile-allende"
+    ],
+    "source_ids": [
+      "source:chile-allende"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "South America"
+  },
+  {
+    "id": "polity:people-republic-mozambique",
+    "type": "polity",
+    "label": "People's Republic of Mozambique",
+    "summary": "The one-party socialist state established at independence in 1975 under FRELIMO; the party formally adopted Marxism-Leninism in 1977.",
+    "temporal": {
+      "start": "1975",
+      "end": "1990",
+      "display": "1975–1990 as a one-party socialist state",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:mozambique-frelimo"
+    ],
+    "source_ids": [
+      "source:mozambique-transition",
+      "source:lusophone-africa"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Southeast Africa"
+  },
+  {
+    "id": "polity:people-republic-angola",
+    "type": "polity",
+    "label": "People's Republic of Angola",
+    "summary": "The state proclaimed at independence in 1975 under MPLA leadership, with a socialist orientation amid civil war and foreign intervention.",
+    "temporal": {
+      "start": "1975",
+      "end": "1992",
+      "display": "1975–1992 as a formally socialist one-party state",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:angola-mpla"
+    ],
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Central Africa"
+  },
+  {
+    "id": "polity:peoples-democratic-republic-ethiopia",
+    "type": "polity",
+    "label": "People's Democratic Republic of Ethiopia",
+    "summary": "The state formally proclaimed in 1987 under the Workers' Party of Ethiopia, following the Derg military regime's socialist revolution and consolidation.",
+    "temporal": {
+      "start": "1987",
+      "end": "1991",
+      "display": "1987–1991",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:ethiopian-derg"
+    ],
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Horn of Africa"
+  },
+  {
+    "id": "polity:nicaragua-sandinista-government",
+    "type": "polity",
+    "label": "Nicaraguan revolutionary government under the FSLN",
+    "summary": "The revolutionary government established after the 1979 overthrow of Somoza; its first phase included a pluralist governing junta and shifting coalition relationships.",
+    "temporal": {
+      "start": "1979",
+      "end": "1990",
+      "display": "1979–1990",
+      "precision": "range"
+    },
+    "claim_ids": [
+      "claim:sandinista"
+    ],
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "status": "proposed",
+    "version": 1,
+    "region": "Central America"
+  }
+]

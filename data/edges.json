@@ -1,0 +1,499 @@
+[
+  {
+    "id": "edge:central-asia-silk-roads",
+    "type": "CONNECTED_BY",
+    "from": "place:central-asia",
+    "to": "process:silk-roads",
+    "explanation": "Central Asian communities and routes formed important parts of the wider, changing network.",
+    "claim_ids": [
+      "claim:silk-roads"
+    ],
+    "source_ids": [
+      "source:unesco-silk-roads"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "edge:changan-central-asia",
+    "type": "CONNECTED_BY",
+    "from": "place:chang-an",
+    "to": "place:central-asia",
+    "explanation": "The inscribed corridor links Chang’an/Luoyang with the Zhetysu region of Central Asia.",
+    "claim_ids": [
+      "claim:changan-corridor"
+    ],
+    "source_ids": [
+      "source:unesco-changan"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "edge:uruk-cuneiform",
+    "type": "CONNECTED_BY",
+    "from": "place:uruk",
+    "to": "technology:cuneiform",
+    "explanation": "Many early tablets come from Uruk; the exact circumstances of invention should not be overstated.",
+    "claim_ids": [
+      "claim:cuneiform"
+    ],
+    "source_ids": [
+      "source:british-museum-cuneiform"
+    ],
+    "status": "reviewed",
+    "version": 1
+  },
+  {
+    "id": "edge:kilwa-swahili-city",
+    "type": "PART_OF",
+    "from": "place:kilwa-kisiwani",
+    "to": "group:swahili-coastal-communities",
+    "explanation": "UNESCO identifies Kilwa Kisiwani as a Swahili trading city; the broader Swahili coast comprised diverse coastal communities.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade",
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa",
+      "source:loc-africa-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:swahili-western-indian-ocean",
+    "type": "CONNECTED_BY",
+    "from": "group:swahili-coastal-communities",
+    "to": "process:western-indian-ocean-exchange",
+    "explanation": "East African coastal communities participated in changing western Indian Ocean networks; the early archaeological review and later coastal evidence cover different periods and should not be conflated.",
+    "claim_ids": [
+      "claim:swahili-african-agency",
+      "claim:western-indian-ocean-ancient-networks"
+    ],
+    "source_ids": [
+      "source:loc-africa-indian-ocean",
+      "source:seland-western-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:kilwa-indian-ocean-commerce",
+    "type": "CONNECTED_BY",
+    "from": "place:kilwa-kisiwani",
+    "to": "process:kilwa-era-indian-ocean-trade",
+    "explanation": "Kilwa's documented 13th–16th-century trade is represented by its own period-bounded process, separate from the earlier western Indian Ocean archaeological review.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:timbuktu-crossroads",
+    "type": "CONNECTED_BY",
+    "from": "place:timbuktu",
+    "to": "process:timbuktu-saharan-sahelian-exchange",
+    "explanation": "UNESCO describes Timbuktu as a crossroads and marketplace near the Sahara, with manuscript and commodity exchange.",
+    "claim_ids": [
+      "claim:timbuktu-scholarship-trade"
+    ],
+    "source_ids": [
+      "source:unesco-timbuktu"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:san-bartolo-inscription",
+    "type": "OCCURRED_AT",
+    "from": "event:san-bartolo-7-deer-inscription",
+    "to": "place:san-bartolo",
+    "explanation": "The 7 Deer notation was found among mural fragments excavated at San Bartolo, Guatemala.",
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:san-bartolo-calendar",
+    "type": "DOCUMENTED_BY",
+    "from": "event:san-bartolo-7-deer-inscription",
+    "to": "concept:maya-calendar-notation",
+    "explanation": "The inscription documents a day notation within the 260-day calendar count discussed by the authors.",
+    "claim_ids": [
+      "claim:maya-san-bartolo-calendar"
+    ],
+    "source_ids": [
+      "source:stuart-et-al-maya-calendar"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:swahili-kilwa-era-trade",
+    "type": "CONNECTED_BY",
+    "from": "group:swahili-coastal-communities",
+    "to": "process:kilwa-era-indian-ocean-trade",
+    "explanation": "Kilwa was a Swahili trading city within the wider and diverse history of Swahili coastal communities.",
+    "claim_ids": [
+      "claim:kilwa-swahili-trade",
+      "claim:swahili-african-agency"
+    ],
+    "source_ids": [
+      "source:unesco-kilwa",
+      "source:loc-africa-indian-ocean"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:october-revolution-soviet",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:october-revolution-1917",
+    "to": "polity:soviet-union",
+    "explanation": "The Bolshevik seizure and subsequent civil-war consolidation created foundations from which the USSR was established in 1922; this was multi-stage, not an immediate state founding.",
+    "claim_ids": [
+      "claim:russian-revolutions",
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions",
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:civil-war-soviet",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:russian-civil-war",
+    "to": "polity:soviet-union",
+    "explanation": "The civil war and associated campaigns consolidated Bolshevik authority before the formal creation of the USSR.",
+    "claim_ids": [
+      "claim:russian-civil-war"
+    ],
+    "source_ids": [
+      "source:oxford-russian-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:october-ideology",
+    "type": "INTERPRETED_AS",
+    "from": "event:october-revolution-1917",
+    "to": "concept:marxism-leninism",
+    "explanation": "The Bolshevik project became a foundational reference for later Marxist-Leninist movements; the label does not explain all social forces in 1917.",
+    "claim_ids": [
+      "claim:russian-revolutions"
+    ],
+    "source_ids": [
+      "source:oxford-russian-revolutions"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:ccp-china",
+    "type": "LED",
+    "from": "institution:chinese-communist-party",
+    "to": "event:chinese-communist-revolution",
+    "explanation": "The CCP organized the movement culminating in victory in 1949.",
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution",
+      "source:oxford-chinese-civil-war"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:china-prc",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:chinese-communist-revolution",
+    "to": "polity:people-republic-china",
+    "explanation": "The CCP's civil-war victory culminated in the PRC's proclamation on 1 October 1949.",
+    "claim_ids": [
+      "claim:china-1949"
+    ],
+    "source_ids": [
+      "source:us-state-chinese-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:yugoslavia-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:yugoslav-partisan-revolution",
+    "to": "polity:socialist-federal-republic-yugoslavia",
+    "explanation": "Partisan victory and postwar consolidation established the new federal socialist state.",
+    "claim_ids": [
+      "claim:yugoslavia"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:albania-postwar",
+    "type": "CONNECTED_BY",
+    "from": "event:albanian-communist-revolution",
+    "to": "process:eastern-europe-sovietization",
+    "explanation": "Albania formed part of postwar communist transformations, but its path to power was more indigenous than Soviet-imposed regimes in several states.",
+    "claim_ids": [
+      "claim:albania",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:oxford-yugoslavia-albania",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:cuba-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:cuban-revolution",
+    "to": "polity:socialist-cuba",
+    "explanation": "The anti-Batista revolution created the new government, which subsequently consolidated a socialist and communist-party-led structure.",
+    "claim_ids": [
+      "claim:cuba"
+    ],
+    "source_ids": [
+      "source:cambridge-cuba"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:vietnam-phases",
+    "type": "PRECEDED",
+    "from": "event:vietnamese-august-revolution",
+    "to": "process:vietnamese-revolutionary-wars",
+    "explanation": "The 1945 seizure preceded distinct wars for independence, division, and reunification.",
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:cambridge-vietnam-august",
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:vietnam-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:vietnamese-revolutionary-wars",
+    "to": "polity:socialist-republic-vietnam",
+    "explanation": "The later conflict and 1975 victory led to formal reunification and establishment of the SRV in 1976.",
+    "claim_ids": [
+      "claim:vietnam"
+    ],
+    "source_ids": [
+      "source:loc-vietnam"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:laos-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:lao-pathet-lao-takeover",
+    "to": "polity:lao-peoples-democratic-republic",
+    "explanation": "The December 1975 takeover ended the monarchy and established the Lao PDR.",
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:laos-regional",
+    "type": "CONNECTED_BY",
+    "from": "event:lao-pathet-lao-takeover",
+    "to": "process:vietnamese-revolutionary-wars",
+    "explanation": "The Lao conflict was closely connected to regional wars and intervention but remained a distinct Lao political history.",
+    "claim_ids": [
+      "claim:laos"
+    ],
+    "source_ids": [
+      "source:cambridge-laos"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:europe-soviet",
+    "type": "CONNECTED_BY",
+    "from": "process:eastern-europe-sovietization",
+    "to": "polity:soviet-union",
+    "explanation": "Soviet occupation and political pressure shaped several regimes, but national paths and degrees of autonomy differed.",
+    "claim_ids": [
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-east-europe",
+      "source:oxford-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:greece-defeat",
+    "type": "CONNECTED_BY",
+    "from": "event:greek-civil-war-communist-defeat",
+    "to": "process:eastern-europe-sovietization",
+    "explanation": "The Greek communist insurgency was defeated, in contrast to the establishment of communist regimes elsewhere in postwar Europe; this comparison does not imply a direct causal relationship.",
+    "claim_ids": [
+      "claim:greece",
+      "claim:east-europe"
+    ],
+    "source_ids": [
+      "source:cambridge-greece",
+      "source:cambridge-east-europe"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:saur-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:saur-revolution-afghanistan",
+    "to": "polity:democratic-republic-afghanistan-1978",
+    "explanation": "The coup brought the PDPA to power and proclaimed the Democratic Republic of Afghanistan.",
+    "claim_ids": [
+      "claim:saur"
+    ],
+    "source_ids": [
+      "source:ndu-saur"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:khmer-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:khmer-rouge-seizure-phnom-penh",
+    "to": "polity:democratic-kampuchea",
+    "explanation": "The seizure established the Khmer Rouge state; its institutions must be connected to genocide and survivor experience.",
+    "claim_ids": [
+      "claim:khmer-rouge"
+    ],
+    "source_ids": [
+      "source:cambridge-cambodia"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:nepal-comparison",
+    "type": "CONNECTED_BY",
+    "from": "process:nepalese-maoist-insurgency",
+    "to": "concept:marxism-leninism",
+    "explanation": "Nepal's movement drew on Maoist ideology but ended through a negotiated political transition, not establishment of a one-party communist state.",
+    "claim_ids": [
+      "claim:nepal"
+    ],
+    "source_ids": [
+      "source:ohchr-nepal"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:mozambique-frelimo-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:mozambique-liberation-and-socialist-state-formation",
+    "to": "polity:people-republic-mozambique",
+    "explanation": "The FRELIMO-led liberation struggle and negotiated transition culminated in independence and the establishment of a one-party socialist state in 1975.",
+    "claim_ids": [
+      "claim:mozambique-frelimo"
+    ],
+    "source_ids": [
+      "source:mozambique-transition",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:angola-mpla-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "process:angolan-liberation-and-mpla-state-formation",
+    "to": "polity:people-republic-angola",
+    "explanation": "The liberation struggle and contested independence process culminated in the MPLA-led government in 1975; rival movements and foreign intervention shaped the conflict.",
+    "claim_ids": [
+      "claim:angola-mpla"
+    ],
+    "source_ids": [
+      "source:lusophone-africa",
+      "source:angola-mozambique-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:ethiopia-derg-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:ethiopian-revolution-1974",
+    "to": "polity:peoples-democratic-republic-ethiopia",
+    "explanation": "The popular upheaval ended imperial rule, while the Derg's military takeover and subsequent socialist turn produced a distinct military-led revolutionary state project.",
+    "claim_ids": [
+      "claim:ethiopian-derg"
+    ],
+    "source_ids": [
+      "source:ethiopia-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:sandinista-state",
+    "type": "CAUSED_OR_CONTRIBUTED_TO",
+    "from": "event:sandinista-revolution",
+    "to": "polity:nicaragua-sandinista-government",
+    "explanation": "The 1979 overthrow of the Somoza dictatorship established the revolutionary government led by the FSLN, which governed through a broader and changing political context.",
+    "claim_ids": [
+      "claim:sandinista"
+    ],
+    "source_ids": [
+      "source:sandinista-revolution"
+    ],
+    "status": "proposed",
+    "version": 1
+  },
+  {
+    "id": "edge:chile-comparative-path",
+    "type": "CONNECTED_BY",
+    "from": "process:chilean-road-to-socialism",
+    "to": "concept:marxism-leninism",
+    "explanation": "Chile's elected Marxist-led coalition provides a comparison with communist revolutionary state formations, but followed a constitutional electoral path rather than armed seizure of power.",
+    "claim_ids": [
+      "claim:chile-allende"
+    ],
+    "source_ids": [
+      "source:chile-allende"
+    ],
+    "status": "proposed",
+    "version": 1
+  }
+]
