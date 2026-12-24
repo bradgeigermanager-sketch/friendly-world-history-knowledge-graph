@@ -509,8 +509,8 @@
   {
     "id": "polity:socialist-federal-republic-yugoslavia",
     "type": "polity",
-    "label": "Socialist Federal Republic of Yugoslavia",
-    "summary": "A multinational federal socialist state formed after the Partisan victory and governed by the Communist Party under Josip Broz Tito.",
+    "label": "Federal People's Republic / Socialist Federal Republic of Yugoslavia",
+    "summary": "A multinational federal socialist state formed after the Partisan victory. Its official name changed from the Federal People's Republic of Yugoslavia to the Socialist Federal Republic of Yugoslavia in 1963; it was governed by the Communist Party under Josip Broz Tito.",
     "temporal": {
       "start": "1945",
       "end": "1992",
