@@ -96,3 +96,8 @@ Sources: [Cambridge University Press: The Civil War (1945–1949), Greece](https
 ## Status
 
 This is an initial comparative research cluster, not a complete inventory or final judgment. Further work should expand coverage in Africa and Latin America, and include movements that failed, split, became electoral parties, or came to power through routes other than insurrection.
+
+
+## Further comparative cases
+
+See [Further comparative cases: Africa and Latin America](COMMUNIST_REVOLUTIONS_AFRICA_LATIN_AMERICA.md) for source-backed extensions covering Mozambique, Angola, Ethiopia, Nicaragua, and Chile as a contrasting electoral path.
