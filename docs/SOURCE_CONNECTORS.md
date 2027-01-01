@@ -7,9 +7,9 @@ This catalogue describes **discovery providers**, not individual historical sour
 | Provider | Access | Strong use cases | Important limitation |
 |---|---|---|---|
 | Library of Congress | Public loc.gov JSON/YAML API; no key | Manuscripts, maps, photographs, newspapers, books, audiovisual and OCR | Not every loc.gov page is a historical collection item; respect API limits |
-| U.S. National Archives Catalog | Catalog API and metadata/media exports; verify endpoint requirements | Government records, archival hierarchy, digitized records, authority data | Preserve record group/series/file-unit context |
+| U.S. National Archives Catalog | API key required for Catalog API v2 | Government records, archival hierarchy, digitized records, authority data | Preserve record group/series/file-unit context; do not use search API for bulk harvesting |
 | Europeana | API key required | Aggregated European cultural heritage records and media | Follow through to the contributing institution; rights vary by item and media |
-| World Digital Library collection | LOC collection and LOC API | Internationally contributed manuscripts, maps, books and other cultural objects | It is now a LOC collection, not a separate active WDL API |
+| World Digital Library collection | LOC collection and LOC API | Internationally contributed manuscripts, maps, books and other cultural objects | It is now a LOC collection, not a separate active WDL API |\n| Smithsonian Open Access | API key required; weekly refreshed official data repository also available | Museum objects across art, history, culture, and science | Media rights and availability vary by object; not all collection records have downloadable media |
 
 Machine-readable provider definitions live in `data/source_providers.json` and are validated by `schemas/source_provider.schema.json`.
 
@@ -68,7 +68,7 @@ Do not let API availability dictate historical importance. Use coverage gaps to 
 
 - [Library of Congress APIs](https://www.loc.gov/apis/)
 - [Library of Congress JSON/YAML API](https://www.loc.gov/apis/json-and-yaml/)
-- [U.S. National Archives developer resources](https://www.archives.gov/developer)
+- [U.S. National Archives Catalog API](https://www.archives.gov/research/catalog/help/api)\n- [Smithsonian Open Access developer tools](https://www.si.edu/openaccess/devtools)
 - [Europeana APIs](https://www.europeana.eu/en/apis)
 - [World Digital Library collection at the Library of Congress](https://www.loc.gov/collections/world-digital-library/about-this-collection/)
 
