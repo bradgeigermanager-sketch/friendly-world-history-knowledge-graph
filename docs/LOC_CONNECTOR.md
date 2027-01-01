@@ -26,7 +26,7 @@ Search manuscripts:
 python scripts/connectors/loc_api.py "Mali manuscript" --format manuscripts --pages 2 --output artifacts/loc-manuscripts.json
 ```
 
-The output folder is intentionally not part of the accepted graph dataset. Review a candidate, verify the item page and context, then manually promote an appropriate `source` object into `data/sources.json` and connect it to specific claims. Do not infer claims from titles, snippets, OCR alone, or catalogue descriptions.
+Single-item retrieval is restricted to HTTPS LOC `/item/` and `/resource/` URLs. The output folder is intentionally not part of the accepted graph dataset. Review a candidate, verify the item page and context, then manually promote an appropriate `source` object into `data/sources.json` and connect it to specific claims. Do not infer claims from titles, snippets, OCR alone, or catalogue descriptions.
 
 ## Output structure
 
