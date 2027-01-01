@@ -80,7 +80,7 @@ def build_index(nodes, aliases):
                 "entity_period": (entity or {}).get("temporal", {}),
                 "region": alias.get("region") or (entity or {}).get("region"),
                 "entity_type": (entity or {}).get("type"),
-                "alias_status": alias.get("status)
+                "alias_status": alias.get("status")
             })
     return index
 
