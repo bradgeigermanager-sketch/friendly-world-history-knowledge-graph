@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical Entity Alias",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "entity_id",
+    "text",
+    "alias_type",
+    "status",
+    "source_ids",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^alias:[a-z0-9][a-z0-9._-]*$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "BCP 47 tag where known; null means unclassified."
+    },
+    "script": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 15924 script code where known."
+    },
+    "alias_type": {
+      "enum": [
+        "endonym",
+        "exonym",
+        "historical_name",
+        "former_official_name",
+        "transliteration",
+        "transcription",
+        "spelling_variant",
+        "abbreviation",
+        "title",
+        "epithet",
+        "alternate_name",
+        "uncertain_attribution"
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period_note": {
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate",
+            "century",
+            "range",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "region": {
+      "type": "string"
+    },
+    "transliteration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "from_script": {
+          "type": "string"
+        },
+        "to_script": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "standard",
+            "scholarly",
+            "historical",
+            "machine_generated",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unassessed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "reviewed",
+        "contested",
+        "deprecated"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
