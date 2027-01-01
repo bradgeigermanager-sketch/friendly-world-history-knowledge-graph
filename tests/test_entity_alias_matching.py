@@ -39,7 +39,7 @@ class AliasMatcherTests(unittest.TestCase):
         self.assertEqual(match("   ", self.index)["status"], "no_candidate")
 
     def test_no_fuzzy_or_transliteration_guess(self):
-        self.assertEqual(match("Changan", self.index)["status"], "no_candidate")
+        self.assertEqual(match("Chángān", self.index)["status"], "no_candidate")
 
 
 if __name__ == "__main__":
