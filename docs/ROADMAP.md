@@ -6,6 +6,7 @@
 - [x] Add source and relationship integrity checks plus automated tests.
 - [x] Define typed historical continuity and transformation relationships with provenance validation.
 - [x] Add a structured historical transformation case-study register and reference validation.
+- [x] Add dimension-specific continuity assessments with independent provenance and review gates.
 - [ ] Expand the reviewed, source-backed starter collection.
 - [ ] Add contribution templates and issue labels.
 
