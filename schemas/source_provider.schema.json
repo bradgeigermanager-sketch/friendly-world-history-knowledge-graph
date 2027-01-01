@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical Information Provider",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "provider_type",
+    "homepage",
+    "discovery_url",
+    "access_mode",
+    "coverage",
+    "retrieval_methods",
+    "review_notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^provider:[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_type": {
+      "enum": [
+        "national_library",
+        "national_archive",
+        "aggregator",
+        "international_collection",
+        "museum_network",
+        "research_infrastructure",
+        "other"
+      ]
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "discovery_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "api_documentation_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_mode": {
+      "enum": [
+        "public_api_no_key",
+        "api_key_required",
+        "web_search_and_manual_review",
+        "bulk_download",
+        "mixed"
+      ]
+    },
+    "authentication_notes": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "periods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieval_methods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "identifier_policy": {
+      "type": "string"
+    },
+    "rights_review_required": {
+      "type": "boolean"
+    },
+    "review_notes": {
+      "type": "string"
+    },
+    "last_checked": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
