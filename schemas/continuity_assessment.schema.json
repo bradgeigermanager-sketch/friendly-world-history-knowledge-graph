@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/friendly-world-history-knowledge-graph/schemas/continuity_assessment.schema.json",
+  "title": "Historical continuity dimension assessment",
+  "description": "A sourced, bounded assessment of one continuity dimension for one transformation edge. It is not a global identity verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "edge_id",
+    "dimension",
+    "assessment",
+    "claim_ids",
+    "source_ids",
+    "explanation",
+    "status",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^continuity:[a-z0-9][a-z0-9._:-]*$"
+    },
+    "edge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "enum": [
+        "legal",
+        "constitutional",
+        "administrative",
+        "institutional",
+        "organizational",
+        "territorial",
+        "dynastic",
+        "population",
+        "cultural",
+        "ideological",
+        "economic",
+        "international_recognition",
+        "other"
+      ]
+    },
+    "assessment": {
+      "enum": [
+        "asserted",
+        "partial",
+        "not_asserted",
+        "disputed",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "temporal_scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable bounded period or effective date; do not imply precision unsupported by sources."
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counterevidence_note": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "researching",
+        "reviewed",
+        "contested",
+        "deferred"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "reviewed",
+              "contested"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "claim_ids": {
+            "minItems": 1
+          },
+          "source_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

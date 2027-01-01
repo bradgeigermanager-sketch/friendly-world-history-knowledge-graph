@@ -85,22 +85,50 @@ def transformation_case_reference_errors(cases, node_ids, edge_ids, claim_ids, s
                     errors.append(f"{identifier}: {case.get('status')} case requires at least one {field}")
     return errors
 
+def continuity_assessment_reference_errors(assessments, edge_ids, claim_ids, source_ids):
+    """Validate dimension-level assessments and enforce evidence gates for reviewed records."""
+    errors = []
+    seen = set()
+    for assessment in assessments:
+        identifier = assessment.get("id", "<missing id>")
+        edge_id = assessment.get("edge_id")
+        if edge_id not in edge_ids:
+            errors.append(f"{identifier}: unresolved edge {edge_id}")
+        key = (edge_id, assessment.get("dimension"), assessment.get("temporal_scope", ""))
+        if key in seen:
+            errors.append(f"{identifier}: duplicate edge/dimension/temporal_scope assessment {key}")
+        seen.add(key)
+        for claim_id in assessment.get("claim_ids", []):
+            if claim_id not in claim_ids:
+                errors.append(f"{identifier}: unresolved claim {claim_id}")
+        for source_id in assessment.get("source_ids", []):
+            if source_id not in source_ids:
+                errors.append(f"{identifier}: unresolved source {source_id}")
+        if assessment.get("status") in {"reviewed", "contested"}:
+            if not assessment.get("claim_ids"):
+                errors.append(f"{identifier}: {assessment.get('status')} assessment requires at least one claim")
+            if not assessment.get("source_ids"):
+                errors.append(f"{identifier}: {assessment.get('status')} assessment requires at least one source")
+    return errors
+
 def main():
     data = {name: load(DATA / f"{name}.json") for name in ("nodes", "edges", "claims", "sources")}
     evidence, aliases = load(DATA / "claim_evidence.json"), load(DATA / "entity_aliases.json")
     transformation_cases = load(DATA / "transformation_cases.json")
+    continuity_assessments = load(DATA / "continuity_assessments.json")
     node_ids = unique_ids(data["nodes"], "node")
     unique_ids(data["edges"], "edge")
     claim_ids, source_ids = unique_ids(data["claims"], "claim"), unique_ids(data["sources"], "source")
     unique_ids(evidence, "claim-source evidence")
     unique_ids(aliases, "entity alias")
     unique_ids(transformation_cases, "transformation case")
+    unique_ids(continuity_assessments, "continuity assessment")
     gaps, providers = load(DATA / "research_gaps.json"), load(DATA / "source_providers.json")
     unique_ids(gaps, "research gap")
     provider_ids = unique_ids(providers, "source provider")
-    schemas = (("nodes","node.schema.json"),("edges","edge.schema.json"),("claims","claim.schema.json"),("sources","source.schema.json"),("research gaps","research_gap.schema.json"),("source providers","source_provider.schema.json"),("claim-source evidence","claim_evidence.schema.json"),("entity aliases","entity_alias.schema.json"),("transformation cases","transformation_case.schema.json"))
+    schemas = (("nodes","node.schema.json"),("edges","edge.schema.json"),("claims","claim.schema.json"),("sources","source.schema.json"),("research gaps","research_gap.schema.json"),("source providers","source_provider.schema.json"),("claim-source evidence","claim_evidence.schema.json"),("entity aliases","entity_alias.schema.json"),("transformation cases","transformation_case.schema.json"),("continuity assessments","continuity_assessment.schema.json"))
     for label, schema in schemas:
-        records = gaps if label == "research gaps" else providers if label == "source providers" else evidence if label == "claim-source evidence" else aliases if label == "entity aliases" else transformation_cases if label == "transformation cases" else data[label]
+        records = gaps if label == "research gaps" else providers if label == "source providers" else evidence if label == "claim-source evidence" else aliases if label == "entity aliases" else transformation_cases if label == "transformation cases" else continuity_assessments if label == "continuity assessments" else data[label]
         validate_schema(records, schema, label)
     ERRORS.extend(alias_reference_errors(aliases, node_ids, source_ids))
     for edge in data["edges"]:
@@ -110,6 +138,7 @@ def main():
     ERRORS.extend(transformation_edge_errors(data["edges"], source_ids))
     edge_ids = {edge.get("id") for edge in data["edges"]}
     ERRORS.extend(transformation_case_reference_errors(transformation_cases, node_ids, edge_ids, claim_ids, source_ids))
+    ERRORS.extend(continuity_assessment_reference_errors(continuity_assessments, edge_ids, claim_ids, source_ids))
     for kind in ("nodes", "edges", "claims"):
         for record in data[kind]:
             for identifier in record.get("claim_ids", []):
@@ -146,6 +175,7 @@ def main():
     print(f"{len(evidence)} claim-source evidence relationships")
     print(f"{len(aliases)} entity aliases")
     print(f"{len(transformation_cases)} historical transformation case studies")
+    print(f"{len(continuity_assessments)} dimension-specific continuity assessments")
     print(f"{sum(1 for edge in data['edges'] if edge.get('type') in TRANSFORMATION_TYPES)} historical transformation relationships")
     return 0
 
