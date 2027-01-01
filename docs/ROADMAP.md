@@ -5,6 +5,7 @@
 - [x] Define JSON Schemas and validation tooling for nodes, edges, claims, and sources.
 - [x] Add source and relationship integrity checks plus automated tests.
 - [x] Define typed historical continuity and transformation relationships with provenance validation.
+- [x] Add a structured historical transformation case-study register and reference validation.
 - [ ] Expand the reviewed, source-backed starter collection.
 - [ ] Add contribution templates and issue labels.
 
