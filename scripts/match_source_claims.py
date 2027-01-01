@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 STOPWORDS = {
     "about", "after", "against", "among", "also", "and", "are", "around",
     "been", "between", "during", "from", "into", "its", "many", "more",
