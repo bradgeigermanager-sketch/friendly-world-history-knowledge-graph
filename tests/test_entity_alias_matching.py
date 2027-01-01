@@ -1,14 +1,23 @@
 import unittest
 
-from scripts.match_entity_aliases import build_index, match, normalize
+from scripts.match_entity_aliases import (
+    build_index, interval_assessment, match, normalize, year_value,
+)
 
 
 class AliasMatcherTests(unittest.TestCase):
     def setUp(self):
         self.nodes = [
-            {"id": "place:xi-an", "type": "place", "label": "Xi’an", "region": "East Asia"},
-            {"id": "person:alexander", "type": "person", "label": "Alexander"},
-            {"id": "person:alexander-other", "type": "person", "label": "Alexander"},
+            {"id": "place:xi-an", "type": "place", "label": "Xi’an",
+             "region": "East Asia", "temporal": {"start": "-0200", "end": "0900"}},
+            {"id": "person:alexander", "type": "person", "label": "Alexander",
+             "temporal": {"start": "-0356", "end": "-0323"}},
+            {"id": "person:alexander-other", "type": "person", "label": "Alexander",
+             "temporal": {"start": "1800", "end": "1870"}},
+            {"id": "place:springfield-east", "type": "place", "label": "Springfield",
+             "region": "East Asia", "temporal": {"precision": "unknown"}},
+            {"id": "place:springfield-west", "type": "place", "label": "Springfield",
+             "region": "North America", "temporal": {"precision": "unknown"}},
         ]
         self.aliases = [{
             "id": "alias:chang-an", "entity_id": "place:xi-an",
@@ -31,6 +40,38 @@ class AliasMatcherTests(unittest.TestCase):
         result = match("Alexander", self.index)
         self.assertEqual(result["status"], "collision")
         self.assertEqual(len(result["candidates"]), 2)
+
+    def test_temporal_context_distinguishes_candidates_without_selecting(self):
+        result = match("Alexander", self.index, year=-330)
+        assessments = {c["entity_id"]: c["context_assessment"]["entity_period"]
+                       for c in result["candidates"]}
+        self.assertEqual(assessments["person:alexander"], "outside_interval")
+        self.assertEqual(assessments["person:alexander-other"], "outside_interval")
+        result = match("Alexander", self.index, year=-340)
+        self.assertEqual(result["status"], "collision")
+        self.assertTrue(all(c["review_status"] == "review_required" for c in result["candidates"]))
+
+    def test_geographic_context_flags_reused_place_name(self):
+        result = match("Springfield", self.index, region="North America")
+        assessments = {c["entity_id"]: c["context_assessment"]["region"]
+                       for c in result["candidates"]}
+        self.assertEqual(assessments["place:springfield-west"], "match")
+        self.assertEqual(assessments["place:springfield-east"], "different_label")
+        self.assertEqual(result["status"], "collision")
+
+    def test_type_mismatch_is_visible_not_a_filter(self):
+        result = match("Alexander", self.index, entity_type="place")
+        self.assertEqual(len(result["candidates"]), 2)
+        self.assertTrue(all(c["context_assessment"]["entity_type"] == "mismatch"
+                            for c in result["candidates"]))
+
+    def test_unknown_temporal_bounds_stay_unknown(self):
+        self.assertEqual(interval_assessment({"precision": "unknown"}, 1200), "unknown")
+
+    def test_bce_year_formats(self):
+        self.assertEqual(year_value("-0323"), -323)
+        self.assertEqual(year_value("1200"), 1200)
+        self.assertIsNone(year_value("c. 1200"))
 
     def test_unknown_name_has_no_candidate(self):
         self.assertEqual(match("Atlantis", self.index)["status"], "no_candidate")
