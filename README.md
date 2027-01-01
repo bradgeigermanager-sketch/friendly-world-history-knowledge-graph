@@ -19,6 +19,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Historical information providers and source connectors](docs/SOURCE_CONNECTORS.md)
 - [Library of Congress read-only connector](docs/LOC_CONNECTOR.md)
+- [National Archives read-only connector](docs/NARA_CONNECTOR.md)
 - [Claim–source evidence relationships](docs/CLAIM_EVIDENCE.md)
 - [Source-to-claim matching](docs/SOURCE_CLAIM_MATCHING.md)
 - [Roadmap](docs/ROADMAP.md)
