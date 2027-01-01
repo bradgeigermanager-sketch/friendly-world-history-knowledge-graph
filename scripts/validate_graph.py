@@ -112,8 +112,7 @@ def main():
         if provider_id and provider_id not in provider_ids:
             ERRORS.append(f"{source.get('id')}: unresolved provider {provider_id}")
     if ERRORS:
-        print("
-".join(f"ERROR: {message}" for message in ERRORS))
+        print("\n".join(f"ERROR: {message}" for message in ERRORS))
         return 1
     print("OK: schema and reference validation passed")
     print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
