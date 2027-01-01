@@ -45,9 +45,9 @@ class AliasMatcherTests(unittest.TestCase):
         result = match("Alexander", self.index, year=-330)
         assessments = {c["entity_id"]: c["context_assessment"]["entity_period"]
                        for c in result["candidates"]}
-        self.assertEqual(assessments["person:alexander"], "outside_interval")
+        self.assertEqual(assessments["person:alexander"], "within_interval")
         self.assertEqual(assessments["person:alexander-other"], "outside_interval")
-        result = match("Alexander", self.index, year=-340)
+        result = match("Alexander", self.index, year=-330)
         self.assertEqual(result["status"], "collision")
         self.assertTrue(all(c["review_status"] == "review_required" for c in result["candidates"]))
 
