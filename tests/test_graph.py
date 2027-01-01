@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_graph import transformation_edge_errors
 
 class GraphValidationTests(unittest.TestCase):
     def test_data_files_parse_as_lists(self):
@@ -22,16 +24,12 @@ class GraphValidationTests(unittest.TestCase):
             self.assertIn(edge["to"], identifiers)
 
     def test_claim_and_source_references_exist(self):
-        data = {name: json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8"))
-                for name in ("nodes", "edges", "claims", "sources")}
-        claim_ids = {item["id"] for item in data["claims"]}
-        source_ids = {item["id"] for item in data["sources"]}
+        data = {name: json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8")) for name in ("nodes", "edges", "claims", "sources")}
+        claim_ids, source_ids = {item["id"] for item in data["claims"]}, {item["id"] for item in data["sources"]}
         for kind in ("nodes", "edges", "claims"):
             for record in data[kind]:
-                for identifier in record.get("claim_ids", []):
-                    self.assertIn(identifier, claim_ids)
-                for identifier in record.get("source_ids", []):
-                    self.assertIn(identifier, source_ids)
+                for identifier in record.get("claim_ids", []): self.assertIn(identifier, claim_ids)
+                for identifier in record.get("source_ids", []): self.assertIn(identifier, source_ids)
 
     def test_research_gap_register_is_structured(self):
         gaps = json.loads((ROOT / "data/research_gaps.json").read_text(encoding="utf-8"))
@@ -44,14 +42,9 @@ class GraphValidationTests(unittest.TestCase):
             self.assertTrue(item["scope"])
 
     def test_initial_case_studies_are_proposed_and_sourced(self):
-        data = {name: json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8"))
-                for name in ("nodes", "edges", "claims", "sources")}
+        data = {name: json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8")) for name in ("nodes", "edges", "claims", "sources")}
         source_ids = {item["id"] for item in data["sources"]}
-        case_ids = {
-            "place:kilwa-kisiwani", "group:swahili-coastal-communities",
-            "place:timbuktu", "place:san-bartolo",
-            "event:san-bartolo-7-deer-inscription",
-        }
+        case_ids = {"place:kilwa-kisiwani","group:swahili-coastal-communities","place:timbuktu","place:san-bartolo","event:san-bartolo-7-deer-inscription"}
         nodes = {item["id"]: item for item in data["nodes"]}
         for identifier in case_ids:
             self.assertIn(identifier, nodes)
@@ -59,14 +52,29 @@ class GraphValidationTests(unittest.TestCase):
             self.assertTrue(nodes[identifier].get("source_ids"))
             self.assertTrue(set(nodes[identifier]["source_ids"]).issubset(source_ids))
         for claim in data["claims"]:
-            if claim["id"].startswith(("claim:kilwa-", "claim:swahili-", "claim:timbuktu-", "claim:maya-")):
+            if claim["id"].startswith(("claim:kilwa-","claim:swahili-","claim:timbuktu-","claim:maya-")):
                 self.assertEqual(claim["status"], "proposed")
                 self.assertTrue(claim["source_ids"])
                 self.assertTrue(set(claim["source_ids"]).issubset(source_ids))
 
+    def test_transformation_requires_sources_and_explicit_continuity(self):
+        edge = {"id":"edge:test","type":"SUCCEEDED_BY","source_ids":["source:test"],"continuity":{"assessment":"not_asserted","dimensions":[],"note":"Sequence only; no continuity asserted."}}
+        self.assertEqual(transformation_edge_errors([edge], {"source:test"}), [])
+        self.assertTrue(transformation_edge_errors([edge], set()))
+        self.assertTrue(transformation_edge_errors([{"id":"edge:missing","type":"SPLIT_INTO"}], set()))
+
+    def test_renaming_cannot_claim_no_continuity(self):
+        edge = {"id":"edge:rename","type":"RENAMED_TO","source_ids":["source:test"],"continuity":{"assessment":"not_asserted","dimensions":[],"note":"No continuity."}}
+        errors = transformation_edge_errors([edge], {"source:test"})
+        self.assertTrue(any("requires asserted, partial, or disputed continuity" in error for error in errors))
+
+    def test_transformation_unknown_sources_are_flagged(self):
+        edge = {"id":"edge:bad-source","type":"CONTINUED_AS","source_ids":["source:missing"],"continuity":{"assessment":"asserted","dimensions":["institutional"],"note":"Claimed continuation."}}
+        errors = transformation_edge_errors([edge], set())
+        self.assertTrue(any("unresolved source" in error for error in errors))
+
     def test_full_validator_passes(self):
-        result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT,
-                                 text=True, capture_output=True)
+        result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 if __name__ == "__main__":

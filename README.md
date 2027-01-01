@@ -15,6 +15,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 ## Project documents
 - [Vision](docs/PROJECT_VISION.md)
 - [Knowledge model](docs/KNOWLEDGE_MODEL.md)
+- [Historical continuity and transformation relationships](docs/KNOWLEDGE_MODEL.md#historical-continuity-and-transformation)
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Historical information providers and source connectors](docs/SOURCE_CONNECTORS.md)
@@ -31,7 +32,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Starter data](data/README.md)
 
 ## Web preview
-The interactive explorer in `site/` includes a relationship graph, timeline, schematic place plot, and research coverage dashboard. The GitHub Pages workflow publishes it only from the default branch or manual deployment.
+The interactive explorer in site/ includes a relationship graph, timeline, schematic place plot, and research coverage dashboard. The GitHub Pages workflow publishes it only from the default branch or manual deployment.
 
 ## Status
 Early foundation. This is not a comprehensive history database. Dataset expansion will be source-led and reviewed incrementally.

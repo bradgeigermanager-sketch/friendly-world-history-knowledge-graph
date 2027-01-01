@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 DATA, SCHEMAS = ROOT / "data", ROOT / "schemas"
 ERRORS = []
+TRANSFORMATION_TYPES = {"RENAMED_TO", "SUCCEEDED_BY", "SPLIT_INTO", "MERGED_INTO", "INCORPORATED_INTO", "REORGANIZED_AS", "CONTINUED_AS", "REPLACED_BY", "JURISDICTION_TRANSFERRED_TO", "RELOCATED_TO"}
 
 def load(path):
     try:
@@ -37,11 +38,9 @@ def validate_schema(records, schema_name, label):
             ERRORS.append(f"{label}[{index}]{suffix}: {error.message}")
 
 def alias_reference_errors(aliases, node_ids, source_ids):
-    """Return alias provenance/reference errors without mutating graph data."""
     errors = []
     for alias in aliases:
-        identifier = alias.get("id")
-        entity_id = alias.get("entity_id")
+        identifier, entity_id = alias.get("id"), alias.get("entity_id")
         if entity_id not in node_ids:
             errors.append(f"{identifier}: unresolved entity {entity_id}")
         for source_id in alias.get("source_ids", []):
@@ -49,36 +48,48 @@ def alias_reference_errors(aliases, node_ids, source_ids):
                 errors.append(f"{identifier}: unresolved source {source_id}")
     return errors
 
+def transformation_edge_errors(edges, source_ids):
+    """Require source provenance and explicit continuity semantics for transformation edges."""
+    errors = []
+    for edge in edges:
+        if edge.get("type") not in TRANSFORMATION_TYPES:
+            continue
+        identifier = edge.get("id", "<missing id>")
+        if not edge.get("source_ids"):
+            errors.append(f"{identifier}: transformation edge requires at least one source")
+        continuity = edge.get("continuity")
+        if not isinstance(continuity, dict):
+            errors.append(f"{identifier}: transformation edge requires a continuity assessment")
+            continue
+        assessment = continuity.get("assessment")
+        if edge.get("type") in {"RENAMED_TO", "CONTINUED_AS"} and assessment not in {"asserted", "partial", "disputed"}:
+            errors.append(f"{identifier}: {edge.get('type')} requires asserted, partial, or disputed continuity")
+        for source_id in edge.get("source_ids", []):
+            if source_id not in source_ids:
+                errors.append(f"{identifier}: unresolved source {source_id}")
+    return errors
 
 def main():
     data = {name: load(DATA / f"{name}.json") for name in ("nodes", "edges", "claims", "sources")}
-    evidence = load(DATA / "claim_evidence.json")
-    aliases = load(DATA / "entity_aliases.json")
+    evidence, aliases = load(DATA / "claim_evidence.json"), load(DATA / "entity_aliases.json")
     node_ids = unique_ids(data["nodes"], "node")
     unique_ids(data["edges"], "edge")
-    claim_ids = unique_ids(data["claims"], "claim")
-    source_ids = unique_ids(data["sources"], "source")
+    claim_ids, source_ids = unique_ids(data["claims"], "claim"), unique_ids(data["sources"], "source")
     unique_ids(evidence, "claim-source evidence")
     unique_ids(aliases, "entity alias")
-    gaps = load(DATA / "research_gaps.json")
-    providers = load(DATA / "source_providers.json")
+    gaps, providers = load(DATA / "research_gaps.json"), load(DATA / "source_providers.json")
     unique_ids(gaps, "research gap")
     provider_ids = unique_ids(providers, "source provider")
-    schemas = (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
-               ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
-               ("research gaps", "research_gap.schema.json"),
-               ("source providers", "source_provider.schema.json"),
-               ("claim-source evidence", "claim_evidence.schema.json"),
-               ("entity aliases", "entity_alias.schema.json"))
+    schemas = (("nodes","node.schema.json"),("edges","edge.schema.json"),("claims","claim.schema.json"),("sources","source.schema.json"),("research gaps","research_gap.schema.json"),("source providers","source_provider.schema.json"),("claim-source evidence","claim_evidence.schema.json"),("entity aliases","entity_alias.schema.json"))
     for label, schema in schemas:
-        records = (gaps if label == "research gaps" else providers if label == "source providers"
-                   else evidence if label == "claim-source evidence" else aliases if label == "entity aliases" else data[label])
+        records = gaps if label == "research gaps" else providers if label == "source providers" else evidence if label == "claim-source evidence" else aliases if label == "entity aliases" else data[label]
         validate_schema(records, schema, label)
     ERRORS.extend(alias_reference_errors(aliases, node_ids, source_ids))
     for edge in data["edges"]:
         for endpoint in ("from", "to"):
             if edge.get(endpoint) not in node_ids:
                 ERRORS.append(f"{edge.get('id')}: unresolved {endpoint} node {edge.get(endpoint)}")
+    ERRORS.extend(transformation_edge_errors(data["edges"], source_ids))
     for kind in ("nodes", "edges", "claims"):
         for record in data[kind]:
             for identifier in record.get("claim_ids", []):
@@ -90,27 +101,21 @@ def main():
     for claim in data["claims"]:
         if claim.get("status") in ("reviewed", "published") and not claim.get("source_ids"):
             ERRORS.append(f"{claim.get('id')}: reviewed/published claim has no source")
-    evidence_pairs = set()
-    claims_by_id = {claim.get("id"): claim for claim in data["claims"]}
+    evidence_pairs, claims_by_id = set(), {claim.get("id"): claim for claim in data["claims"]}
     for link in evidence:
         claim_id, source_id = link.get("claim_id"), link.get("source_id")
-        if claim_id not in claim_ids:
-            ERRORS.append(f"{link.get('id')}: unresolved claim {claim_id}")
-        if source_id not in source_ids:
-            ERRORS.append(f"{link.get('id')}: unresolved source {source_id}")
+        if claim_id not in claim_ids: ERRORS.append(f"{link.get('id')}: unresolved claim {claim_id}")
+        if source_id not in source_ids: ERRORS.append(f"{link.get('id')}: unresolved source {source_id}")
         pair = (claim_id, source_id)
-        if pair in evidence_pairs:
-            ERRORS.append(f"{link.get('id')}: duplicate claim-source evidence pair {pair}")
+        if pair in evidence_pairs: ERRORS.append(f"{link.get('id')}: duplicate claim-source evidence pair {pair}")
         evidence_pairs.add(pair)
         claim = claims_by_id.get(claim_id)
         if claim and source_id not in claim.get("source_ids", []):
             ERRORS.append(f"{link.get('id')}: source {source_id} is not listed on claim {claim_id}")
     for source in data["sources"]:
-        if not source.get("url", "").startswith("https://"):
-            ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
+        if not source.get("url", "").startswith("https://"): ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
         provider_id = source.get("provider_id")
-        if provider_id and provider_id not in provider_ids:
-            ERRORS.append(f"{source.get('id')}: unresolved provider {provider_id}")
+        if provider_id and provider_id not in provider_ids: ERRORS.append(f"{source.get('id')}: unresolved provider {provider_id}")
     if ERRORS:
         print("\n".join(f"ERROR: {message}" for message in ERRORS))
         return 1
@@ -120,6 +125,7 @@ def main():
     print(f"{len(providers)} source providers")
     print(f"{len(evidence)} claim-source evidence relationships")
     print(f"{len(aliases)} entity aliases")
+    print(f"{sum(1 for edge in data['edges'] if edge.get('type') in TRANSFORMATION_TYPES)} historical transformation relationships")
     return 0
 
 if __name__ == "__main__":
