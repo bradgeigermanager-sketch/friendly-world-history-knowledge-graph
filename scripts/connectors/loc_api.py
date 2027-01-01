@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 BASE_URL = "https://www.loc.gov"
@@ -147,12 +147,48 @@ def fetch_json(url: str, *, timeout: int = 30, retries: int = 3) -> dict[str, An
                 time.sleep(min(2 ** attempt * 3, 30))
                 continue
             raise LocApiError(f"LOC API returned HTTP {exc.code}") from exc
-        except URLError as exc:
+        except (URLError, TimeoutError) as exc:
             if attempt < retries:
                 time.sleep(min(2 ** attempt * 3, 30))
                 continue
-            raise LocApiError(f"LOC API request failed: {exc.reason}") from exc
+            reason = getattr(exc, "reason", str(exc))
+            raise LocApiError(f"LOC API request failed: {reason}") from exc
     raise LocApiError("LOC API request failed after retries")
+
+
+def fetch_item(item_url: str, *, fetcher=fetch_json) -> dict[str, Any]:
+    """Fetch one LOC item/resource record without downloading its media."""
+    parsed = urlsplit(item_url)
+    if parsed.scheme != "https" or parsed.netloc.lower() not in ("www.loc.gov", "loc.gov"):
+        raise ValueError("item URL must be an HTTPS Library of Congress URL")
+    if not (parsed.path.startswith("/item/") or parsed.path.startswith("/resource/")):
+        raise ValueError("item URL path must begin with /item/ or /resource/")
+    request_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "fo=json", ""))
+    payload = fetcher(request_url)
+    item = payload.get("item")
+    if not isinstance(item, dict):
+        item = payload
+    item = dict(item)
+    item.setdefault("id", urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", "")))
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    candidate = normalize_record(item, accessed=retrieved_at[:10])
+    return {
+        "provider_id": PROVIDER_ID,
+        "connector": "loc_api",
+        "connector_version": "0.1.0",
+        "retrieval_type": "single_item",
+        "request_url": request_url,
+        "retrieved_at": retrieved_at,
+        "request_policy": {
+            "read_only": True,
+            "human_review_required": True,
+            "automatic_graph_import": False,
+            "media_downloaded": False,
+        },
+        "candidate_count": 1 if candidate else 0,
+        "candidates": [candidate] if candidate else [],
+        "raw_response": payload,
+    }
 
 
 def search(query: str, *, item_format: str = "all",
@@ -222,7 +258,8 @@ def search(query: str, *, item_format: str = "all",
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", help="historical topic or keyword query")
+    parser.add_argument("query", nargs="?", help="historical topic or keyword query")
+    parser.add_argument("--item-url", help="retrieve one LOC /item/ or /resource/ JSON record")
     parser.add_argument("--format", dest="item_format", choices=FORMATS, default="all")
     parser.add_argument("--facet", action="append", default=[], help="LOC facet in field:value form; repeatable")
     parser.add_argument("--pages", type=int, default=1, help="number of pages (1-10)")
@@ -230,10 +267,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=3.1, help="seconds between requests (minimum 3)")
     parser.add_argument("--output", type=Path, required=True, help="write candidate envelope to this JSON file")
     args = parser.parse_args(argv)
+    if bool(args.query) == bool(args.item_url):
+        parser.error("provide exactly one positional query or --item-url")
     try:
-        envelope = search(args.query, item_format=args.item_format,
-                          facets=args.facet, pages=args.pages,
-                          page_size=args.page_size, delay=args.delay)
+        if args.item_url:
+            envelope = fetch_item(args.item_url)
+        else:
+            envelope = search(args.query, item_format=args.item_format,
+                              facets=args.facet, pages=args.pages,
+                              page_size=args.page_size, delay=args.delay)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(envelope, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8")
