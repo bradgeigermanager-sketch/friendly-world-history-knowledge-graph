@@ -155,5 +155,40 @@
     "rights_review_required": true,
     "review_notes": "The original World Digital Library project concluded its charter in 2020 and its collection was transitioned to the Library of Congress in 2021. Treat WDL as a collection/source pathway within LOC, not as an independent live service.",
     "last_checked": "2027-01-01"
+  },
+  {
+    "id": "provider:smithsonian-open-access",
+    "name": "Smithsonian Institution Open Access",
+    "provider_type": "museum_network",
+    "homepage": "https://www.si.edu/openaccess",
+    "discovery_url": "https://www.si.edu/openaccess/devtools",
+    "api_documentation_url": "https://www.si.edu/openaccess/devtools",
+    "access_mode": "api_key_required",
+    "authentication_notes": "Register for an API key through api.data.gov and supply it at runtime only. Do not commit keys. Smithsonian collection data is also available through its Open Access GitHub repository, refreshed weekly; review the current data terms and item-level rights.",
+    "coverage": [
+      "Museum collection object records",
+      "Art and design",
+      "History and culture",
+      "Science and technology",
+      "Public-domain collection images and metadata"
+    ],
+    "regions": [
+      "Global; Smithsonian collection-dependent"
+    ],
+    "periods": [
+      "Collection-dependent"
+    ],
+    "languages": [
+      "Metadata language and object language vary by record"
+    ],
+    "retrieval_methods": [
+      "Smithsonian Open Access API",
+      "Official weekly refreshed GitHub data repository",
+      "Manual collection research"
+    ],
+    "identifier_policy": "Preserve Smithsonian object identifier, unit/department, canonical object URL, original descriptive metadata, and media-specific rights statement.",
+    "rights_review_required": true,
+    "review_notes": "Open Access media is not available for every object. Some restricted objects may expose limited CC0 metadata without a media file. Treat item-level rights and underlying work status separately from API access.",
+    "last_checked": "2027-01-01"
   }
 ]
