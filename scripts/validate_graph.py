@@ -72,11 +72,21 @@ def main():
     for claim in data["claims"]:
         if claim.get("status") in ("reviewed", "published") and not claim.get("source_ids"):
             ERRORS.append(f"{claim.get('id')}: reviewed/published claim has no source")
+    evidence_pairs = set()
+    claims_by_id = {claim.get("id"): claim for claim in data["claims"]}
     for link in evidence:
-        if link.get("claim_id") not in claim_ids:
-            ERRORS.append(f"{link.get('id')}: unresolved claim {link.get('claim_id')}")
-        if link.get("source_id") not in source_ids:
-            ERRORS.append(f"{link.get('id')}: unresolved source {link.get('source_id')}")
+        claim_id, source_id = link.get("claim_id"), link.get("source_id")
+        if claim_id not in claim_ids:
+            ERRORS.append(f"{link.get('id')}: unresolved claim {claim_id}")
+        if source_id not in source_ids:
+            ERRORS.append(f"{link.get('id')}: unresolved source {source_id}")
+        pair = (claim_id, source_id)
+        if pair in evidence_pairs:
+            ERRORS.append(f"{link.get('id')}: duplicate claim-source evidence pair {pair}")
+        evidence_pairs.add(pair)
+        claim = claims_by_id.get(claim_id)
+        if claim and source_id not in claim.get("source_ids", []):
+            ERRORS.append(f"{link.get('id')}: source {source_id} is not listed on claim {claim_id}")
     for source in data["sources"]:
         if not source.get("url", "").startswith("https://"):
             ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
