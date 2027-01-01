@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.connectors.loc_api import (
-    LocApiError, build_search_url, normalize_record, search,
+    LocApiError, build_search_url, fetch_item, normalize_record, search,
 )
 
 
@@ -41,6 +41,27 @@ class LocApiTests(unittest.TestCase):
         self.assertEqual(result["metadata"]["date"], "1901")
         self.assertEqual(result["raw_record"], raw)
         self.assertTrue(result["source"]["id"].startswith("source:loc-"))
+
+    def test_fetches_single_item_metadata_without_media_download(self):
+        requested = []
+        def fake_fetch(url):
+            requested.append(url)
+            return {"item": {
+                "title": "Historical document",
+                "date": "1910",
+                "contributor": ["Creator"],
+            }}
+        result = fetch_item("https://www.loc.gov/item/12345/", fetcher=fake_fetch)
+        self.assertEqual(requested, ["https://www.loc.gov/item/12345/?fo=json"])
+        self.assertEqual(result["candidate_count"], 1)
+        self.assertFalse(result["request_policy"]["media_downloaded"])
+        self.assertEqual(result["candidates"][0]["source"]["title"], "Historical document")
+
+    def test_rejects_non_loc_item_urls(self):
+        with self.assertRaises(ValueError):
+            fetch_item("https://example.com/item/123/")
+        with self.assertRaises(ValueError):
+            fetch_item("https://www.loc.gov/search/?q=history")
 
     def test_skips_records_without_canonical_url(self):
         self.assertIsNone(normalize_record({"title": "No stable URL"}, accessed="2027-01-01"))
