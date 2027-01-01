@@ -71,6 +71,9 @@ def main():
     for source in data["sources"]:
         if not source.get("url", "").startswith("https://"):
             ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
+        provider_id = source.get("provider_id")
+        if provider_id and provider_id not in provider_ids:
+            ERRORS.append(f"{source.get('id')}: unresolved provider {provider_id}")
     if ERRORS:
         print("\n".join(f"ERROR: {message}" for message in ERRORS))
         return 1
