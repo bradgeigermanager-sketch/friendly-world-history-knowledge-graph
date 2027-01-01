@@ -16,6 +16,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Vision](docs/PROJECT_VISION.md)
 - [Knowledge model](docs/KNOWLEDGE_MODEL.md)
 - [Historical continuity and transformation relationships](docs/KNOWLEDGE_MODEL.md#historical-continuity-and-transformation)
+- [Historical transformation case-study framework](docs/TRANSFORMATION_CASE_STUDIES.md)
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Historical information providers and source connectors](docs/SOURCE_CONNECTORS.md)

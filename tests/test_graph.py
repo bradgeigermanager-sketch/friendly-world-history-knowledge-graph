@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_graph import transformation_edge_errors
+from validate_graph import transformation_edge_errors, transformation_case_reference_errors
 
 class GraphValidationTests(unittest.TestCase):
     def test_data_files_parse_as_lists(self):
@@ -72,6 +72,28 @@ class GraphValidationTests(unittest.TestCase):
         edge = {"id":"edge:bad-source","type":"CONTINUED_AS","source_ids":["source:missing"],"continuity":{"assessment":"asserted","dimensions":["institutional"],"note":"Claimed continuation."}}
         errors = transformation_edge_errors([edge], set())
         self.assertTrue(any("unresolved source" in error for error in errors))
+
+    def test_transformation_case_registry_is_empty_until_researched(self):
+        cases = json.loads((ROOT / "data/transformation_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(cases, [])
+
+    def test_transformation_case_references_and_review_gate(self):
+        valid = {
+            "id": "case:transformation:example", "status": "researching",
+            "entity_ids": ["node:a", "node:b"], "edge_ids": [],
+            "claim_ids": [], "source_ids": []
+        }
+        self.assertEqual(transformation_case_reference_errors(
+            [valid], {"node:a", "node:b"}, {"edge:a"}, {"claim:a"}, {"source:a"}), [])
+        valid["status"] = "reviewed"
+        errors = transformation_case_reference_errors(
+            [valid], {"node:a", "node:b"}, {"edge:a"}, {"claim:a"}, {"source:a"})
+        self.assertTrue(any("reviewed case requires at least one edge_ids" in e for e in errors))
+        valid["status"] = "researching"
+        valid["edge_ids"] = ["edge:missing"]
+        errors = transformation_case_reference_errors(
+            [valid], {"node:a", "node:b"}, {"edge:a"}, {"claim:a"}, {"source:a"})
+        self.assertTrue(any("unresolved edge_ids reference" in e for e in errors))
 
     def test_full_validator_passes(self):
         result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT, text=True, capture_output=True)
