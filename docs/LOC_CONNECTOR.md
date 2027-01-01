@@ -26,6 +26,12 @@ Search manuscripts:
 python scripts/connectors/loc_api.py "Mali manuscript" --format manuscripts --pages 2 --output artifacts/loc-manuscripts.json
 ```
 
+Retrieve a single item record (metadata only; no image/audio/video download):
+
+```bash
+python scripts/connectors/loc_api.py --item-url "https://www.loc.gov/item/2014717546/" --output artifacts/loc-item.json
+```
+
 Single-item retrieval is restricted to HTTPS LOC `/item/` and `/resource/` URLs. The output folder is intentionally not part of the accepted graph dataset. Review a candidate, verify the item page and context, then manually promote an appropriate `source` object into `data/sources.json` and connect it to specific claims. Do not infer claims from titles, snippets, OCR alone, or catalogue descriptions.
 
 ## Output structure
