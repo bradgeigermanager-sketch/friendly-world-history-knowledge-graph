@@ -50,3 +50,27 @@ The tool reports temporal and regional metadata for reviewers but does not score
 ## Non-goals
 
 This first implementation is not a multilingual translation service, entity-linking model, fuzzy phonetic matcher, or automatic reconciliation system. It deliberately favors explainable false negatives over confident-looking false identity matches.
+
+## Temporal and geographic context checks
+
+The matcher accepts optional `--year`, `--region`, and `--entity-type` arguments. These add transparent context assessments to every lexical candidate; they never remove a candidate or select a winner.
+
+```bash
+python scripts/match_entity_aliases.py "Alexander" --year -330 --region "Macedonia" --entity-type person
+python scripts/match_entity_aliases.py "Springfield" --region "North America"
+```
+
+Temporal checks compare the requested integer year against the entity's `temporal.start/end` and an alias's optional `validity.start/end`. Bounds are inclusive. Signed years such as `-0323` represent BCE using astronomical year numbering; plain four-digit years are CE. Non-year values (for example, a century label or an approximate prose date) are treated as unknown rather than guessed. Missing bounds remain open; no bounds means unknown.
+
+Geographic checks currently compare normalized region labels only. A `different_label` result is not a spatial contradiction: regional labels may overlap, change over time, or use different classification systems. Coordinates, historical boundary polygons, administrative succession, and spatial uncertainty are not yet evaluated.
+
+Entity-type context is an exact graph-type comparison. A mismatch is surfaced for review, not used as a filter.
+
+Interpretation:
+- `within_interval`: requested year falls inside the recorded bounds; this is not proof the name was in use throughout that interval.
+- `outside_interval`: requested year falls outside recorded bounds; check dating precision, alias validity, and whether the entity's continuity is being modeled correctly.
+- `unknown`: insufficient temporal information.
+- `match` / `different_label`: exact normalized region-label comparison only.
+- `not_requested`: no context was supplied.
+
+A contextual match never proves identity, and a contextual mismatch never silently eliminates a candidate. This conservative design avoids false certainty where dates, regional definitions, and entity continuity are contested or incomplete.
