@@ -29,7 +29,7 @@ def validate_schema(records, schema_name, label):
     schema = load(SCHEMAS / schema_name)
     if not schema:
         return
-    validator = Draft202012Validator(schema)
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     for index, record in enumerate(records):
         for error in validator.iter_errors(record):
             location = ".".join(str(part) for part in error.absolute_path)
@@ -43,12 +43,15 @@ def main():
     claim_ids = unique_ids(data["claims"], "claim")
     source_ids = unique_ids(data["sources"], "source")
     gaps = load(DATA / "research_gaps.json")
+    providers = load(DATA / "source_providers.json")
     unique_ids(gaps, "research gap")
+    provider_ids = unique_ids(providers, "source provider")
     schemas = (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
                ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
-               ("research gaps", "research_gap.schema.json"))
+               ("research gaps", "research_gap.schema.json"),
+               ("source providers", "source_provider.schema.json"))
     for label, schema in schemas:
-        records = gaps if label == "research gaps" else data[label]
+        records = gaps if label == "research gaps" else providers if label == "source providers" else data[label]
         validate_schema(records, schema, label)
     for edge in data["edges"]:
         for endpoint in ("from", "to"):
@@ -74,6 +77,7 @@ def main():
     print("OK: schema and reference validation passed")
     print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
     print(f"{len(gaps)} research gaps")
+    print(f"{len(providers)} source providers")
     return 0
 
 if __name__ == "__main__":
