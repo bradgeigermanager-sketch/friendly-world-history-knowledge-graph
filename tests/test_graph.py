@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_graph import transformation_edge_errors, transformation_case_reference_errors
+from validate_graph import transformation_edge_errors, transformation_case_reference_errors, continuity_assessment_reference_errors
 
 class GraphValidationTests(unittest.TestCase):
     def test_data_files_parse_as_lists(self):
@@ -94,6 +94,43 @@ class GraphValidationTests(unittest.TestCase):
         errors = transformation_case_reference_errors(
             [valid], {"node:a", "node:b"}, {"edge:a"}, {"claim:a"}, {"source:a"})
         self.assertTrue(any("unresolved edge_ids reference" in e for e in errors))
+
+
+    def test_continuity_assessment_registry_is_empty_until_researched(self):
+        assessments = json.loads((ROOT / "data/continuity_assessments.json").read_text(encoding="utf-8"))
+        self.assertEqual(assessments, [])
+
+    def test_continuity_dimensions_are_assessed_independently(self):
+        assessments = [
+            {"id":"continuity:legal","edge_id":"edge:transition","dimension":"legal",
+             "assessment":"asserted","claim_ids":["claim:legal"],"source_ids":["source:law"],
+             "explanation":"Bounded legal succession claim.","status":"reviewed","version":1},
+            {"id":"continuity:territorial","edge_id":"edge:transition","dimension":"territorial",
+             "assessment":"not_asserted","claim_ids":[],"source_ids":[],
+             "explanation":"No territorial continuity claim is made.","status":"researching","version":1}
+        ]
+        self.assertEqual(continuity_assessment_reference_errors(
+            assessments, {"edge:transition"}, {"claim:legal"}, {"source:law"}), [])
+
+    def test_reviewed_continuity_assessment_requires_claim_and_source(self):
+        assessment = {"id":"continuity:review-gate","edge_id":"edge:a","dimension":"institutional",
+                      "assessment":"unknown","claim_ids":[],"source_ids":[],
+                      "explanation":"Insufficient evidence.","status":"reviewed","version":1}
+        errors = continuity_assessment_reference_errors([assessment], {"edge:a"}, set(), set())
+        self.assertTrue(any("requires at least one claim" in error for error in errors))
+        self.assertTrue(any("requires at least one source" in error for error in errors))
+
+    def test_continuity_assessment_references_and_duplicate_scopes_are_checked(self):
+        item = {"id":"continuity:one","edge_id":"edge:missing","dimension":"legal",
+                "assessment":"asserted","claim_ids":["claim:missing"],"source_ids":["source:missing"],
+                "explanation":"Example.","status":"proposed","version":1}
+        duplicate = dict(item, id="continuity:two")
+        errors = continuity_assessment_reference_errors(
+            [item, duplicate], set(), set(), set())
+        self.assertTrue(any("unresolved edge" in error for error in errors))
+        self.assertTrue(any("unresolved claim" in error for error in errors))
+        self.assertTrue(any("unresolved source" in error for error in errors))
+        self.assertTrue(any("duplicate edge/dimension/temporal_scope" in error for error in errors))
 
     def test_full_validator_passes(self):
         result = subprocess.run([sys.executable, "scripts/validate_graph.py"], cwd=ROOT, text=True, capture_output=True)
