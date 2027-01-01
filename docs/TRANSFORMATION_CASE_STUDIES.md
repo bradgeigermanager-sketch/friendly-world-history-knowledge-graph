@@ -10,7 +10,7 @@ The initial registry is intentionally empty. A case is not a historical assertio
 2. Identify entities and temporal scopes. Separate state, government, regime, ruling party, dynasty, territory, population, institution, and capital when they are not the same referent.
 3. Record claims individually. Each claim should be falsifiable, bounded, and linked to sources. Keep primary evidence, scholarly interpretation, and editorial synthesis distinguishable.
 4. Use typed transformation edges only for relationships supported by evidence. Every transformation edge requires source IDs and a continuity assessment.
-5. Compare dimensions independently: legal, constitutional, administrative, institutional, organizational, territorial, dynastic, population, cultural, ideological, economic, and international recognition.
+5. Compare dimensions independently: legal, constitutional, administrative, institutional, organizational, territorial, dynastic, population, cultural, ideological, economic, and international recognition. Record each assessment separately in the [dimension-level continuity register](CONTINUITY_DIMENSION_ASSESSMENTS.md); do not let a summary assessment imply that every dimension has the same status.
 6. Record counterevidence, competing interpretations, uncertainty, and unresolved dates. Do not force a single conclusion where historians disagree or sources address different questions.
 7. Review whether modern terminology, national narratives, retrospective labels, or translated names distort the entities being compared.
 8. Publish only after source, claim, edge, and entity references validate and human review checks the interpretation.
@@ -60,4 +60,4 @@ The queue is intentionally varied and is not a ranking of historical importance.
 
 The machine-readable register is data/transformation_cases.json. Cases link to existing graph entities, edges, claims, and sources by stable IDs. Do not duplicate underlying historical assertions in the case record. The case record is a research and comparison wrapper; claims and edges remain the authoritative graph assertions.
 
-An empty register is valid. A case marked reviewed, published, or contested must have at least one source, claim, and transformation edge. The validator checks references but cannot judge historical accuracy or interpretation quality.
+An empty register is valid. A case marked reviewed, published, or contested must have at least one source, claim, and transformation edge. The validator checks references but cannot judge historical accuracy or interpretation quality. Dimension-level assessments live in data/continuity_assessments.json, link to one transformation edge each, and are validated independently. Reviewed or contested assessments require at least one claim and source. The register may remain empty until researched.
