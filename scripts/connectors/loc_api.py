@@ -48,10 +48,13 @@ def build_search_url(query: str, *, item_format: str = "all",
         ("q", query.strip()), ("fo", "json"), ("c", str(page_size)),
         ("sp", str(page)), ("at", "results,pagination"),
     ]
+    clean_facets = []
     for facet in facets or []:
         if not facet.strip() or ":" not in facet:
             raise ValueError(f"facet must use field:value syntax: {facet!r}")
-        params.append(("fa", facet.strip()))
+        clean_facets.append(facet.strip())
+    if clean_facets:
+        params.append(("fa", "|".join(clean_facets)))
     return f"{BASE_URL}{endpoint}?{urlencode(params)}"
 
 
