@@ -1,6 +1,7 @@
 import unittest
 
-from scripts.validate_graph import alias_reference_errors\nfrom scripts.match_entity_aliases import (
+from scripts.validate_graph import alias_reference_errors
+from scripts.match_entity_aliases import (
     build_index, interval_assessment, match, normalize, year_value,
 )
 
