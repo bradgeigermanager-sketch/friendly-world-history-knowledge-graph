@@ -18,6 +18,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Editorial standards](docs/EDITORIAL_STANDARDS.md)
 - [Data workflow](docs/DATA_AND_CONTRIBUTION.md)
 - [Historical information providers and source connectors](docs/SOURCE_CONNECTORS.md)
+- [Library of Congress read-only connector](docs/LOC_CONNECTOR.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)
 - [Initial comparative case studies](docs/CASE_STUDIES_INITIAL_SET.md)
