@@ -54,7 +54,7 @@ Stable candidate IDs are derived from the canonical item URL. The raw record is 
 ## Validation
 
 ```bash
-python -m unittest tests.test_loc_connector -v
+python -m unittest discover -s tests -p 'test_loc_connector.py' -v
 python scripts/validate_graph.py
 ```
 
