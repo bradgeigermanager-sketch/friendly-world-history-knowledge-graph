@@ -45,9 +45,9 @@
     "provider_type": "national_archive",
     "homepage": "https://www.archives.gov/",
     "discovery_url": "https://catalog.archives.gov/",
-    "api_documentation_url": "https://www.archives.gov/developer",
-    "access_mode": "mixed",
-    "authentication_notes": "Catalog API documentation describes search and export. Confirm current access, usage limits, and any credential requirements for the specific endpoint before automation.",
+    "api_documentation_url": "https://www.archives.gov/research/catalog/help/api",
+    "access_mode": "api_key_required",
+    "authentication_notes": "A read-only Catalog API key must be requested from NARA and supplied at runtime via NARA_API_KEY. Never commit the key. NARA prohibits scraping or downloading the entire Catalog through search endpoints; use the official dataset for bulk access.",
     "coverage": [
       "Archival descriptions",
       "Authority records",
@@ -67,9 +67,9 @@
       "Primarily English; collection-dependent"
     ],
     "retrieval_methods": [
-      "Catalog API search",
-      "Metadata export",
-      "Digital media links",
+      "Catalog API v2 search",
+      "Metadata retrieval",
+      "Digital media links (manual review only)",
       "Manual archival research"
     ],
     "identifier_policy": "Retain NARA catalog identifiers, archival hierarchy/context, item URL, series identifiers, and retrieval timestamp; do not flatten archival provenance.",
