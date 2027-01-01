@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.match_entity_aliases import (
+from scripts.validate_graph import alias_reference_errors\nfrom scripts.match_entity_aliases import (
     build_index, interval_assessment, match, normalize, year_value,
 )
 
@@ -78,6 +78,14 @@ class AliasMatcherTests(unittest.TestCase):
 
     def test_empty_input_has_no_candidate(self):
         self.assertEqual(match("   ", self.index)["status"], "no_candidate")
+
+    def test_alias_references_require_real_entity_and_source(self):
+        aliases = [{"id": "alias:bad", "entity_id": "place:missing",
+                    "source_ids": ["source:missing"]}]
+        errors = alias_reference_errors(aliases, {"place:xi-an"}, {"source:known"})
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("unresolved entity" in error for error in errors))
+        self.assertTrue(any("unresolved source" in error for error in errors))
 
     def test_no_fuzzy_or_transliteration_guess(self):
         self.assertEqual(match("Chángān", self.index)["status"], "no_candidate")
