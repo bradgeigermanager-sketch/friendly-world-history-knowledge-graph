@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 BASE_URL = "https://api.si.edu/openaccess/api/v1.0/search"
@@ -90,7 +90,12 @@ def normalize_record(row: dict[str, Any], *, accessed: str) -> dict[str, Any] | 
     title = _text(_at(content, "freetext", "title")) or _text(row.get("title"))
     title = title or _text(descriptive.get("title"))
     canonical = _text(descriptive.get("guid")) or _text(descriptive.get("record_link"))
-    if not identifier or not title or not canonical or not canonical.startswith("https://"):
+    if not identifier or not title or not canonical:
+        return None
+    parsed = urlsplit(canonical)
+    if parsed.scheme == "http" and parsed.netloc.lower() == "n2t.net":
+        canonical = urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, parsed.fragment))
+    if urlsplit(canonical).scheme != "https":
         return None
     digest = hashlib.sha256(identifier.encode("utf-8")).hexdigest()[:20]
     source = {
