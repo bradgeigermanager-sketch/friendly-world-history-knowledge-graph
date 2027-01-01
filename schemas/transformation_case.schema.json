@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Historical Transformation Case Study","type":"object","additionalProperties":false,
+  "required":["id","title","case_type","question","entity_ids","edge_ids","claim_ids","source_ids","status","version"],
+  "properties":{
+    "id":{"type":"string","pattern":"^case:transformation:[a-z0-9][a-z0-9._-]*$"},
+    "title":{"type":"string","minLength":3},
+    "case_type":{"enum":["renaming","succession","state_split","political_union","incorporation","regime_change","constitutional_reorganization","institutional_continuity","jurisdiction_transfer","capital_or_seat_relocation","territorial_change","multi_stage","other"]},
+    "question":{"type":"string","minLength":10},
+    "entity_ids":{"type":"array","minItems":2,"uniqueItems":true,"items":{"type":"string"}},
+    "edge_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "claim_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "source_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "dimensions_to_compare":{"type":"array","uniqueItems":true,"items":{"enum":["legal","constitutional","administrative","institutional","organizational","territorial","dynastic","population","cultural","ideological","economic","international_recognition","other"]}},
+    "competing_interpretations":{"type":"array","items":{"type":"string"}},
+    "open_questions":{"type":"array","items":{"type":"string"}},
+    "scope_note":{"type":"string"},
+    "status":{"enum":["proposed","researching","ready_for_review","reviewed","published","contested","deferred"]},
+    "version":{"type":"integer","minimum":1}
+  },
+  "allOf":[{"if":{"properties":{"status":{"enum":["reviewed","published","contested"]}},"required":["status"]},"then":{"properties":{"source_ids":{"minItems":1},"claim_ids":{"minItems":1},"edge_ids":{"minItems":1}}}}]
+}
