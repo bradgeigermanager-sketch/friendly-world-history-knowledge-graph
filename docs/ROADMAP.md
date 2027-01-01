@@ -4,6 +4,7 @@
 - [x] Establish purpose, scope, graph vocabulary, and editorial principles.
 - [x] Define JSON Schemas and validation tooling for nodes, edges, claims, and sources.
 - [x] Add source and relationship integrity checks plus automated tests.
+- [x] Define typed historical continuity and transformation relationships with provenance validation.
 - [ ] Expand the reviewed, source-backed starter collection.
 - [ ] Add contribution templates and issue labels.
 
@@ -20,7 +21,8 @@
 
 ## Coverage and research
 - [x] Provide initial type, region, chronology, and source-link coverage metrics.
-- [x] Add a structured research-gap register and global coverage expansion process.\n- [ ] Add formal coverage targets and gap review by region, period, community, and theme.
+- [x] Add a structured research-gap register and global coverage expansion process.
+- [ ] Add formal coverage targets and gap review by region, period, community, and theme.
 - [ ] Add curated learning paths and comparison questions.
 - [ ] Add source registry, citation-quality review, and claim-level evidence assessment.
 - [ ] Track gaps, duplicates, stale sources, contested claims, and unresolved interpretations.
