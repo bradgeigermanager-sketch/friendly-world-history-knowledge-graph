@@ -69,7 +69,8 @@ Do not let API availability dictate historical importance. Use coverage gaps to 
 
 - [Library of Congress APIs](https://www.loc.gov/apis/)
 - [Library of Congress JSON/YAML API](https://www.loc.gov/apis/json-and-yaml/)
-- [U.S. National Archives Catalog API](https://www.archives.gov/research/catalog/help/api)\n- [Smithsonian Open Access developer tools](https://www.si.edu/openaccess/devtools)
+- [U.S. National Archives Catalog API](https://www.archives.gov/research/catalog/help/api)
+- [Smithsonian Open Access developer tools](https://www.si.edu/openaccess/devtools)
 - [Europeana APIs](https://www.europeana.eu/en/apis)
 - [World Digital Library collection at the Library of Congress](https://www.loc.gov/collections/world-digital-library/about-this-collection/)
 
