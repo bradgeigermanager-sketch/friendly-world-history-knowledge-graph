@@ -38,10 +38,12 @@ def validate_schema(records, schema_name, label):
 
 def main():
     data = {name: load(DATA / f"{name}.json") for name in ("nodes", "edges", "claims", "sources")}
+    evidence = load(DATA / "claim_evidence.json")
     node_ids = unique_ids(data["nodes"], "node")
     unique_ids(data["edges"], "edge")
     claim_ids = unique_ids(data["claims"], "claim")
     source_ids = unique_ids(data["sources"], "source")
+    unique_ids(evidence, "claim-source evidence")
     gaps = load(DATA / "research_gaps.json")
     providers = load(DATA / "source_providers.json")
     unique_ids(gaps, "research gap")
@@ -49,9 +51,11 @@ def main():
     schemas = (("nodes", "node.schema.json"), ("edges", "edge.schema.json"),
                ("claims", "claim.schema.json"), ("sources", "source.schema.json"),
                ("research gaps", "research_gap.schema.json"),
-               ("source providers", "source_provider.schema.json"))
+               ("source providers", "source_provider.schema.json"),
+               ("claim-source evidence", "claim_evidence.schema.json"))
     for label, schema in schemas:
-        records = gaps if label == "research gaps" else providers if label == "source providers" else data[label]
+        records = (gaps if label == "research gaps" else providers if label == "source providers"
+                   else evidence if label == "claim-source evidence" else data[label])
         validate_schema(records, schema, label)
     for edge in data["edges"]:
         for endpoint in ("from", "to"):
@@ -68,6 +72,21 @@ def main():
     for claim in data["claims"]:
         if claim.get("status") in ("reviewed", "published") and not claim.get("source_ids"):
             ERRORS.append(f"{claim.get('id')}: reviewed/published claim has no source")
+    evidence_pairs = set()
+    claims_by_id = {claim.get("id"): claim for claim in data["claims"]}
+    for link in evidence:
+        claim_id, source_id = link.get("claim_id"), link.get("source_id")
+        if claim_id not in claim_ids:
+            ERRORS.append(f"{link.get('id')}: unresolved claim {claim_id}")
+        if source_id not in source_ids:
+            ERRORS.append(f"{link.get('id')}: unresolved source {source_id}")
+        pair = (claim_id, source_id)
+        if pair in evidence_pairs:
+            ERRORS.append(f"{link.get('id')}: duplicate claim-source evidence pair {pair}")
+        evidence_pairs.add(pair)
+        claim = claims_by_id.get(claim_id)
+        if claim and source_id not in claim.get("source_ids", []):
+            ERRORS.append(f"{link.get('id')}: source {source_id} is not listed on claim {claim_id}")
     for source in data["sources"]:
         if not source.get("url", "").startswith("https://"):
             ERRORS.append(f"{source.get('id')}: source URL must use HTTPS")
@@ -81,6 +100,7 @@ def main():
     print(", ".join(f"{len(items)} {name}" for name, items in data.items()))
     print(f"{len(gaps)} research gaps")
     print(f"{len(providers)} source providers")
+    print(f"{len(evidence)} claim-source evidence relationships")
     return 0
 
 if __name__ == "__main__":

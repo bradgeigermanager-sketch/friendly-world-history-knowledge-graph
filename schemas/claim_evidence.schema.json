@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim evidence relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "claim_id",
+    "source_id",
+    "relationship",
+    "evidence_role",
+    "assessment",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^evidence:[a-z0-9][a-z0-9._-]*$"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^claim:[a-z0-9][a-z0-9._-]*$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^source:[a-z0-9][a-z0-9._-]*$"
+    },
+    "relationship": {
+      "enum": [
+        "supports",
+        "qualifies",
+        "contradicts",
+        "contextualizes",
+        "mentions",
+        "derivative_of",
+        "unrelated"
+      ]
+    },
+    "evidence_role": {
+      "enum": [
+        "primary_evidence",
+        "secondary_scholarship",
+        "reference_work",
+        "catalog_metadata",
+        "later_testimony",
+        "interpretation",
+        "unknown"
+      ]
+    },
+    "locator": {
+      "type": "string"
+    },
+    "assessment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "independence_note": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "reviewed",
+        "published",
+        "contested",
+        "deprecated"
+      ]
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
