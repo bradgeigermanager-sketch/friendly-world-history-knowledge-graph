@@ -23,6 +23,7 @@ Explore history through timelines, places, biographies, themes, and connections.
 - [Smithsonian Open Access read-only connector](docs/SMITHSONIAN_CONNECTOR.md)
 - [Claim–source evidence relationships](docs/CLAIM_EVIDENCE.md)
 - [Source-to-claim matching](docs/SOURCE_CLAIM_MATCHING.md)
+- [Historical aliases and identity resolution](docs/ENTITY_ALIASES_AND_RESOLUTION.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Global coverage and research process](docs/GLOBAL_COVERAGE_AND_RESEARCH.md)
 - [Initial comparative case studies](docs/CASE_STUDIES_INITIAL_SET.md)
